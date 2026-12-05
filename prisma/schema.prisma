@@ -1,0 +1,314 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  STUDENT
+  TUTOR
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_REVIEW
+  ACCEPTED
+  COORDINATED
+  CLOSED
+  REJECTED
+}
+
+enum AssignmentStatus {
+  PROPOSED
+  ACCEPTED
+  REJECTED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESSFUL
+  FAILED
+  REFUNDED
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 1. User Account Model
+// ─────────────────────────────────────────────────────────────────────────────
+model User {
+  id           String     @id @default(uuid())
+  fullName     String
+  email        String?    @unique
+  mobileNumber String     @unique
+  password     String
+  role         Role       @default(STUDENT)
+  status       UserStatus @default(PENDING)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  studentProfile StudentProfile?
+  tutorProfile   TutorProfile?
+  auditLogs      AdminAuditLog[]
+
+  @@index([role, status])
+  @@index([mobileNumber])
+  @@index([email])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 2. Student Profile Model
+// ─────────────────────────────────────────────────────────────────────────────
+model StudentProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studentName        String
+  parentName         String?
+  academicClass      String?            @default("Class 10")
+  school             String?
+  tuitionLocality    String             @default("Visakhapatnam")
+  city               String             @default("Visakhapatnam")
+  address            String?
+  subjectsNeeded     String[]           @default(["Mathematics"])
+  preferredDays      String[]           @default(["Mon", "Wed", "Fri"])
+  preferredTime      String?
+  budget             String?
+  budgetVal          Float?
+  verificationStatus VerificationStatus @default(PENDING)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  tuitionRequests TuitionRequest[]
+  assignments     TutorAssignment[]
+  payments        Payment[]
+
+  @@index([city, tuitionLocality])
+  @@index([verificationStatus])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 3. Tutor Profile Model
+// ─────────────────────────────────────────────────────────────────────────────
+model TutorProfile {
+  id                  String             @id @default(uuid())
+  userId              String             @unique
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName            String
+  qualification       String
+  degree              String?
+  university          String?
+  experienceYears     Int                @default(0)
+  subjectsTaught      String[]           @default(["Mathematics"])
+  classesTaught       String[]           @default(["Class 9", "Class 10"])
+  areasServed         String[]           @default(["Visakhapatnam"])
+  city                String             @default("Visakhapatnam")
+  feePerMonth         Float?
+  shortIntro          String?
+  teachingMethodology String?
+  teachingObjectives  String?
+  verificationStatus  VerificationStatus @default(PENDING)
+  isActive            Boolean            @default(false)
+  adminNotes          String?
+  registrationFee     Float?             @default(49.0)
+  registrationFeePaid Boolean            @default(true)
+  paymentScreenshot   String?
+  paymentReference    String?
+  paymentStatus       String?            @default("PENDING")
+  refundStatus        String?            @default("NOT_APPLICABLE")
+  refundAmount        Float?             @default(49.0)
+  refundScheduledFor  DateTime?
+  refundProcessedAt   DateTime?
+  verifiedAt          DateTime?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  applications TutorApplication[]
+  assignments  TutorAssignment[]
+
+  @@index([verificationStatus, isActive])
+  @@index([city])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 4. Tutor Application Model (Documentation & Vetting)
+// ─────────────────────────────────────────────────────────────────────────────
+model TutorApplication {
+  id                  String             @id @default(uuid())
+  tutorId             String
+  tutor               TutorProfile       @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  applicationNumber   String             @unique
+  documents           String[]           @default([])
+  paymentScreenshot   String?
+  paymentReference    String?
+  registrationFee     Float?             @default(49.0)
+  refundStatus        String?            @default("NOT_APPLICABLE")
+  status              VerificationStatus @default(PENDING)
+  reviewedBy        String?
+  reviewNotes       String?
+  submittedAt       DateTime           @default(now())
+  reviewedAt        DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([tutorId])
+  @@index([status])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 5. Tuition Enquiry Model (Direct Academic Inquiries)
+// ─────────────────────────────────────────────────────────────────────────────
+model TuitionEnquiry {
+  id                     String        @id @default(uuid())
+  enquiryId              String        @unique
+  studentName            String
+  contactNumber          String
+  userType               String        @default("Student / Parent")
+  city                   String        @default("Visakhapatnam")
+  classGrade             String?
+  subjects               String[]      @default([])
+  userRemarks            String?
+  status                 EnquiryStatus @default(NEW)
+  telegramNotified       Boolean       @default(false)
+  telegramStatus         String        @default("pending")
+  telegramAttempts       Int           @default(0)
+  telegramError          String?
+  telegramMessageId      String?
+  telegramNotificationAt DateTime?
+  telegramLastAttemptAt  DateTime?
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+
+  tuitionRequests TuitionRequest[]
+  assignments     TutorAssignment[]
+
+  @@index([status])
+  @@index([city])
+  @@index([contactNumber])
+  @@index([telegramNotified, telegramStatus])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 6. Tuition Request Model (Formal Requests within System)
+// ─────────────────────────────────────────────────────────────────────────────
+model TuitionRequest {
+  id              String          @id @default(uuid())
+  requestNumber   String          @unique
+  enquiryId       String?
+  enquiry         TuitionEnquiry? @relation(fields: [enquiryId], references: [id], onDelete: SetNull)
+  studentId       String?
+  student         StudentProfile? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  academicClass   String
+  subjects        String[]        @default([])
+  locality        String
+  city            String          @default("Visakhapatnam")
+  budget          String?
+  preferredTiming String?
+  status          String          @default("open")
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  assignments TutorAssignment[]
+
+  @@index([studentId])
+  @@index([enquiryId])
+  @@index([status])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 7. Tutor Assignment Model (Admin Matching & Coordination)
+// ─────────────────────────────────────────────────────────────────────────────
+model TutorAssignment {
+  id                   String           @id @default(uuid())
+  assignmentNumber     String           @unique
+  enquiryId            String?
+  enquiry              TuitionEnquiry?  @relation(fields: [enquiryId], references: [id], onDelete: SetNull)
+  requestId            String?
+  request              TuitionRequest?  @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  studentId            String?
+  student              StudentProfile?  @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  tutorId              String
+  tutor                TutorProfile     @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  assignedBy           String?
+  status               AssignmentStatus @default(PROPOSED)
+  coordinatorNotes     String?
+  tutorResponseNotes   String?
+  studentResponseNotes String?
+  monthlyFee           Float?
+  startDate            DateTime?
+  endDate              DateTime?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  payments Payment[]
+
+  @@index([tutorId])
+  @@index([studentId])
+  @@index([enquiryId])
+  @@index([status])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 8. Payment Model
+// ─────────────────────────────────────────────────────────────────────────────
+model Payment {
+  id                   String           @id @default(uuid())
+  paymentNumber        String           @unique
+  studentId            String?
+  student              StudentProfile?  @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  assignmentId         String?
+  assignment           TutorAssignment? @relation(fields: [assignmentId], references: [id], onDelete: SetNull)
+  amount               Float
+  currency             String           @default("INR")
+  status               PaymentStatus    @default(PENDING)
+  paymentMethod        String?
+  transactionReference String?
+  invoiceNumber        String?
+  paidAt               DateTime?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  @@index([studentId])
+  @@index([assignmentId])
+  @@index([status])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 9. Admin Audit Log Model (Security & Tracking)
+// ─────────────────────────────────────────────────────────────────────────────
+model AdminAuditLog {
+  id          String   @id @default(uuid())
+  adminId     String?
+  admin       User?    @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  adminEmail  String
+  action      String
+  targetModel String
+  targetId    String
+  details     String
+  metadata    String?
+  ipAddress   String?
+  timestamp   DateTime @default(now())
+
+  @@index([adminId])
+  @@index([action])
+  @@index([targetModel, targetId])
+  @@index([timestamp])
+}

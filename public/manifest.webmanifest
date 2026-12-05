@@ -1,0 +1,35 @@
+{
+  "name": "Arise Tutor | Smart Home Tuition Platform",
+  "short_name": "Arise Tutor",
+  "description": "Connecting parents, students, and verified home tutors with personalized learning, AI study tools, and measurable academic progress.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060d1a",
+  "theme_color": "#060d1a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "AI Tutor",
+      "short_name": "AI Tutor",
+      "description": "Open your personal AI Tutor",
+      "url": "/app/ai-tutor",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Find Tutor",
+      "short_name": "Find Tutor",
+      "description": "Discover verified tutors",
+      "url": "/find-tutor",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    }
+  ]
+}

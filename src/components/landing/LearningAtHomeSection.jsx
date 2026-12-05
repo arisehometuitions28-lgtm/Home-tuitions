@@ -1,0 +1,187 @@
+import React from 'react';
+import { Home, Eye, HeartHandshake, Sparkles, CheckCircle2 } from 'lucide-react';
+
+export const LearningAtHomeSection = ({ onGetStarted }) => {
+  return (
+    <section id="learning-at-home" style={{ padding: '80px 24px', backgroundColor: 'var(--bg-app)', position: 'relative' }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gap: '48px',
+          alignItems: 'center'
+        }}>
+          {/* Left Column: Offline Tuition Message & Pillars */}
+          <div>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '6px 14px',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: 'rgba(249, 115, 22, 0.12)',
+              border: '1px solid rgba(249, 115, 22, 0.28)',
+              marginBottom: '14px'
+            }}>
+              <Home size={14} color="var(--primary)" />
+              <span style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)' }}>
+                Offline Tuition Advantage
+              </span>
+            </div>
+
+            <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '10px', lineHeight: 1.25, letterSpacing: '-0.01em' }}>
+              LEARNING AT HOME
+            </h2>
+
+            <p style={{
+              fontSize: '1rem',
+              fontWeight: 600,
+              color: 'var(--secondary)',
+              lineHeight: 1.5,
+              marginBottom: '16px'
+            }}>
+              "Personal attention. Familiar surroundings. Focused learning."
+            </p>
+
+            <p style={{ fontSize: '0.96rem', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '28px' }}>
+              True academic breakthroughs happen when a committed educator sits side-by-side with a learner, observing thought processes, identifying conceptual gaps, and building confidence face-to-face.
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                <div style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                  color: '#10b981',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  <Eye size={18} />
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
+                    Parental Supervision & Child Safety
+                  </h4>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                    Classes take place right in your study or living room. Parents can easily observe teaching quality and student engagement without travel stress.
+                  </p>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                <div style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                  color: '#38bdf8',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  <HeartHandshake size={18} />
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
+                    Zero Screen Fatigue & Deep Focus
+                  </h4>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                    Real notebooks, physical pen-and-paper problem solving, and immediate correction of calculation steps and handwriting.
+                  </p>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                <div style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  backgroundColor: 'rgba(245, 158, 11, 0.12)',
+                  color: 'var(--gold-500)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  <Sparkles size={18} />
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
+                    Consistent Neighborhood Punctuality
+                  </h4>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
+                    Educators live right in your locality (Madhurawada, MVP Colony, Gajuwaka, Phool Bagh, Cantonment, etc.), ensuring reliable, regular schedules.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Visual Showcase Card */}
+          <div className="glass-panel-elevated" style={{
+            padding: '36px 30px',
+            borderRadius: 'var(--radius-xl)',
+            background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, var(--bg-surface-elevated) 100%)',
+            position: 'relative'
+          }}>
+            <div style={{
+              display: 'inline-flex',
+              padding: '4px 12px',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+              color: '#10b981',
+              fontSize: '0.76rem',
+              fontWeight: 800,
+              marginBottom: '16px'
+            }}>
+              ✓ Face-to-Face Mentorship Model
+            </div>
+
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '14px' }}>
+              Why In-Person Home Learning Wins
+            </h3>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <CheckCircle2 size={18} color="#10b981" />
+                <span>Immediate doubt clearance without digital disconnection</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <CheckCircle2 size={18} color="#10b981" />
+                <span>Accountable daily homework and chapter revision</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <CheckCircle2 size={18} color="#10b981" />
+                <span>Exam temperament coaching & real handwriting assessment</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <CheckCircle2 size={18} color="#10b981" />
+                <span>Safe, verified teachers backed by admin approval</span>
+              </div>
+            </div>
+
+            <div style={{
+              marginTop: '28px',
+              padding: '16px',
+              backgroundColor: 'rgba(249, 115, 22, 0.08)',
+              border: '1px solid rgba(249, 115, 22, 0.25)',
+              borderRadius: 'var(--radius-md)'
+            }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary)', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                Direct Coordination Desk
+              </span>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-main)', margin: 0 }}>
+                Speak directly with our coordinator <strong>Nandi Mouli (6300522644)</strong> for tailored teacher pairing in Visakhapatnam & Vizianagaram.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

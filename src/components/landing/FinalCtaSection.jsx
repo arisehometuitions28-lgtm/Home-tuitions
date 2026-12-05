@@ -1,0 +1,120 @@
+import React from 'react';
+import { ArrowRight, GraduationCap, BookOpen, Sparkles } from 'lucide-react';
+
+export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor }) => {
+  return (
+    <section style={{
+      padding: '90px 24px',
+      position: 'relative',
+      overflow: 'hidden',
+      background: 'linear-gradient(135deg, #060d1a 0%, #0a192f 50%, #0d2040 100%)',
+      borderTop: '1px solid var(--border-subtle)'
+    }}>
+      {/* Ambient Radial Glow */}
+      <div style={{
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: '800px',
+        height: '450px',
+        background: 'radial-gradient(ellipse at center, rgba(249, 115, 22, 0.22) 0%, rgba(2, 132, 199, 0.15) 45%, transparent 70%)',
+        filter: 'blur(70px)',
+        pointerEvents: 'none'
+      }} />
+
+      <div style={{
+        maxWidth: '860px',
+        margin: '0 auto',
+        textAlign: 'center',
+        position: 'relative',
+        zIndex: 2
+      }}>
+        {/* Top Mini Pill */}
+        <div style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '6px',
+          padding: '4px 14px',
+          borderRadius: 'var(--radius-full)',
+          background: 'rgba(249, 115, 22, 0.18)',
+          border: '1px solid rgba(249, 115, 22, 0.35)',
+          color: '#fb923c',
+          fontSize: '0.8rem',
+          fontWeight: 800,
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
+          marginBottom: '20px'
+        }}>
+          <Sparkles size={14} />
+          <span>100% Verified Offline Tuitions</span>
+        </div>
+
+        {/* Heading (Section 58) */}
+        <h2 style={{
+          fontSize: 'clamp(2.2rem, 4vw, 3.4rem)',
+          fontWeight: 900,
+          color: '#ffffff',
+          lineHeight: 1.15,
+          letterSpacing: '-0.025em',
+          marginBottom: '18px'
+        }}>
+          YOUR LEARNING JOURNEY STARTS HERE
+        </h2>
+
+        {/* Supporting Text (Section 58) */}
+        <p style={{
+          fontSize: '1.1rem',
+          color: '#94a3b8',
+          lineHeight: 1.65,
+          maxWidth: '680px',
+          margin: '0 auto 36px'
+        }}>
+          Whether you are beginning your academic journey or preparing for advanced goals, Arise Home Tuitions helps connect learners with registered home tutors.
+        </p>
+
+        {/* Action Buttons (Section 58) */}
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '16px',
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}>
+          <button
+            className="btn btn-primary btn-lg"
+            onClick={onRegisterStudent}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '14px 28px',
+              fontSize: '1rem',
+              fontWeight: 800
+            }}
+          >
+            <GraduationCap size={18} />
+            REGISTER AS STUDENT
+            <ArrowRight size={18} />
+          </button>
+
+          <button
+            className="btn btn-secondary btn-lg"
+            onClick={onRegisterTutor}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '14px 26px',
+              fontSize: '0.96rem',
+              fontWeight: 700
+            }}
+          >
+            <BookOpen size={18} />
+            REGISTER AS TUTOR
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};

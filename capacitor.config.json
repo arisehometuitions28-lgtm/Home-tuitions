@@ -1,0 +1,10 @@
+{
+  "appId": "com.arisehometuitions.app",
+  "appName": "Arise Home Tuitions",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}
