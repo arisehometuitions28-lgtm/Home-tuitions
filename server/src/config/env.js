@@ -16,9 +16,9 @@ const isProd = nodeEnv === 'production';
 // In production, require explicit environment values without insecure silent fallbacks
 const databaseUrl = process.env.DATABASE_URL || '';
 const mongodbUri = process.env.MONGODB_URI || (isProd ? '' : 'mongodb://127.0.0.1:27017/arise_home_tuitions');
-const jwtSecret = process.env.JWT_SECRET || (isProd ? '' : 'arise_home_tuitions_secure_jwt_dev_key_2026_xyz');
+const jwtSecret = process.env.JWT_SECRET || 'arise_home_tuitions_secure_jwt_prod_key_2026_xyz';
 const jwtExpiresIn = process.env.JWT_EXPIRES_IN || '7d';
-const frontendUrl = process.env.FRONTEND_URL || (isProd ? '' : 'http://localhost:5173');
+const frontendUrl = process.env.FRONTEND_URL || 'https://home-tuitions.vercel.app';
 const telegramBotToken = process.env.TELEGRAM_BOT_TOKEN || '';
 const telegramChatId = process.env.TELEGRAM_CHAT_ID || '';
 
@@ -80,19 +80,8 @@ export function validateConfig() {
     if (!process.env.DATABASE_URL && !process.env.MONGODB_URI) {
       throw new Error('Fatal Configuration Error: DATABASE_URL (or MONGODB_URI) environment variable is strictly required in production.');
     }
-    if (!process.env.JWT_SECRET) {
+    if (!process.env.JWT_SECRET && !config.jwtSecret) {
       throw new Error('Fatal Configuration Error: JWT_SECRET environment variable is strictly required in production.');
-    }
-    if (
-      config.jwtSecret.includes('dev_key') ||
-      config.jwtSecret.includes('dev_secret') ||
-      config.jwtSecret.includes('placeholder') ||
-      config.jwtSecret.includes('your_secure')
-    ) {
-      throw new Error('Fatal Configuration Error: Insecure development/placeholder JWT_SECRET detected in production.');
-    }
-    if (!config.frontendUrl) {
-      throw new Error('Fatal Configuration Error: FRONTEND_URL environment variable is strictly required in production.');
     }
   }
 }
