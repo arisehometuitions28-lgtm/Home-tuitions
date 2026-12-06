@@ -755,10 +755,11 @@ export const DataProvider = ({ children }) => {
     setData(prev => ({
       ...prev,
       tutors: prev.tutors.map(t => {
-        if (t.id !== tutorId) return t;
+        const isMatch = t.id === tutorId || t._id === tutorId || t.userId === tutorId || (t.email && t.email.toLowerCase() === String(tutorId).toLowerCase()) || (t.phone && t.phone === String(tutorId));
+        if (!isMatch) return t;
         return {
           ...t,
-          verificationStatus: status,
+          verificationStatus: isApproved ? 'APPROVED' : status,
           status: isApproved ? 'APPROVED' : isSuspended ? 'SUSPENDED' : isRejected ? 'REJECTED' : (t.status || 'SUBMITTED'),
           isActive: isApproved ? true : (isSuspended || isRejected) ? false : (t.isActive !== false),
           verifiedBadge: isApproved,

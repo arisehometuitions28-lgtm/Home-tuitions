@@ -298,7 +298,10 @@ export async function verifyStudent(req, res, next) {
       where: {
         OR: [
           { id: studentId },
-          { userId: studentId }
+          { userId: studentId },
+          { studentName: { equals: studentId, mode: 'insensitive' } },
+          { user: { email: { equals: studentId, mode: 'insensitive' } } },
+          { user: { mobileNumber: { equals: studentId } } }
         ]
       },
       include: { user: true }
@@ -611,7 +614,10 @@ export async function approveTutor(req, res, next) {
       where: {
         OR: [
           { id: tutorId },
-          { userId: tutorId }
+          { userId: tutorId },
+          { fullName: { equals: tutorId, mode: 'insensitive' } },
+          { user: { email: { equals: tutorId, mode: 'insensitive' } } },
+          { user: { mobileNumber: { equals: tutorId } } }
         ]
       },
       include: { user: true }
@@ -694,7 +700,10 @@ export async function rejectTutor(req, res, next) {
       where: {
         OR: [
           { id: tutorId },
-          { userId: tutorId }
+          { userId: tutorId },
+          { fullName: { equals: tutorId, mode: 'insensitive' } },
+          { user: { email: { equals: tutorId, mode: 'insensitive' } } },
+          { user: { mobileNumber: { equals: tutorId } } }
         ]
       },
       include: {
@@ -828,7 +837,10 @@ export async function suspendTutor(req, res, next) {
       where: {
         OR: [
           { id: tutorId },
-          { userId: tutorId }
+          { userId: tutorId },
+          { fullName: { equals: tutorId, mode: 'insensitive' } },
+          { user: { email: { equals: tutorId, mode: 'insensitive' } } },
+          { user: { mobileNumber: { equals: tutorId } } }
         ]
       }
     });
@@ -880,7 +892,10 @@ export async function reactivateTutor(req, res, next) {
       where: {
         OR: [
           { id: tutorId },
-          { userId: tutorId }
+          { userId: tutorId },
+          { fullName: { equals: tutorId, mode: 'insensitive' } },
+          { user: { email: { equals: tutorId, mode: 'insensitive' } } },
+          { user: { mobileNumber: { equals: tutorId } } }
         ]
       }
     });
