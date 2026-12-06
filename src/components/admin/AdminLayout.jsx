@@ -345,34 +345,63 @@ export const AdminLayout = ({
 
   // Filtered queries
   const filteredStudents = (students || []).filter(s => {
-    const sName = (s?.name || '').toLowerCase();
+    const sName = (s?.studentName || s?.name || '').toLowerCase();
     const sId = (s?.id || '').toLowerCase();
     const sClass = (s?.classGrade || '').toLowerCase();
     const sArea = (s?.areaLocality || '').toLowerCase();
-    const q = (studentSearch || '').toLowerCase();
-    const matchQ = sName.includes(q) || sId.includes(q) || sClass.includes(q) || sArea.includes(q);
-    const sStatus = (s?.status || s?.verificationStatus || 'PENDING').toUpperCase();
-    const matchStatus = studentStatusFilter === 'ALL' || sStatus === studentStatusFilter.toUpperCase();
+    const q = (studentSearch || '').toLowerCase().trim();
+    const matchQ = !q || sName.includes(q) || sId.includes(q) || sClass.includes(q) || sArea.includes(q);
+
+    const sVerStatus = String(s?.verificationStatus || '').toUpperCase();
+    const sStatus = String(s?.status || '').toUpperCase();
+    const isApprovedOrVerified = sVerStatus === 'APPROVED' || sVerStatus === 'VERIFIED' || sStatus === 'APPROVED' || sStatus === 'VERIFIED' || sStatus === 'ACTIVE';
+    const isRejected = sVerStatus === 'REJECTED' || sStatus === 'REJECTED';
+
+    const filterUpper = studentStatusFilter.toUpperCase();
+
+    let matchStatus = true;
+    if (filterUpper === 'APPROVED' || filterUpper === 'VERIFIED') {
+      matchStatus = isApprovedOrVerified;
+    } else if (filterUpper === 'PENDING') {
+      matchStatus = !isApprovedOrVerified && !isRejected;
+    } else if (filterUpper === 'REJECTED') {
+      matchStatus = isRejected;
+    }
+
     return matchQ && matchStatus;
   });
 
   const filteredTutors = (tutors || []).filter(t => {
     const tName = (t?.fullName || t?.name || '').toLowerCase();
     const tId = (t?.id || '').toLowerCase();
-    const q = (tutorSearch || '').toLowerCase();
+    const q = (tutorSearch || '').toLowerCase().trim();
     const subjects = Array.isArray(t?.subjects) ? t.subjects : [];
     const preferredAreas = Array.isArray(t?.preferredAreas) ? t.preferredAreas : [];
-    const matchQ = tName.includes(q) ||
+    const matchQ = !q ||
+      tName.includes(q) ||
       tId.includes(q) ||
       subjects.some(s => (s || '').toLowerCase().includes(q)) ||
       preferredAreas.some(a => (a || '').toLowerCase().includes(q));
-    const tVerStatus = (t?.verificationStatus || '').toUpperCase();
-    const tStatus = (t?.status || '').toUpperCase();
+
+    const tVerStatus = String(t?.verificationStatus || '').toUpperCase();
+    const tStatus = String(t?.status || '').toUpperCase();
+    const isApprovedOrVerified = tVerStatus === 'APPROVED' || tVerStatus === 'VERIFIED' || tStatus === 'APPROVED' || tStatus === 'VERIFIED' || t?.isActive === true || t?.verifiedBadge === true;
+    const isRejected = tVerStatus === 'REJECTED' || tStatus === 'REJECTED';
+    const isSuspended = tVerStatus === 'SUSPENDED' || tStatus === 'SUSPENDED';
+
     const filterUpper = tutorStatusFilter.toUpperCase();
-    const matchStatus = tutorStatusFilter === 'ALL' ||
-      tVerStatus === filterUpper ||
-      tStatus === filterUpper ||
-      (filterUpper === 'PENDING VERIFICATION' && (tVerStatus === 'PENDING' || tStatus === 'PENDING' || tVerStatus === 'SUBMITTED'));
+
+    let matchStatus = true;
+    if (filterUpper === 'VERIFIED' || filterUpper === 'APPROVED') {
+      matchStatus = isApprovedOrVerified;
+    } else if (filterUpper === 'PENDING VERIFICATION' || filterUpper === 'PENDING') {
+      matchStatus = !isApprovedOrVerified && !isRejected && !isSuspended;
+    } else if (filterUpper === 'REJECTED') {
+      matchStatus = isRejected;
+    } else if (filterUpper === 'SUSPENDED') {
+      matchStatus = isSuspended;
+    }
+
     return matchQ && matchStatus;
   });
 
