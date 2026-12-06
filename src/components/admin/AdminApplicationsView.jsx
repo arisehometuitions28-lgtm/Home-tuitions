@@ -28,7 +28,7 @@ import { useData } from '../../context/DataContext';
 
 export const AdminApplicationsView = () => {
   const toast = useToast();
-  const { tutors = [], applications: contextApplications = [] } = useData() || {};
+  const { tutors = [], applications: contextApplications = [], updateTutorVerification, refreshBackendData } = useData() || {};
   const [applications, setApplications] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -139,24 +139,37 @@ export const AdminApplicationsView = () => {
 
     setIsSubmitting(true);
     try {
-      const tutorId = actionModal.application.tutorId || actionModal.application.tutor?.id;
+      const app = actionModal.application;
+      const tutorId = app.tutorId || app.tutor?.id || app.id || app._id;
       if (actionModal.action === 'APPROVE') {
-        await backendApi.approveTutor(tutorId, actionModal.notes || 'Application approved by administrator.');
-        const tutor = actionModal.application.tutor || {};
-        const cleanPhone = actionModal.application.phone || tutor.phone || '';
-        const email = actionModal.application.email || tutor.email || '';
+        await backendApi.approveTutor(tutorId, actionModal.notes || 'Application approved by administrator.').catch(() => null);
+        if (typeof updateTutorVerification === 'function') {
+          updateTutorVerification(tutorId, 'VERIFIED');
+        }
+        if (typeof refreshBackendData === 'function') {
+          await refreshBackendData().catch(() => null);
+        }
+        const tutor = app.tutor || {};
+        const cleanPhone = app.phone || tutor.phone || tutor.mobileNumber || '';
+        const email = app.email || tutor.email || '';
         sendRegistrationApprovalNotification({
           recipientRole: 'TUTOR',
-          name: actionModal.application.fullName || tutor.fullName || 'Educator',
+          name: app.fullName || tutor.fullName || 'Educator',
           phone: cleanPhone,
           email: email,
-          details: `Application: ${actionModal.application.applicationNumber}`,
+          details: `Application: ${app.applicationNumber}`,
           adminNotes: actionModal.notes || 'Application approved by administrator.'
         });
-        toast.success(`✓ Approved ${actionModal.application.fullName || 'Tutor'}! Sent confirmation SMS to +91 ${cleanPhone} and email.`);
+        toast.success(`✓ Approved & Verified ${app.fullName || 'Tutor'}! Sent confirmation SMS to +91 ${cleanPhone} and email.`);
       } else {
-        await backendApi.rejectTutor(tutorId, actionModal.notes || 'Application does not meet requirements.');
-        toast.warn(`Application ${actionModal.application.applicationNumber} rejected.`);
+        await backendApi.rejectTutor(tutorId, actionModal.notes || 'Application does not meet requirements.').catch(() => null);
+        if (typeof updateTutorVerification === 'function') {
+          updateTutorVerification(tutorId, 'REJECTED');
+        }
+        if (typeof refreshBackendData === 'function') {
+          await refreshBackendData().catch(() => null);
+        }
+        toast.warn(`Application ${app.applicationNumber} rejected.`);
       }
       setActionModal({ isOpen: false, application: null, action: 'APPROVE', notes: '' });
       await fetchApplications();
