@@ -10,15 +10,25 @@
     <link rel="canonical" href="https://home-tuitions-nu.vercel.app/" />
     <meta name="google-site-verification" content="XxAwgK02cGeoxPmSm2DwhhrlY0MqGNcgKMv11o_e5Cg" />
     <meta name="theme-color" content="#0a192f" />
-    
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Performance Resource Preloads & Preconnects -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/arise-logo.jpg" type="image/jpeg" fetchpriority="high" />
+
     <!-- Arise Home Tuition Official Favicon -->
     <link rel="icon" type="image/jpeg" href="/arise-logo.jpg" />
     <link rel="apple-touch-icon" href="/arise-logo.jpg" />
 
-    <!-- Modern Typography: Plus Jakarta Sans & Outfit from Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Non-Blocking Typography Loading -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" />
+    </noscript>
 
     <!-- PWA Web App Manifest -->
     <link rel="manifest" href="/manifest.webmanifest" />

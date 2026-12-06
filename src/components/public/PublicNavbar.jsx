@@ -68,6 +68,7 @@ export const PublicNavbar = ({
         <button
           onClick={onOpenSearch}
           className="navbar-search-btn"
+          aria-label="Search Home Tuitions by subject or locality"
           style={{ minWidth: '180px', padding: '6px 14px' }}
         >
           <Search size={14} />
@@ -79,6 +80,7 @@ export const PublicNavbar = ({
         <button
           onClick={toggleTheme}
           className="btn btn-secondary btn-icon"
+          aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
         >
           {theme === 'dark' ? <Sun size={17} color="#f59e0b" /> : <Moon size={17} color="#6366f1" />}
@@ -117,6 +119,7 @@ export const PublicNavbar = ({
         <button
           onClick={() => setMobileMenuOpen(prev => !prev)}
           className="btn btn-ghost btn-icon mobile-menu-btn"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           style={{ display: 'none' }}
         >
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}

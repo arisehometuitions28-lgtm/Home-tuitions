@@ -64,7 +64,11 @@ export const BrandLogo = ({
       >
         <img
           src={brandLogoImg}
-          alt="Arise Home Tuitions"
+          alt="Arise Home Tuitions Logo"
+          width={dimensions.iconSize}
+          height={dimensions.iconSize}
+          decoding="async"
+          fetchpriority="high"
           style={{
             width: '100%',
             height: '100%',
