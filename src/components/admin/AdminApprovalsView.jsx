@@ -68,10 +68,23 @@ export const AdminApprovalsView = () => {
     ...students.filter(s => !dbStudents.some(d => d.id === s.id || d._id === s.id || (d.email && d.email === s.email)))
   ];
 
+  // Classification helpers ensuring instant tab transitions upon Verification
+  const isTutorVerified = (t) => {
+    const ver = String(t.verificationStatus || '').toUpperCase();
+    const st = String(t.status || '').toUpperCase();
+    return ver === 'APPROVED' || ver === 'VERIFIED' || st === 'APPROVED' || st === 'VERIFIED' || t.isActive === true || t.verifiedBadge === true;
+  };
+
+  const isStudentVerified = (s) => {
+    const ver = String(s.verificationStatus || '').toUpperCase();
+    const st = String(s.status || '').toUpperCase();
+    return ver === 'APPROVED' || ver === 'VERIFIED' || st === 'APPROVED' || st === 'VERIFIED' || st === 'ACTIVE';
+  };
+
   // Tutors categorized
-  const pendingTutors = allTutors.filter(t => t.status === 'SUBMITTED' || t.status === 'NEEDS_INFORMATION' || t.verificationStatus === 'PENDING VERIFICATION' || t.verificationStatus === 'PENDING');
-  const approvedTutors = allTutors.filter(t => t.status === 'APPROVED' || t.verificationStatus === 'APPROVED' || t.verificationStatus === 'VERIFIED');
-  const rejectedTutors = allTutors.filter(t => t.status === 'REJECTED' || t.verificationStatus === 'REJECTED');
+  const pendingTutors = allTutors.filter(t => !isTutorVerified(t) && String(t.verificationStatus || t.status || '').toUpperCase() !== 'REJECTED');
+  const approvedTutors = allTutors.filter(t => isTutorVerified(t));
+  const rejectedTutors = allTutors.filter(t => String(t.status || t.verificationStatus || '').toUpperCase() === 'REJECTED');
 
   const filteredTutors = allTutors.filter(t => {
     const q = searchQuery.toLowerCase().trim();
@@ -82,13 +95,13 @@ export const AdminApprovalsView = () => {
       (t.subjects && t.subjects.some(s => s.toLowerCase().includes(q)));
 
     if (statusFilter === 'PENDING') {
-      return matchQ && (t.status === 'SUBMITTED' || t.status === 'NEEDS_INFORMATION' || t.verificationStatus === 'PENDING VERIFICATION' || t.verificationStatus === 'PENDING');
+      return matchQ && !isTutorVerified(t) && String(t.verificationStatus || t.status || '').toUpperCase() !== 'REJECTED';
     }
     if (statusFilter === 'APPROVED') {
-      return matchQ && (t.status === 'APPROVED' || t.verificationStatus === 'APPROVED' || t.verificationStatus === 'VERIFIED');
+      return matchQ && isTutorVerified(t);
     }
     if (statusFilter === 'REJECTED') {
-      return matchQ && (t.status === 'REJECTED' || t.verificationStatus === 'REJECTED');
+      return matchQ && String(t.status || t.verificationStatus || '').toUpperCase() === 'REJECTED';
     }
     return matchQ;
   });
@@ -101,13 +114,13 @@ export const AdminApprovalsView = () => {
       (s.classGrade && s.classGrade.toLowerCase().includes(q));
 
     if (statusFilter === 'PENDING') {
-      return matchQ && (s.status === 'PENDING' || s.verificationStatus === 'PENDING');
+      return matchQ && !isStudentVerified(s) && String(s.verificationStatus || s.status || '').toUpperCase() !== 'REJECTED';
     }
     if (statusFilter === 'APPROVED') {
-      return matchQ && (s.status === 'ACTIVE' || s.status === 'APPROVED' || s.verificationStatus === 'VERIFIED');
+      return matchQ && isStudentVerified(s);
     }
     if (statusFilter === 'REJECTED') {
-      return matchQ && (s.status === 'REJECTED' || s.verificationStatus === 'REJECTED');
+      return matchQ && String(s.status || s.verificationStatus || '').toUpperCase() === 'REJECTED';
     }
     return matchQ;
   });

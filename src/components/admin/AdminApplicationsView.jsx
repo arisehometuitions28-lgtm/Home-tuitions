@@ -74,8 +74,9 @@ export const AdminApplicationsView = () => {
     const candidateTutors = (tutors || []).filter(t => {
       if (!t) return false;
       const vStatus = (t.verificationStatus || t.status || 'PENDING').toUpperCase();
-      if (normalizedFilter === 'PENDING') return vStatus === 'PENDING' || vStatus === 'SUBMITTED' || vStatus === 'PENDING VERIFICATION';
-      if (normalizedFilter === 'APPROVED') return vStatus === 'APPROVED' || vStatus === 'VERIFIED';
+      const isVerified = vStatus === 'APPROVED' || vStatus === 'VERIFIED' || t.isActive === true || t.verifiedBadge === true;
+      if (normalizedFilter === 'PENDING') return !isVerified && vStatus !== 'REJECTED';
+      if (normalizedFilter === 'APPROVED') return isVerified;
       if (normalizedFilter === 'REJECTED') return vStatus === 'REJECTED';
       return true;
     });
@@ -83,7 +84,7 @@ export const AdminApplicationsView = () => {
     const synthesized = candidateTutors.map((t, idx) => ({
       id: t.id || t._id || `APP-${idx + 1}`,
       applicationNumber: t.applicationNumber || `APP-${String(t.id || idx + 1001).replace(/[^0-9]/g, '').slice(-6) || '202601'}`,
-      status: (t.verificationStatus || t.status || 'PENDING').toUpperCase() === 'APPROVED' ? 'APPROVED' : (t.status === 'REJECTED' ? 'REJECTED' : 'PENDING'),
+      status: ((t.verificationStatus || t.status || 'PENDING').toUpperCase() === 'APPROVED' || (t.verificationStatus || t.status || '').toUpperCase() === 'VERIFIED' || t.isActive) ? 'APPROVED' : (t.status === 'REJECTED' ? 'REJECTED' : 'PENDING'),
       fullName: t.fullName || t.name || 'Educator',
       qualification: t.qualification || 'Graduate Educator',
       university: t.university || 'Premier Institute',
