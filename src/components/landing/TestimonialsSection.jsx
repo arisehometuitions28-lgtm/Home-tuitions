@@ -87,9 +87,9 @@ export const TestimonialsSection = () => {
                 alignItems: 'center'
               }}>
                 <div>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                  <h3 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)' }}>
                     {item.name}
-                  </h4>
+                  </h3>
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                     {item.role}
                   </div>

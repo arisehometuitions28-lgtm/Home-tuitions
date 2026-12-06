@@ -55,9 +55,9 @@ export const ForParentsSection = ({ onGetStarted }) => {
                 <Target size={22} />
               </div>
               <div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '4px' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '4px' }}>
                   Targeted Learning Goals
-                </h4>
+                </h3>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   Every chapter is broken down into measurable milestones. Track whether your child is on track for upcoming quarterly tests or board examinations.
                 </p>
@@ -79,9 +79,9 @@ export const ForParentsSection = ({ onGetStarted }) => {
                 <Calendar size={22} />
               </div>
               <div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '4px' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '4px' }}>
                   Structured Class Timetable & Attendance
-                </h4>
+                </h3>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   Transparent logs of every home session conducted, topics covered, class duration, and automated reschedule notifications.
                 </p>
@@ -103,9 +103,9 @@ export const ForParentsSection = ({ onGetStarted }) => {
                 <TrendingUp size={22} />
               </div>
               <div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '4px' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '4px' }}>
                   Actionable Progress Reports
-                </h4>
+                </h3>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   Review conceptual strengths, topics requiring additional practice drills, and monthly performance curves.
                 </p>

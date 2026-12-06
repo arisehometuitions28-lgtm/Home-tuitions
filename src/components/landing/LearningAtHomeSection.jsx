@@ -63,9 +63,9 @@ export const LearningAtHomeSection = ({ onGetStarted }) => {
                   <Eye size={18} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
                     Parental Supervision & Child Safety
-                  </h4>
+                  </h3>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                     Classes take place right in your study or living room. Parents can easily observe teaching quality and student engagement without travel stress.
                   </p>
@@ -87,9 +87,9 @@ export const LearningAtHomeSection = ({ onGetStarted }) => {
                   <HeartHandshake size={18} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
                     Zero Screen Fatigue & Deep Focus
-                  </h4>
+                  </h3>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                     Real notebooks, physical pen-and-paper problem solving, and immediate correction of calculation steps and handwriting.
                   </p>
@@ -111,9 +111,9 @@ export const LearningAtHomeSection = ({ onGetStarted }) => {
                   <Sparkles size={18} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
                     Consistent Neighborhood Punctuality
-                  </h4>
+                  </h3>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                     Educators live right in your locality (Madhurawada, MVP Colony, Gajuwaka, Phool Bagh, Cantonment, etc.), ensuring reliable, regular schedules.
                   </p>

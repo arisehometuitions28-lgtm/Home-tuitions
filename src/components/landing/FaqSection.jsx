@@ -58,9 +58,9 @@ export const FaqSection = ({ onContactSupport }) => {
               <MessageSquare size={20} />
             </div>
             <div>
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>
                 Have a specific question about your child's syllabus?
-              </h4>
+              </h3>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                 Our Vizag academic coordinators are available Monday through Saturday.
               </p>
