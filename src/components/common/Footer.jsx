@@ -1,10 +1,12 @@
 import React from 'react';
 import { BrandLogo } from './BrandLogo';
 import { BRANDING } from '../../config/branding';
-import { MapPin, Phone, MessageSquare, ShieldCheck, Heart, Mail } from 'lucide-react';
+import { MapPin, Phone, MessageSquare, ShieldCheck, Heart, Mail, Sparkles } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
+import { useNewYear2027Phase } from '../../utils/newYear2027';
 
 export const Footer = ({ onNavigate, onOpenRegister }) => {
+  const { isDecorActive: show2027, fullGreetingUpper } = useNewYear2027Phase();
   return (
     <footer style={{
       backgroundColor: 'var(--navy-950)',
@@ -23,6 +25,25 @@ export const Footer = ({ onNavigate, onOpenRegister }) => {
           {/* Brand Info Column */}
           <div style={{ gridColumn: 'span 1' }}>
             <BrandLogo variant="primary" size="md" inverted style={{ marginBottom: '16px' }} />
+            {show2027 && (
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 12px',
+                borderRadius: '999px',
+                background: 'linear-gradient(135deg, rgba(253, 224, 71, 0.16) 0%, rgba(249, 115, 22, 0.2) 100%)',
+                border: '1px solid rgba(253, 224, 71, 0.45)',
+                color: '#FDE047',
+                fontSize: '0.72rem',
+                fontWeight: 900,
+                letterSpacing: '0.06em',
+                marginBottom: '14px'
+              }}>
+                <Sparkles size={12} color="#FDE047" />
+                <span>{fullGreetingUpper}</span>
+              </div>
+            )}
             <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '20px' }}>
               Quality offline home tuition for every learner. Connecting students and parents with background-verified home educators across Visakhapatnam and Vizianagaram.
             </p>

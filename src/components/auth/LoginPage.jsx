@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useTheme } from '../../context/ThemeContext';
 import { BRANDING } from '../../config/branding';
-import { isNewYear2027Active } from '../../utils/newYear2027';
+import { useNewYear2027Phase } from '../../utils/newYear2027';
 import {
   Mail,
   Lock,
@@ -32,7 +32,7 @@ export const LoginPage = ({
   const { loginWithCredentials } = useAuth();
   const { isDark } = useTheme();
   const toast = useToast();
-  const show2027 = isNewYear2027Active();
+  const { isDecorActive: show2027, fullGreetingUpper } = useNewYear2027Phase();
 
   const [formData, setFormData] = useState({
     email: '',
@@ -137,7 +137,7 @@ export const LoginPage = ({
               fontWeight: 900,
               letterSpacing: '0.06em'
             }}>
-              <Sparkles size={12} /> ADVANCE HAPPY NEW YEAR 2027
+              <Sparkles size={12} /> {fullGreetingUpper}
             </span>
           )}
         </div>

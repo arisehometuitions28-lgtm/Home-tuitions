@@ -1,7 +1,7 @@
 import React from 'react';
 import { Sparkles, Gift, CalendarCheck, Star } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { isNewYear2027Active } from '../../utils/newYear2027';
+import { useNewYear2027Phase } from '../../utils/newYear2027';
 
 const DIGIT_TILES = [
   { digit: '2', bg: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 100%)', delay: '0s' },
@@ -10,12 +10,58 @@ const DIGIT_TILES = [
   { digit: '7', bg: 'linear-gradient(135deg, #38BDF8 0%, #2563EB 100%)', delay: '0.6s' }
 ];
 
+const FAIRY_BULB_COLORS = ['#FDE047', '#F97316', '#34D399', '#38BDF8', '#F43F5E', '#FBBF24'];
+
+/**
+ * Festive Fairy Light String across banners during New Year 2027 celebration
+ */
+export const FairyLightsString = () => {
+  const { isDecorActive } = useNewYear2027Phase();
+  if (!isDecorActive) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-around',
+        width: '100%',
+        padding: '0 6px 4px',
+        pointerEvents: 'none',
+        overflow: 'hidden'
+      }}
+    >
+      {Array.from({ length: 18 }).map((_, idx) => {
+        const color = FAIRY_BULB_COLORS[idx % FAIRY_BULB_COLORS.length];
+        return (
+          <span
+            key={idx}
+            className="ny-fairy-bulb"
+            style={{
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              backgroundColor: color,
+              boxShadow: `0 0 8px ${color}, 0 0 14px ${color}`,
+              animationDelay: `${(idx % 6) * 0.25}s`,
+              flexShrink: 0
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
 /**
  * Continuous one-side-to-another running 2-0-2-7 separate digit tiles track.
- * Automatically hidden after January 1, 2027.
+ * Switches dynamically from ADVANCE HAPPY NEW YEAR to HAPPY NEW YEAR at Jan 1, 2027 00:00
+ * and automatically disappears after Jan 1, 2027 24:00.
  */
 export const Running2027Digits = () => {
-  if (!isNewYear2027Active()) return null;
+  const { isDecorActive, greetingUpper } = useNewYear2027Phase();
+  if (!isDecorActive) return null;
 
   const renderGroup = (groupKey) => (
     <div
@@ -62,7 +108,7 @@ export const Running2027Digits = () => {
           textTransform: 'uppercase'
         }}
       >
-        ADVANCE HAPPY NEW YEAR
+        {greetingUpper}
       </span>
       <Star size={13} color="#F59E0B" fill="#FDE047" />
     </div>
@@ -85,17 +131,71 @@ export const Running2027Digits = () => {
 };
 
 /**
- * Festive Happy New Year 2027 Top Celebration Strip for Arise Home Tuitions
- * Automatically hides after January 1, 2027.
+ * Full-Website Ambient Celebration Garlands & Sparkles Overlay (non-blocking).
+ * Automatically removed after Jan 1, 2027 24:00.
+ */
+export const NewYear2027PageGarlands = () => {
+  const { isDecorActive } = useNewYear2027Phase();
+  if (!isDecorActive) return null;
+
+  const sideSparkles = [
+    { top: '18%', left: '1.5%', color: '#F59E0B', delay: '0s' },
+    { top: '34%', right: '1.5%', color: '#F97316', delay: '0.8s' },
+    { top: '52%', left: '1.8%', color: '#10B981', delay: '1.4s' },
+    { top: '68%', right: '1.8%', color: '#38BDF8', delay: '2.1s' },
+    { top: '84%', left: '1.5%', color: '#FDE047', delay: '2.8s' },
+    { top: '90%', right: '1.5%', color: '#F59E0B', delay: '0.5s' }
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        pointerEvents: 'none',
+        zIndex: 4,
+        overflow: 'hidden'
+      }}
+    >
+      {sideSparkles.map((s, idx) => (
+        <div
+          key={idx}
+          className="ny-confetti-drift"
+          style={{
+            position: 'absolute',
+            top: s.top,
+            left: s.left,
+            right: s.right,
+            animationDelay: s.delay,
+            opacity: 0.65
+          }}
+        >
+          {idx % 2 === 0 ? (
+            <Star size={16} color={s.color} fill={s.color} />
+          ) : (
+            <Sparkles size={17} color={s.color} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/**
+ * Festive New Year 2027 Top Celebration Strip for Arise Home Tuitions
+ * Automatically switches from Advance Happy New Year 2027 -> Happy New Year 2027
+ * at Jan 1, 2027 00:00, and demolishes completely after Jan 1, 2027 24:00.
  */
 export const NewYear2027Decor = ({ onBookDemo }) => {
   const { isDark } = useTheme();
-  if (!isNewYear2027Active()) return null;
+  const { isDecorActive, fullGreeting, fullGreetingUpper } = useNewYear2027Phase();
+  if (!isDecorActive) return null;
 
   return (
     <div
       role="region"
-      aria-label="Happy New Year 2027 Celebration"
+      aria-label={fullGreeting}
       style={{
         position: 'relative',
         overflow: 'hidden',
@@ -103,10 +203,13 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
           ? 'linear-gradient(90deg, #09132B 0%, #1E293B 35%, #3B1D0A 65%, #09132B 100%)'
           : 'linear-gradient(90deg, #0F2042 0%, #1E3A8A 35%, #9A3412 70%, #0F2042 100%)',
         borderBottom: '2px solid rgba(251, 191, 36, 0.55)',
-        padding: '8px 16px 10px',
+        padding: '6px 16px 10px',
         color: '#FFFFFF'
       }}
     >
+      {/* Twinkling Fairy Lights String across the top */}
+      <FairyLightsString />
+
       {/* Continuous running 2 0 2 7 digits from left to right */}
       <Running2027Digits />
 
@@ -126,13 +229,31 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
       >
         <span
           style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            padding: '3px 10px',
+            borderRadius: '999px',
+            background: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 100%)',
+            color: '#0F172A',
+            fontSize: '0.72rem',
+            fontWeight: 900,
+            letterSpacing: '0.06em'
+          }}
+        >
+          <Sparkles size={12} color="#0F172A" />
+          {fullGreetingUpper}
+        </span>
+
+        <span
+          style={{
             fontSize: '0.86rem',
             fontWeight: 700,
             color: '#FEF3C7',
             lineHeight: 1.4
           }}
         >
-          Make 2027 Your Top-Scoring Year — Advance Happy New Year 2027! Verified Doorstep Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
+          Make 2027 Your Top-Scoring Year — Verified Doorstep Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
         </span>
 
         {typeof onBookDemo === 'function' && (
@@ -168,7 +289,9 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
  * Floating 2027 sparkles & celebratory corner crest inside HeroSection
  */
 export const NewYear2027HeroAccents = () => {
-  if (!isNewYear2027Active()) return null;
+  const { isDecorActive } = useNewYear2027Phase();
+  if (!isDecorActive) return null;
+
   return (
     <div
       aria-hidden="true"

@@ -3,7 +3,7 @@ import { PhoneCall, Mail, ArrowUpRight, Sparkles } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { InstagramIcon } from './InstagramIcon';
 import { useTheme } from '../../context/ThemeContext';
-import { isNewYear2027Active } from '../../utils/newYear2027';
+import { useNewYear2027Phase } from '../../utils/newYear2027';
 
 const CONNECT_CHANNELS = [
   {
@@ -63,7 +63,7 @@ const CONNECT_CHANNELS = [
  */
 export const QuickConnectBoxes = ({ columnsMinWidth = '340px' }) => {
   const { isDark } = useTheme();
-  const show2027 = isNewYear2027Active();
+  const { isDecorActive: show2027, fullGreeting } = useNewYear2027Phase();
 
   return (
     <div
@@ -102,7 +102,7 @@ export const QuickConnectBoxes = ({ columnsMinWidth = '340px' }) => {
           }}
         >
           <Sparkles size={12} color={isDark ? '#FDE047' : '#EA580C'} />
-          <span>Advance Happy New Year 2027 • Direct Connect Desk</span>
+          <span>{fullGreeting} • Direct Connect Desk</span>
         </div>
       )}
 

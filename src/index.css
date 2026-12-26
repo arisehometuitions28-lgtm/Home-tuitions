@@ -1096,6 +1096,40 @@ main {
   animation: nyDigitPop 1.8s ease-in-out infinite;
 }
 
+@keyframes nyBulbBlink {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes nyConfettiDrift {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(14px) rotate(18deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0.3;
+  }
+}
+
+.ny-fairy-bulb {
+  animation: nyBulbBlink 2.1s ease-in-out infinite;
+}
+
+.ny-confetti-drift {
+  animation: nyConfettiDrift 5.5s ease-in-out infinite;
+}
+
 /* Keep ARISE HOME TUITIONS brand logo straight and parallel in phone view */
 .brand-logo-container,
 .brand-logo-container * {

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
 import { MobileBottomNav } from '../common/MobileBottomNav';
-import { NewYear2027Decor } from '../common/NewYear2027Decor';
+import { NewYear2027Decor, NewYear2027PageGarlands, FairyLightsString } from '../common/NewYear2027Decor';
 import { QuickConnectBoxes } from '../common/QuickConnectBoxes';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
@@ -45,7 +45,10 @@ export const LandingPage = ({
   };
 
   return (
-    <div className="landing-page-root" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="landing-page-root" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      {/* Ambient full-website New Year 2027 celebration sparkles (auto-removed after Jan 1, 2027 24:00) */}
+      <NewYear2027PageGarlands />
+
       {/* NAVBAR */}
       <Navbar
         activeRoute="/"
@@ -135,6 +138,9 @@ export const LandingPage = ({
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
           onBookDemo={() => openBookDemo()}
         />
+
+        {/* Festive Bottom Fairy Lights Divider */}
+        <FairyLightsString />
       </main>
 
       {/* 15. FOOTER */}

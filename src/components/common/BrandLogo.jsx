@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
-import { isNewYear2027Active } from '../../utils/newYear2027';
+import { useNewYear2027Phase } from '../../utils/newYear2027';
 import brandLogoImg from '../../assets/arise-logo.jpg';
 
 /**
@@ -19,7 +19,7 @@ export const BrandLogo = ({
 }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark' || inverted;
-  const show2027 = isNewYear2027Active();
+  const { isDecorActive: show2027 } = useNewYear2027Phase();
 
   // Proportional emblem sizing
   const dimensions = {

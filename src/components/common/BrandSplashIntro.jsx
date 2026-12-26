@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import brandLogoImg from '../../assets/arise-logo.jpg';
-import { isNewYear2027Active } from '../../utils/newYear2027';
+import { useNewYear2027Phase } from '../../utils/newYear2027';
 
 /**
  * BrandSplashIntro
@@ -21,7 +21,7 @@ export const BrandSplashIntro = () => {
   });
   const [fading, setFading] = useState(false);
   const startedRef = useRef(false);
-  const show2027 = isNewYear2027Active();
+  const { isDecorActive: show2027, fullGreetingUpper, fullGreeting } = useNewYear2027Phase();
 
   useEffect(() => {
     if (!visible || startedRef.current) return;
@@ -206,7 +206,7 @@ export const BrandSplashIntro = () => {
                   fontFamily="'Outfit', sans-serif"
                 >
                   <textPath href="#ariseTopArc2027" startOffset="50%" textAnchor="middle">
-                    ★ ADVANCE HAPPY NEW YEAR 2027 ★
+                    ★ {fullGreetingUpper} ★
                   </textPath>
                 </text>
               </svg>
@@ -344,7 +344,7 @@ export const BrandSplashIntro = () => {
                 textTransform: 'uppercase'
               }}
             >
-              ★ Advance Happy New Year 2027 ★
+              ★ {fullGreeting} ★
             </span>
           )}
         </div>

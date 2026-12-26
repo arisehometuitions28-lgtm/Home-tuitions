@@ -14,7 +14,7 @@ import {
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
 import { NewYear2027HeroAccents } from '../common/NewYear2027Decor';
-import { isNewYear2027Active } from '../../utils/newYear2027';
+import { useNewYear2027Phase } from '../../utils/newYear2027';
 import mentorSessionImg from '../../assets/home-tuition-mentor.jpg';
 
 export const HeroSection = ({
@@ -25,7 +25,7 @@ export const HeroSection = ({
   onBookDemo
 }) => {
   const { isDark } = useTheme();
-  const show2027 = isNewYear2027Active();
+  const { isDecorActive: show2027, fullGreetingUpper } = useNewYear2027Phase();
   const { subjects = [] } = useData();
   const [selectedCity, setSelectedCity] = useState('vizag');
   const [selectedArea, setSelectedArea] = useState('');
@@ -125,7 +125,7 @@ export const HeroSection = ({
                 letterSpacing: '0.04em'
               }}>
                 <Sparkles size={13} color={isDark ? '#FDE047' : '#D97706'} />
-                ADVANCE HAPPY NEW YEAR 2027
+                {fullGreetingUpper}
               </span>
             )}
           </div>
