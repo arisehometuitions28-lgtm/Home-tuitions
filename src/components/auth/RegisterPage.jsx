@@ -627,13 +627,13 @@ export const RegisterPage = ({
                 cursor: 'default'
               }}
             >
-              Create Account
+              {role === 'TUTOR' ? 'Tutor Register' : 'Student Register'}
             </button>
           </div>
 
           <div style={{ marginBottom: '20px' }}>
             <h2 className="text-h2" style={{ color: 'var(--text-main)', marginBottom: '4px', fontWeight: 900 }}>
-              Create Your Account
+              {role === 'TUTOR' ? 'Tutor Registration' : 'Student Registration'}
             </h2>
             <p className="text-body" style={{ fontSize: '0.88rem', margin: 0, color: 'var(--text-secondary)' }}>
               Visakhapatnam, Vizianagaram &amp; Andhra Pradesh Home Tuitions

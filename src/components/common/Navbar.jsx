@@ -193,7 +193,7 @@ export const Navbar = ({
                   gap: '5px'
                 }}
               >
-                <span>Create Account</span>
+                <span>Student Register</span>
                 <ArrowRight size={13} />
               </button>
             </div>
@@ -294,7 +294,7 @@ export const Navbar = ({
                 onOpenRegister?.('STUDENT');
               }}
             >
-              <span>CREATE ACCOUNT</span>
+              <span>STUDENT REGISTER</span>
               <ArrowRight size={14} />
             </button>
           </div>

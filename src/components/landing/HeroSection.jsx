@@ -260,7 +260,7 @@ export const HeroSection = ({
                 cursor: 'pointer'
               }}
             >
-              <span>Create Account</span>
+              <span>Student Register</span>
               <ArrowRight size={13} />
             </button>
 
