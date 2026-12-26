@@ -58,15 +58,21 @@ export const MobileBottomNav = ({ activeTab, onSelectTab }) => {
 
         <button
           type="button"
-          className={`mobile-nav-btn ${activeTab === 'REGISTER' ? 'active' : ''}`}
+          className={`mobile-nav-btn ${activeTab === 'BOOK_DEMO' || activeTab === 'REGISTER' ? 'active' : ''}`}
           onClick={() => {
-            if (onSelectTab) onSelectTab('REGISTER');
+            if (onSelectTab) onSelectTab('BOOK_DEMO');
             else window.location.href = '/register?role=STUDENT';
           }}
-          style={{ color: 'var(--primary)' }}
+          style={{
+            color: '#ffffff',
+            background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+            borderRadius: '10px',
+            margin: '4px 2px',
+            boxShadow: '0 4px 12px rgba(249, 115, 22, 0.35)'
+          }}
         >
-          <GraduationCap size={20} />
-          <span style={{ fontWeight: 800 }}>Request</span>
+          <Sparkles size={19} color="#ffffff" />
+          <span style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.68rem' }}>Free Demo</span>
         </button>
 
         <button

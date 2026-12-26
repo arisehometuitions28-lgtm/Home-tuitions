@@ -26,6 +26,8 @@ export function validateEnquirySubmission(body = {}) {
 
   const rawCity = (body.city || body.areaLocality || body.tuitionLocality || body.locality || body.area || '').trim();
   const city = stripHtmlTags(rawCity) || 'Visakhapatnam';
+  const rawAddress = (body.address || body.fullAddress || body.homeAddress || '').trim();
+  const address = stripHtmlTags(rawAddress).slice(0, 300);
 
   const rawClass = (body.classGrade || body.academicClass || body.grade || (userType === 'Tutor / Educator' ? 'School/College Level' : 'Class 10')).trim();
   const classGrade = stripHtmlTags(rawClass);
@@ -92,8 +94,11 @@ export function validateEnquirySubmission(body = {}) {
       userType,
       role: rawRole,
       city,
-      areaLocality: city,
-      tuitionLocality: city,
+      areaLocality: stripHtmlTags((body.areaLocality || body.tuitionLocality || body.locality || city).trim()).slice(0, 120),
+      tuitionLocality: stripHtmlTags((body.tuitionLocality || body.areaLocality || body.locality || city).trim()).slice(0, 120),
+      address,
+      fullAddress: address,
+      isFreeDemo: Boolean(body.isFreeDemo || body.type === 'FREE_DEMO'),
       classGrade,
       academicClass: classGrade,
       board: stripHtmlTags((body.board || body.boardCurriculum || 'CBSE').trim()).slice(0, 50),

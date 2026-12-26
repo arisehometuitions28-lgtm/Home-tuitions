@@ -309,6 +309,10 @@ export const DataProvider = ({ children }) => {
             enquiriesRes.data.enquiries.forEach(e => {
               const reqId = e.enquiryId || e.id || e._id;
               seenIds.add(reqId);
+              const linkedReq = Array.isArray(e.tuitionRequests) && e.tuitionRequests[0] ? e.tuitionRequests[0] : null;
+              const localityStr = linkedReq?.locality || e.tuitionLocality || e.areaLocality || e.city || 'Visakhapatnam';
+              const remarksStr = e.userRemarks || e.remarks || '';
+              const isFreeDemo = e.userType === 'Free Demo Booking' || remarksStr.toUpperCase().includes('FREE DEMO');
               combinedRequests.push({
                 id: reqId,
                 reference: reqId,
@@ -319,10 +323,15 @@ export const DataProvider = ({ children }) => {
                 grade: e.academicClass || e.classGrade || 'Class 10',
                 classGrade: e.academicClass || e.classGrade || 'Class 10',
                 subjects: e.subjectsNeeded || e.subjects || ['General Academics'],
-                subject: Array.isArray(e.subjectsNeeded) ? e.subjectsNeeded.join(', ') : (e.subjectsNeeded || 'General Academics'),
-                locality: e.tuitionLocality || e.areaLocality || 'Visakhapatnam',
-                areaLocality: e.tuitionLocality || e.areaLocality || 'Visakhapatnam',
-                remarks: e.userRemarks || e.remarks || '',
+                subject: Array.isArray(e.subjectsNeeded) ? e.subjectsNeeded.join(', ') : (Array.isArray(e.subjects) ? e.subjects.join(', ') : (e.subjectsNeeded || 'General Academics')),
+                locality: localityStr,
+                areaLocality: localityStr,
+                address: localityStr,
+                city: e.city || 'Visakhapatnam',
+                preferredTime: linkedReq?.preferredTiming || '',
+                remarks: remarksStr,
+                isFreeDemo,
+                userType: e.userType || 'Student / Parent',
                 status: (e.status || 'NEW').toUpperCase(),
                 coordinationStatus: e.status === 'COORDINATED' ? 'ASSIGNED' : e.status === 'ACCEPTED' ? 'AWAITING_TUTOR_COORDINATION' : 'PENDING_REVIEW',
                 createdAt: e.createdAt,
@@ -1003,9 +1012,15 @@ export const DataProvider = ({ children }) => {
       contactNumber: newRequest.phone || newRequest.contactNumber || '',
       email: newRequest.email || '',
       academicClass: newRequest.classGrade || newRequest.grade || 'Class 10',
+      board: newRequest.board || 'CBSE',
       subjectsNeeded: Array.isArray(newRequest.subjects) ? newRequest.subjects : [newRequest.subject || 'General Academics'],
+      city: newRequest.city || 'Visakhapatnam',
       tuitionLocality: newRequest.areaLocality || newRequest.locality || 'Visakhapatnam',
-      userRemarks: newRequest.remarks || 'Offline home tuition requested from mobile device.'
+      address: newRequest.address || newRequest.fullAddress || '',
+      preferredTime: newRequest.preferredTime || '',
+      isFreeDemo: Boolean(newRequest.isFreeDemo || newRequest.type === 'FREE_DEMO'),
+      type: newRequest.type || '',
+      userRemarks: newRequest.remarks || 'Offline home tuition requested.'
     };
 
     backendApi.submitEnquiry(enquiryPayload)

@@ -1044,19 +1044,36 @@ export const AdminLayout = ({
                       filteredRequests.map(req => (
                       <tr key={req.id}>
                         <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--primary)' }}>
-                          {req.id}
+                          <div>{req.id}</div>
+                          {(req.isFreeDemo || (req.remarks || '').toUpperCase().includes('FREE DEMO')) && (
+                            <span style={{
+                              display: 'inline-block',
+                              marginTop: '4px',
+                              padding: '2px 7px',
+                              borderRadius: '999px',
+                              background: 'rgba(249, 115, 22, 0.14)',
+                              color: '#ea580c',
+                              fontSize: '0.66rem',
+                              fontWeight: 800,
+                              fontFamily: 'var(--font-sans)'
+                            }}>
+                              FREE DEMO
+                            </span>
+                          )}
                         </td>
                         <td>
                           <strong>{req.studentName}</strong>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{req.parentName}</div>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                            {req.parentName ? `${req.parentName} • ` : ''}{req.phone || req.contactNumber || 'Phone N/A'}
+                          </div>
                         </td>
                         <td>
                           <div><strong>{req.subject}</strong></div>
-                          <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{req.classGrade} ({req.board})</div>
+                          <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{req.classGrade} ({req.board || 'CBSE'})</div>
                         </td>
-                        <td>
-                          <div>{req.areaLocality}</div>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--primary)' }}>{req.mode}</div>
+                        <td style={{ maxWidth: '240px' }}>
+                          <div style={{ fontWeight: 600 }}>{req.address || req.areaLocality}{req.city && !(req.address || req.areaLocality || '').toLowerCase().includes(req.city.toLowerCase()) ? `, ${req.city}` : ''}</div>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--primary)' }}>{req.mode || 'Offline Home Tuition'}</div>
                         </td>
                         <td style={{ fontSize: '0.8rem' }}>
                           <div>{req.preferredDays?.join(', ')}</div>
@@ -1135,9 +1152,10 @@ export const AdminLayout = ({
                       </div>
 
                       <div style={{ background: 'var(--bg-surface-elevated)', padding: '10px 12px', borderRadius: '10px', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <div><span style={{ color: 'var(--text-muted)' }}>Location:</span> <strong>{req.areaLocality}</strong> ({req.mode})</div>
-                        <div><span style={{ color: 'var(--text-muted)' }}>Schedule:</span> {req.preferredDays?.join(', ')} • {req.preferredTime}</div>
-                        <div><span style={{ color: 'var(--text-muted)' }}>Budget:</span> <strong style={{ color: '#10b981' }}>{req.expectedMonthlyBudget}</strong></div>
+                        <div><span style={{ color: 'var(--text-muted)' }}>Phone:</span> <strong>{req.phone || req.contactNumber || 'N/A'}</strong></div>
+                        <div><span style={{ color: 'var(--text-muted)' }}>Address / Area:</span> <strong>{req.address || req.areaLocality}</strong> ({req.mode || 'Offline Home Tuition'})</div>
+                        <div><span style={{ color: 'var(--text-muted)' }}>Schedule:</span> {req.preferredDays?.join(', ') || 'Flexible'} • {req.preferredTime || 'Anytime'}</div>
+                        <div><span style={{ color: 'var(--text-muted)' }}>Budget:</span> <strong style={{ color: '#10b981' }}>{req.expectedMonthlyBudget || (req.isFreeDemo ? 'Free Demo First' : 'Standard')}</strong></div>
                         <div><span style={{ color: 'var(--text-muted)' }}>Assigned:</span> <strong>{req.matchedTutorName || 'Unassigned'}</strong></div>
                       </div>
 
@@ -2498,10 +2516,12 @@ export const AdminLayout = ({
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', background: 'var(--bg-surface-elevated)', padding: '14px', borderRadius: 'var(--radius-md)', fontSize: '0.84rem' }}>
               <div><strong>Subject:</strong> {reviewingRequest.subject}</div>
               <div><strong>Class & Board:</strong> {reviewingRequest.classGrade} ({reviewingRequest.board || 'CBSE'})</div>
-              <div><strong>Service Area:</strong> {reviewingRequest.areaLocality}</div>
-              <div><strong>Mode:</strong> Offline Home Tuition Only</div>
+              <div><strong>Contact Phone:</strong> {reviewingRequest.phone || reviewingRequest.contactNumber || 'N/A'}</div>
+              <div><strong>City:</strong> {reviewingRequest.city || 'Andhra Pradesh'}</div>
+              <div style={{ gridColumn: '1 / -1' }}><strong>Doorstep Address / Locality:</strong> {reviewingRequest.address || reviewingRequest.areaLocality}</div>
+              <div><strong>Mode:</strong> {reviewingRequest.isFreeDemo ? 'Free Demo Class (Offline)' : 'Offline Home Tuition Only'}</div>
               <div><strong>Schedule:</strong> {reviewingRequest.preferredDays?.join(', ') || 'Flexible'} ({reviewingRequest.preferredTime || 'Evening'})</div>
-              <div><strong>Monthly Budget:</strong> <span style={{ color: '#10b981', fontWeight: 700 }}>{reviewingRequest.expectedMonthlyBudget}</span></div>
+              <div><strong>Monthly Budget:</strong> <span style={{ color: '#10b981', fontWeight: 700 }}>{reviewingRequest.expectedMonthlyBudget || 'After Free Demo'}</span></div>
             </div>
 
             {/* Submitted Remarks / Learning Objectives */}

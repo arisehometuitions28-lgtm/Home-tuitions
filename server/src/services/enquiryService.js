@@ -71,16 +71,45 @@ export async function createEnquiry(userData, enquiryPayload) {
     'Visakhapatnam'
   ).trim();
 
-  const remarks = (
+  const fullAddress = (
+    enquiryPayload.address ||
+    enquiryPayload.fullAddress ||
+    enquiryPayload.homeAddress ||
+    ''
+  ).trim();
+
+  const combinedLocality = fullAddress
+    ? (areaLocality && !fullAddress.toLowerCase().includes(areaLocality.toLowerCase())
+      ? `${areaLocality} — ${fullAddress}`
+      : fullAddress)
+    : areaLocality;
+
+  const isFreeDemo = Boolean(enquiryPayload.isFreeDemo || enquiryPayload.type === 'FREE_DEMO');
+  const baseRemarks = (
     enquiryPayload.userRemarks ||
     enquiryPayload.remarks ||
     enquiryPayload.learningRequirements ||
     ''
   ).trim();
 
-  const userType = enquiryPayload.userType || (
-    enquiryPayload.role === 'TUTOR' ? 'Tutor / Educator' : 'Student / Parent'
-  );
+  const remarksParts = [];
+  if (isFreeDemo && !baseRemarks.toUpperCase().includes('FREE DEMO')) {
+    remarksParts.push('[FREE DEMO BOOKING]');
+  }
+  if (fullAddress) {
+    remarksParts.push(`Address: ${fullAddress}`);
+  }
+  if (enquiryPayload.preferredTime || enquiryPayload.preferredSchedule) {
+    remarksParts.push(`Preferred Time: ${enquiryPayload.preferredTime || enquiryPayload.preferredSchedule}`);
+  }
+  if (baseRemarks) {
+    remarksParts.push(baseRemarks);
+  }
+  const remarks = remarksParts.join(' | ');
+
+  const userType = isFreeDemo
+    ? 'Free Demo Booking'
+    : (enquiryPayload.userType || (enquiryPayload.role === 'TUTOR' ? 'Tutor / Educator' : 'Student / Parent'));
 
   const city = enquiryPayload.city || 'Visakhapatnam';
   const uniqueId = generateEnquiryId();
@@ -128,7 +157,7 @@ export async function createEnquiry(userData, enquiryPayload) {
         studentId: studentProfileRecord?.id || null,
         academicClass: classGrade,
         subjects,
-        locality: areaLocality,
+        locality: combinedLocality.slice(0, 250),
         city,
         budget: enquiryPayload.budget || enquiryPayload.budgetPreference || null,
         preferredTiming: enquiryPayload.preferredTime || enquiryPayload.preferredSchedule || null,
@@ -143,7 +172,7 @@ export async function createEnquiry(userData, enquiryPayload) {
   try {
     sendTelegramNotification({
       ...enquiry,
-      areaLocality,
+      areaLocality: combinedLocality,
       academicClass: classGrade,
       parentName: enquiryPayload.parentName || ''
     }).catch((err) => {

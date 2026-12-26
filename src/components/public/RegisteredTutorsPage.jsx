@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
+import { BookDemoModal } from './BookDemoModal';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import { Modal } from '../common/Modal';
@@ -34,8 +35,9 @@ export const RegisteredTutorsPage = ({
   onOpenLogin,
   onOpenRegister
 }) => {
-  const { tutors = [], areas = [], subjects = [], addTuitionRequest } = useData();
+  const { tutors = [], areas = [], subjects = [], addTuitionRequest, createTuitionRequest } = useData();
   const toast = useToast();
+  const [isDemoOpen, setIsDemoOpen] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('ALL');
@@ -169,19 +171,25 @@ export const RegisteredTutorsPage = ({
     setBookingConfirmationId(confId);
     setBookingStep(2);
 
-    if (addTuitionRequest) {
-      addTuitionRequest({
+    const submitReq = createTuitionRequest || addTuitionRequest;
+    if (submitReq) {
+      submitReq({
         id: confId,
         studentName: bookingData.studentName || 'Learner',
         parentName: bookingData.parentName || 'Parent',
         phone: bookingData.phone || '9999999999',
+        contactNumber: bookingData.phone || '9999999999',
         subject: bookingData.subject,
         grade: bookingData.classGrade,
+        classGrade: bookingData.classGrade,
         preferredMode: bookingData.mode,
         locality: bookingData.address,
+        areaLocality: bookingData.address,
+        address: bookingData.address,
         tutorId: bookingTutor.id,
         tutorName: bookingTutor.fullName || bookingTutor.name,
-        type: bookingType,
+        type: bookingType === 'DEMO' ? 'FREE_DEMO' : bookingType,
+        isFreeDemo: bookingType === 'DEMO',
         status: 'PENDING',
         createdAt: new Date().toISOString()
       });
@@ -198,35 +206,105 @@ export const RegisteredTutorsPage = ({
         onNavigate={onNavigate}
         onOpenLogin={onOpenLogin}
         onOpenRegister={onOpenRegister}
+        onBookDemo={() => setIsDemoOpen(true)}
       />
 
-      <main style={{ flex: 1, padding: '40px 24px 80px' }}>
+      <main style={{ flex: 1, padding: '36px 24px 80px' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          {/* Header Banner */}
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '6px 16px',
-              borderRadius: '999px',
-              backgroundColor: 'rgba(20, 184, 166, 0.1)',
-              border: '1px solid rgba(20, 184, 166, 0.3)',
-              marginBottom: '12px'
-            }}>
-              <ShieldCheck size={16} color="var(--secondary)" />
-              <span style={{ fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.04em', color: 'var(--secondary)' }}>
-                100% Admin Vetted & Background Verified Educators
+          {/* Attractive Header Showcase Banner */}
+          <div
+            className="glass-panel-elevated"
+            style={{
+              textAlign: 'center',
+              marginBottom: '28px',
+              padding: '32px 24px',
+              borderRadius: '22px',
+              background: 'linear-gradient(135deg, rgba(15, 32, 66, 0.96) 0%, rgba(30, 58, 138, 0.92) 60%, rgba(234, 88, 12, 0.85) 100%)',
+              color: '#ffffff',
+              border: '1px solid rgba(255,255,255,0.16)',
+              boxShadow: '0 20px 44px rgba(15, 32, 66, 0.2)'
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px', marginBottom: '14px' }}>
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '5px 12px',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(16, 185, 129, 0.22)',
+                border: '1px solid rgba(110, 231, 183, 0.45)',
+                color: '#6EE7B7',
+                fontSize: '0.76rem',
+                fontWeight: 800
+              }}>
+                <ShieldCheck size={14} /> 100% Verified Tutors
+              </span>
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '5px 12px',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(249, 115, 22, 0.28)',
+                border: '1px solid rgba(253, 186, 116, 0.5)',
+                color: '#FED7AA',
+                fontSize: '0.76rem',
+                fontWeight: 800
+              }}>
+                <Sparkles size={14} /> Free Demo Class
+              </span>
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '5px 12px',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                color: '#F8FAFC',
+                fontSize: '0.76rem',
+                fontWeight: 800
+              }}>
+                <MapPin size={14} /> Across Vizag, Vizianagaram & Andhra Pradesh
               </span>
             </div>
 
-            <h1 className="text-h1" style={{ color: 'var(--text-main)', margin: '4px 0 12px 0' }}>
+            <h1 className="text-h1" style={{ color: '#ffffff', margin: '4px 0 10px 0' }}>
               Find Your Ideal Home Tutor
             </h1>
 
-            <p style={{ maxWidth: '680px', margin: '0 auto', fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              Browse verified local educators for 1-on-1 offline home tutoring or interactive online sessions across all grades and competitive exam streams.
+            <p style={{ maxWidth: '680px', margin: '0 auto 22px', fontSize: '1rem', color: '#E2E8F0', lineHeight: 1.6 }}>
+              Browse verified local educators for 1-on-1 offline home tutoring across all grades, CBSE/ICSE/State boards, and competitive exam streams.
             </p>
+
+            <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '12px' }}>
+              <button
+                type="button"
+                className="btn btn-sunrise"
+                onClick={() => setIsDemoOpen(true)}
+                style={{ fontWeight: 900, padding: '12px 24px', fontSize: '0.95rem', boxShadow: '0 8px 20px rgba(249, 115, 22, 0.45)' }}
+              >
+                <Sparkles size={17} /> Book a Free Demo Class
+              </button>
+              <a
+                href="tel:6300522644"
+                className="btn"
+                style={{
+                  background: '#10b981',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  padding: '12px 22px',
+                  fontSize: '0.95rem',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px'
+                }}
+              >
+                <PhoneCall size={17} /> Call 6300522644
+              </a>
+            </div>
           </div>
 
           {/* Search & Filter Suite */}
@@ -1032,6 +1110,11 @@ export const RegisteredTutorsPage = ({
       <Footer
         onNavigate={onNavigate}
         onOpenRegister={onOpenRegister}
+      />
+
+      <BookDemoModal
+        isOpen={isDemoOpen}
+        onClose={() => setIsDemoOpen(false)}
       />
     </div>
   );

@@ -6,7 +6,21 @@ let prismaInstance = null;
 export function getPrismaClient() {
   if (!prismaInstance) {
     const isDev = env.NODE_ENV !== 'production';
+    let dbUrl = env.DATABASE_URL || process.env.DATABASE_URL || '';
+    if (dbUrl && dbUrl.startsWith('postgres')) {
+      const sep = dbUrl.includes('?') ? '&' : '?';
+      if (!dbUrl.includes('pool_timeout=')) {
+        dbUrl += `${sep}pool_timeout=30`;
+      }
+      if (!dbUrl.includes('connect_timeout=')) {
+        dbUrl += `&connect_timeout=15`;
+      }
+      if (dbUrl.includes('-pooler.') && !dbUrl.includes('pgbouncer=')) {
+        dbUrl += `&pgbouncer=true`;
+      }
+    }
     prismaInstance = new PrismaClient({
+      ...(dbUrl ? { datasources: { db: { url: dbUrl } } } : {}),
       log: isDev ? ['warn', 'error'] : ['error'],
       errorFormat: 'pretty'
     });

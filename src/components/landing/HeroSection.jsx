@@ -1,25 +1,29 @@
 import React, { useState } from 'react';
-import { Button } from '../ui/Button';
 import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
   MapPin,
   Search,
-  BookOpen,
-  GraduationCap,
   Home,
   CheckCircle2,
-  Users,
   PhoneCall,
-  Clock
+  CalendarCheck,
+  Award
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
+import mentorSessionImg from '../../assets/home-tuition-mentor.jpg';
 
-export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect, onExploreTutors }) => {
+export const HeroSection = ({
+  onRegisterStudent,
+  onRegisterTutor,
+  onLetsConnect,
+  onExploreTutors,
+  onBookDemo
+}) => {
   const { isDark } = useTheme();
-  const { cities = [], areas = [], subjects = [] } = useData();
+  const { areas = [], subjects = [] } = useData();
   const [selectedCity, setSelectedCity] = useState('vizag');
   const [selectedArea, setSelectedArea] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
@@ -29,9 +33,23 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
 
   const handleSearchRequirement = (e) => {
     e.preventDefault();
-    if (onRegisterStudent) {
+    const cityName =
+      selectedCity === 'vizag'
+        ? 'Visakhapatnam'
+        : selectedCity === 'vzm'
+          ? 'Vizianagaram'
+          : 'Andhra Pradesh';
+
+    if (onBookDemo) {
+      onBookDemo({
+        city: cityName,
+        area: selectedArea,
+        subject: selectedSubject,
+        classGrade: selectedClass
+      });
+    } else if (onRegisterStudent) {
       onRegisterStudent({
-        city: selectedCity === 'vizag' ? 'Visakhapatnam' : 'Vizianagaram',
+        city: cityName,
         area: selectedArea,
         subject: selectedSubject,
         classGrade: selectedClass
@@ -44,7 +62,7 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
       id="hero"
       style={{
         position: 'relative',
-        padding: '60px 24px 80px',
+        padding: '44px 24px 72px',
         overflow: 'hidden',
         minHeight: '85vh',
         display: 'flex',
@@ -64,33 +82,70 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
         width: '100%',
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-        gap: '48px',
+        gap: '40px',
         alignItems: 'center',
         position: 'relative',
         zIndex: 2
       }}>
-        {/* Left Column: Enterprise Headline, Message & Actions */}
+        {/* Left Column: Headline, Trust Badges, Highlighted Demo & Find Tutor CTAs, Realistic Tuition Card */}
         <div style={{ maxWidth: '640px' }}>
-          {/* Top Badges: Offline Mode + Vivekananda Inspiration */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginBottom: '18px' }}>
-            <div style={{
+          {/* 3 Highlighted Trust Badges */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '18px' }}>
+            <span style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '6px 14px',
+              gap: '6px',
+              padding: '6px 13px',
               borderRadius: '999px',
-              background: isDark ? 'rgba(249, 115, 22, 0.18)' : '#FFF7ED',
-              border: isDark ? '1px solid rgba(249, 115, 22, 0.4)' : '1.5px solid #FDBA74',
-              color: isDark ? '#fb923c' : '#C2410C',
-              boxShadow: isDark ? 'none' : '0 1px 3px rgba(234, 88, 12, 0.1)'
+              background: isDark ? 'rgba(16, 185, 129, 0.18)' : '#ECFDF5',
+              border: isDark ? '1px solid rgba(16, 185, 129, 0.4)' : '1.5px solid #6EE7B7',
+              color: isDark ? '#34d399' : '#065F46',
+              fontSize: '0.76rem',
+              fontWeight: 800,
+              letterSpacing: '0.02em'
             }}>
-              <Home size={14} color={isDark ? '#fb923c' : '#C2410C'} />
-              <span style={{ fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                100% Offline Home Tuition • Vizag & Vizianagaram
-              </span>
-            </div>
+              <ShieldCheck size={14} color={isDark ? '#34d399' : '#059669'} />
+              100% Verified Tutors
+            </span>
 
-            <div style={{
+            <button
+              type="button"
+              onClick={() => onBookDemo?.()}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 13px',
+                borderRadius: '999px',
+                background: isDark ? 'rgba(249, 115, 22, 0.2)' : '#FFF7ED',
+                border: isDark ? '1px solid rgba(249, 115, 22, 0.45)' : '1.5px solid #FB923C',
+                color: isDark ? '#fb923c' : '#C2410C',
+                fontSize: '0.76rem',
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
+            >
+              <Sparkles size={13} color={isDark ? '#fb923c' : '#EA580C'} />
+              Free Demo Class
+            </button>
+
+            <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '6px 13px',
+              borderRadius: '999px',
+              background: isDark ? 'rgba(59, 130, 246, 0.18)' : '#EFF6FF',
+              border: isDark ? '1px solid rgba(59, 130, 246, 0.4)' : '1.5px solid #93C5FD',
+              color: isDark ? '#93C5FD' : '#1E3A8A',
+              fontSize: '0.76rem',
+              fontWeight: 800
+            }}>
+              <MapPin size={13} color={isDark ? '#60A5FA' : '#1D4ED8'} />
+              Trusted Home Tuitions Across Vizag, Vizianagaram & Andhra Pradesh
+            </span>
+
+            <span style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
@@ -99,24 +154,23 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
               background: isDark ? 'rgba(245, 158, 11, 0.18)' : '#FEF3C7',
               border: isDark ? '1px solid rgba(245, 158, 11, 0.4)' : '1.5px solid #FCD34D',
               color: isDark ? '#fbbf24' : '#B45309',
-              fontSize: '0.78rem',
-              fontWeight: 800,
-              boxShadow: isDark ? 'none' : '0 1px 3px rgba(217, 119, 6, 0.1)'
+              fontSize: '0.76rem',
+              fontWeight: 800
             }}>
               <Sparkles size={13} color={isDark ? '#fbbf24' : '#B45309'} />
               <span>Verified Mentors • Doorstep Learning</span>
-            </div>
+            </span>
           </div>
 
           {/* Main Headline */}
           <h1 style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2.4rem, 4.2vw, 3.8rem)',
+            fontSize: 'clamp(2.2rem, 4.1vw, 3.6rem)',
             fontWeight: 900,
-            lineHeight: 1.15,
-            letterSpacing: '-0.02em',
+            lineHeight: 1.14,
+            letterSpacing: '-0.025em',
             color: 'var(--text-main)',
-            marginBottom: '20px'
+            marginBottom: '16px'
           }}>
             The Right Tutor. <br />
             <span style={{
@@ -132,25 +186,46 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
 
           {/* Supporting Message */}
           <p style={{
-            fontSize: '1.1rem',
+            fontSize: '1.05rem',
             color: isDark ? 'var(--text-secondary)' : '#334155',
             fontWeight: 500,
-            lineHeight: 1.65,
-            marginBottom: '32px',
+            lineHeight: 1.6,
+            marginBottom: '24px',
             maxWidth: '580px'
           }}>
-            Personalized 1-on-1 home tuition connecting students and parents with vetted, verified educators across all grades and boards. Experience measurable academic progress with complete peace of mind.
+            Personalized 1-on-1 offline home tuition across Vizag, Vizianagaram & Andhra Pradesh. Book a Free Demo Class at your doorstep with 100% admin-verified tutors.
           </p>
 
-          {/* Main Action Buttons */}
+          {/* Highlighted Main Action Buttons: BOOK A FREE DEMO + FIND A TUTOR */}
           <div style={{
             display: 'flex',
             flexWrap: 'wrap',
-            gap: '14px',
+            gap: '12px',
             alignItems: 'center',
-            marginBottom: '36px'
+            marginBottom: '26px'
           }}>
             <button
+              type="button"
+              className="btn btn-sunrise btn-lg"
+              onClick={() => onBookDemo?.()}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '9px',
+                padding: '14px 26px',
+                fontSize: '1rem',
+                fontWeight: 900,
+                boxShadow: '0 10px 26px rgba(249, 115, 22, 0.38)',
+                border: '2px solid rgba(255,255,255,0.28)'
+              }}
+            >
+              <CalendarCheck size={19} />
+              <span>Book a Free Demo</span>
+              <ArrowRight size={17} />
+            </button>
+
+            <button
+              type="button"
               className="btn btn-primary btn-lg"
               onClick={() => {
                 if (typeof onExploreTutors === 'function') onExploreTutors();
@@ -160,208 +235,293 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '14px 26px',
+                padding: '14px 24px',
                 fontSize: '0.98rem',
-                fontWeight: 800
+                fontWeight: 800,
+                background: 'linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%)',
+                boxShadow: '0 8px 22px rgba(15, 32, 66, 0.25)'
               }}
             >
               <Search size={18} />
-              Find My Tutor
-              <ArrowRight size={16} />
+              <span>Find a Tutor</span>
             </button>
-
-            <a
-              href="#how-it-works"
-              className="btn btn-secondary btn-lg"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '14px 24px',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                textDecoration: 'none'
-              }}
-            >
-              <Sparkles size={18} />
-              Explore How It Works
-            </a>
           </div>
 
-          {/* Quick Value Bullets */}
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '18px',
-            fontSize: '0.88rem',
-            color: isDark ? 'var(--text-secondary)' : '#1E293B',
-            fontWeight: 600
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={16} color={isDark ? '#34d399' : '#059669'} />
-              <span>Admin-Verified Tutors</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Home size={16} color={isDark ? '#818cf8' : '#4F46E5'} />
-              <span>Face-to-Face At Your Doorstep</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <CheckCircle2 size={16} color={isDark ? '#38bdf8' : '#0284c7'} />
-              <span>All Educational Backgrounds</span>
+          {/* Realistic Teacher Teaching Student Visual Card with Clickable Call Symbol (6300522644) */}
+          <div
+            style={{
+              position: 'relative',
+              borderRadius: '20px',
+              overflow: 'hidden',
+              border: isDark ? '1.5px solid rgba(255, 255, 255, 0.14)' : '2px solid #E2DBD0',
+              boxShadow: isDark
+                ? '0 20px 40px rgba(0, 0, 0, 0.45)'
+                : '0 16px 36px rgba(15, 23, 42, 0.12)',
+              background: isDark ? '#0F1D38' : '#FFFFFF'
+            }}
+          >
+            <div style={{ position: 'relative', height: '240px', overflow: 'hidden' }}>
+              <img
+                src={mentorSessionImg}
+                alt="Verified home tutor teaching a student 1-on-1 at home"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center 25%',
+                  display: 'block'
+                }}
+                onError={(e) => {
+                  e.currentTarget.src = '/home-tuition-mentor.jpg';
+                }}
+              />
+              {/* Subtle dark gradient at bottom for high-contrast overlay */}
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, rgba(10,25,47,0.08) 35%, rgba(7,15,30,0.85) 100%)'
+                }}
+              />
+
+              {/* Top-left Verified Tag */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  left: '12px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '5px 11px',
+                  borderRadius: '999px',
+                  background: 'rgba(16, 185, 129, 0.94)',
+                  color: '#ffffff',
+                  fontSize: '0.72rem',
+                  fontWeight: 800,
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.25)'
+                }}
+              >
+                <Award size={13} />
+                1-on-1 Doorstep Home Tuition
+              </div>
+
+              {/* Bottom bar inside realistic photo: caption + direct clickable Call Symbol to 6300522644 */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: '14px',
+                  right: '14px',
+                  bottom: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                  flexWrap: 'wrap'
+                }}
+              >
+                <div style={{ color: '#ffffff' }}>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 800, lineHeight: 1.2 }}>
+                    Personalized Mentor Guidance at Home
+                  </div>
+                  <div style={{ fontSize: '0.74rem', color: '#E2E8F0', fontWeight: 500 }}>
+                    Instant Tutor Match • Call Coordinator Directly
+                  </div>
+                </div>
+
+                <a
+                  href="tel:6300522644"
+                  aria-label="Call Arise Home Tuitions Coordinator at 6300522644"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '9px 15px',
+                    borderRadius: '999px',
+                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    color: '#ffffff',
+                    fontWeight: 900,
+                    fontSize: '0.84rem',
+                    textDecoration: 'none',
+                    boxShadow: '0 6px 18px rgba(16, 185, 129, 0.45)',
+                    border: '1.5px solid rgba(255,255,255,0.45)',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  <PhoneCall size={16} />
+                  <span>6300522644</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Offline Tuition Requirement Widget */}
-        <div className="glass-panel-elevated" style={{
-          padding: '32px 28px',
-          borderRadius: 'var(--radius-xl)',
-          backgroundColor: isDark ? 'var(--bg-card)' : '#FFFFFF',
-          border: isDark ? '1px solid var(--border-subtle)' : '1.5px solid #E2E8F0',
-          boxShadow: isDark
-            ? '0 20px 40px rgba(0, 0, 0, 0.5)'
-            : '0 20px 45px -10px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05)',
-          position: 'relative',
-          overflow: 'hidden'
-        }}>
+        {/* Right Column: Attractive Find Your Local Home Tutor Widget */}
+        <div
+          className="glass-panel-elevated"
+          style={{
+            padding: '28px 26px',
+            borderRadius: '22px',
+            backgroundColor: isDark ? 'var(--bg-card)' : '#FFFFFF',
+            border: isDark ? '1.5px solid rgba(249, 115, 22, 0.35)' : '2px solid #FED7AA',
+            boxShadow: isDark
+              ? '0 24px 48px rgba(0, 0, 0, 0.55)'
+              : '0 22px 48px -10px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(249, 115, 22, 0.08)',
+            position: 'relative',
+            overflow: 'hidden'
+          }}
+        >
+          {/* Top gradient accent bar */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '5px',
+              background: 'linear-gradient(90deg, #0F2042 0%, #F97316 55%, #10B981 100%)'
+            }}
+          />
+
           <div style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: '20px',
+            marginBottom: '18px',
             borderBottom: '1px solid var(--border-subtle)',
-            paddingBottom: '16px'
+            paddingBottom: '14px',
+            paddingTop: '4px'
           }}>
             <div>
               <span style={{
-                fontSize: '0.74rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontSize: '0.72rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: isDark ? 'var(--primary)' : '#4338CA'
+                color: '#EA580C'
               }}>
-                Direct Offline Tuition Inquiry
+                <Sparkles size={12} /> Quick Tutor Finder • Free Demo
               </span>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: '2px 0 0' }}>
-                Find Your Local Home Tutor
+              <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', margin: '3px 0 0' }}>
+                Find a Home Tutor Near You
               </h3>
             </div>
             <div style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: isDark ? 'rgba(99, 102, 241, 0.2)' : '#EEF2FF',
-              color: 'var(--primary)',
+              width: '44px',
+              height: '44px',
+              borderRadius: '14px',
+              background: 'linear-gradient(135deg, #0F2042 0%, #F97316 100%)',
+              color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              boxShadow: '0 6px 14px rgba(249, 115, 22, 0.25)'
             }}>
               <Search size={20} />
             </div>
           </div>
 
-          <form onSubmit={handleSearchRequirement} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <form onSubmit={handleSearchRequirement} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
             {/* City Selection */}
             <div>
-              <div className="form-label" style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
-                1. Select City (AP)
+              <div className="form-label" style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
+                1. Select City (Andhra Pradesh)
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                <button
-                  type="button"
-                  onClick={() => { setSelectedCity('vizag'); setSelectedArea(''); }}
-                  style={{
-                    padding: '10px 14px',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1.5px solid',
-                    borderColor: selectedCity === 'vizag' ? 'var(--primary)' : 'var(--border-subtle)',
-                    backgroundColor: selectedCity === 'vizag'
-                      ? (isDark ? 'rgba(99, 102, 241, 0.25)' : 'var(--primary)')
-                      : (isDark ? 'var(--bg-surface-elevated)' : '#F8FAFC'),
-                    color: selectedCity === 'vizag'
-                      ? '#ffffff'
-                      : (isDark ? 'var(--text-secondary)' : '#334155'),
-                    fontWeight: 700,
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    boxShadow: selectedCity === 'vizag' ? '0 2px 8px var(--primary-glow)' : 'none',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  <MapPin size={14} color={selectedCity === 'vizag' ? '#ffffff' : 'var(--primary)'} />
-                  Visakhapatnam
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setSelectedCity('vzm'); setSelectedArea(''); }}
-                  style={{
-                    padding: '10px 14px',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1.5px solid',
-                    borderColor: selectedCity === 'vzm' ? 'var(--primary)' : 'var(--border-subtle)',
-                    backgroundColor: selectedCity === 'vzm'
-                      ? (isDark ? 'rgba(99, 102, 241, 0.25)' : 'var(--primary)')
-                      : (isDark ? 'var(--bg-surface-elevated)' : '#F8FAFC'),
-                    color: selectedCity === 'vzm'
-                      ? '#ffffff'
-                      : (isDark ? 'var(--text-secondary)' : '#334155'),
-                    fontWeight: 700,
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    boxShadow: selectedCity === 'vzm' ? '0 2px 8px var(--primary-glow)' : 'none',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  <MapPin size={14} color={selectedCity === 'vzm' ? '#ffffff' : 'var(--primary)'} />
-                  Vizianagaram
-                </button>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                {[
+                  { id: 'vizag', label: 'Vizag' },
+                  { id: 'vzm', label: 'Vizianagaram' },
+                  { id: 'ap', label: 'Across AP' }
+                ].map(cityItem => {
+                  const isActive = selectedCity === cityItem.id;
+                  return (
+                    <button
+                      key={cityItem.id}
+                      type="button"
+                      onClick={() => { setSelectedCity(cityItem.id); setSelectedArea(''); }}
+                      style={{
+                        padding: '10px 8px',
+                        borderRadius: 'var(--radius-md)',
+                        border: '1.5px solid',
+                        borderColor: isActive ? 'var(--primary)' : 'var(--border-subtle)',
+                        backgroundColor: isActive
+                          ? (isDark ? 'rgba(59, 130, 246, 0.3)' : 'var(--primary)')
+                          : (isDark ? 'var(--bg-surface-elevated)' : '#F8FAFC'),
+                        color: isActive ? '#ffffff' : (isDark ? 'var(--text-secondary)' : '#334155'),
+                        fontWeight: 700,
+                        fontSize: '0.8rem',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '4px',
+                        boxShadow: isActive ? '0 3px 10px var(--primary-glow)' : 'none',
+                        transition: 'all 0.2s ease'
+                      }}
+                    >
+                      <MapPin size={13} color={isActive ? '#ffffff' : 'var(--primary)'} />
+                      <span>{cityItem.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Neighborhood Colony */}
             <div>
-              <label htmlFor="herosection-2-neighborhood-colony-area" className="form-label" style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
+              <label htmlFor="herosection-2-neighborhood-colony-area" className="form-label" style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
                 2. Neighborhood Colony / Area
               </label>
-              <select
-                id="herosection-2-neighborhood-colony-area" name="2NeighborhoodColonyArea"
-                className="form-select"
-                value={selectedArea}
-                onChange={(e) => setSelectedArea(e.target.value)}
-                style={{
-                  margin: 0,
-                  backgroundColor: isDark ? 'var(--bg-input)' : '#FFFFFF',
-                  color: 'var(--text-main)',
-                  border: isDark ? '1px solid var(--border-subtle)' : '1.5px solid #CBD5E1',
-                  fontWeight: 500
-                }}
-                required
-              >
-                <option value="">-- Choose Locality --</option>
-                {activeAreas.map(a => (
-                  <option key={a.id} value={a.name}>
-                    {a.name} ({a.zone})
-                  </option>
-                ))}
-              </select>
+              {selectedCity === 'ap' ? (
+                <input
+                  id="herosection-2-neighborhood-colony-area"
+                  name="2NeighborhoodColonyArea"
+                  type="text"
+                  className="form-input"
+                  placeholder="Enter your city & locality (e.g. Vijayawada, Benz Circle)"
+                  value={selectedArea}
+                  onChange={(e) => setSelectedArea(e.target.value)}
+                  style={{ margin: 0 }}
+                  required
+                />
+              ) : (
+                <select
+                  id="herosection-2-neighborhood-colony-area"
+                  name="2NeighborhoodColonyArea"
+                  className="form-select"
+                  value={selectedArea}
+                  onChange={(e) => setSelectedArea(e.target.value)}
+                  style={{
+                    margin: 0,
+                    backgroundColor: isDark ? 'var(--bg-input)' : '#FFFFFF',
+                    color: 'var(--text-main)',
+                    border: isDark ? '1px solid var(--border-subtle)' : '1.5px solid #CBD5E1',
+                    fontWeight: 500
+                  }}
+                  required
+                >
+                  <option value="">-- Choose Locality --</option>
+                  {activeAreas.map(a => (
+                    <option key={a.id} value={a.name}>
+                      {a.name} ({a.zone})
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
 
-            {/* Class / Educational Level */}
+            {/* Class / Educational Level & Subject */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div>
-                <label htmlFor="herosection-3-class-level" className="form-label" style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
-                  3. Class / Level
+                <label htmlFor="herosection-3-class-level" className="form-label" style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
+                  3. Class / Course
                 </label>
                 <select
-                  id="herosection-3-class-level" name="3ClassLevel"
+                  id="herosection-3-class-level"
+                  name="3ClassLevel"
                   className="form-select"
                   value={selectedClass}
                   onChange={(e) => setSelectedClass(e.target.value)}
@@ -379,18 +539,20 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
                   <option value="Middle School (Class 6-8)">Middle School (Class 6–8)</option>
                   <option value="Class 9">Class 9 (CBSE / State)</option>
                   <option value="Class 10 (Board Exam)">Class 10 (Board Exam)</option>
-                  <option value="Intermediate / Class 11-12">Inter / Class 11–12 (MPC / BiPC)</option>
-                  <option value="IIT-JEE / NEET">IIT-JEE / NEET Foundation</option>
-                  <option value="Degree / Advanced">Degree / Advanced</option>
+                  <option value="Intermediate (Class 11-12 MPC)">Inter +1/+2 (MPC)</option>
+                  <option value="Intermediate (Class 11-12 BiPC)">Inter +1/+2 (BiPC)</option>
+                  <option value="IIT-JEE / NEET Foundation">IIT-JEE / NEET Foundation</option>
+                  <option value="Spoken English & Computer">Spoken English / Computer</option>
                 </select>
               </div>
 
               <div>
-                <label htmlFor="herosection-4-subject" className="form-label" style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
+                <label htmlFor="herosection-4-subject" className="form-label" style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: isDark ? 'var(--text-secondary)' : '#0F172A', fontWeight: 800 }}>
                   4. Subject
                 </label>
                 <select
-                  id="herosection-4-subject" name="4Subject"
+                  id="herosection-4-subject"
+                  name="4Subject"
                   className="form-select"
                   value={selectedSubject}
                   onChange={(e) => setSelectedSubject(e.target.value)}
@@ -413,42 +575,72 @@ export const HeroSection = ({ onRegisterStudent, onRegisterTutor, onLetsConnect,
               </div>
             </div>
 
-            {/* Offline Mode Guarantee Badge */}
+            {/* Trust Guarantee Badge */}
             <div style={{
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
               gap: '8px',
+              flexWrap: 'wrap',
               padding: '10px 14px',
               backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : '#ECFDF5',
               border: isDark ? '1px solid rgba(16, 185, 129, 0.3)' : '1.5px solid #A7F3D0',
               borderRadius: 'var(--radius-md)',
-              fontSize: '0.82rem',
+              fontSize: '0.8rem',
               color: isDark ? '#34d399' : '#065F46',
               fontWeight: 600
             }}>
-              <CheckCircle2 size={16} color={isDark ? '#34d399' : '#047857'} />
-              <span><strong>Guaranteed Offline:</strong> Verified teacher visits student's home.</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <CheckCircle2 size={15} color={isDark ? '#34d399' : '#047857'} />
+                <strong>Free Demo Class</strong> at your doorstep
+              </span>
+              <a
+                href="tel:6300522644"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: isDark ? '#34d399' : '#047857', fontWeight: 800, textDecoration: 'none' }}
+              >
+                <PhoneCall size={13} /> 6300522644
+              </a>
             </div>
 
-            {/* Submit Requirement CTA */}
+            {/* Attractive Submit CTA */}
             <button
               type="submit"
               className="btn btn-sunrise"
               style={{
                 width: '100%',
-                padding: '13px',
-                fontSize: '0.98rem',
-                fontWeight: 800,
+                padding: '14px',
+                fontSize: '1rem',
+                fontWeight: 900,
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '8px'
+                gap: '8px',
+                boxShadow: '0 8px 20px rgba(249, 115, 22, 0.3)'
               }}
             >
-              <Search size={17} />
-              Find My Tutor
-              <ArrowRight size={16} />
+              <CalendarCheck size={18} />
+              <span>Book a Free Demo & Find Tutor</span>
+              <ArrowRight size={17} />
             </button>
+
+            <div style={{ textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              Want to browse verified tutors first?{' '}
+              <button
+                type="button"
+                onClick={() => onExploreTutors?.()}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--primary)',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  textDecoration: 'underline',
+                  padding: 0
+                }}
+              >
+                Explore Verified Tutors →
+              </button>
+            </div>
           </form>
         </div>
       </div>

@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
 import { MobileBottomNav } from '../common/MobileBottomNav';
+import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
 import { AnnouncementsSection } from './AnnouncementsSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
@@ -22,6 +23,14 @@ export const LandingPage = ({
   onOpenLogin,
   onOpenRegister
 }) => {
+  const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const [demoPrefill, setDemoPrefill] = useState(null);
+
+  const openBookDemo = (prefill = null) => {
+    setDemoPrefill(prefill);
+    setIsDemoOpen(true);
+  };
+
   const handleScrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
@@ -45,6 +54,7 @@ export const LandingPage = ({
         onNavigate={handleNavAction}
         onOpenLogin={onOpenLogin}
         onOpenRegister={onOpenRegister}
+        onBookDemo={() => openBookDemo()}
       />
 
       <main style={{ flex: 1 }}>
@@ -66,6 +76,7 @@ export const LandingPage = ({
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
           onLetsConnect={() => onNavigate?.('/contact')}
           onExploreTutors={() => onNavigate?.('/tutors')}
+          onBookDemo={(prefill) => openBookDemo(prefill)}
         />
 
         {/* 5. TRUST INDICATORS (Real Database counts only, no fake statistics) */}
@@ -76,7 +87,7 @@ export const LandingPage = ({
 
         {/* 5. FOR STUDENTS & PARENTS */}
         <ForStudentsSection
-          onRegisterStudent={() => onOpenRegister?.('STUDENT')}
+          onRegisterStudent={() => openBookDemo()}
         />
 
         {/* 6. FOR TUTORS */}
@@ -84,29 +95,30 @@ export const LandingPage = ({
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
         />
 
-        {/* 7. POPULAR SUBJECTS */}
+        {/* 7. POPULAR COURSES & SUBJECTS */}
         <PopularSubjectsSection
-          onSelectSubject={() => onOpenRegister?.('STUDENT')}
+          onSelectSubject={(subj) => openBookDemo({ subject: subj })}
+          onBookDemo={(prefill) => openBookDemo(prefill)}
         />
 
         {/* 9. SERVICE AREAS (Visakhapatnam & Vizianagaram) */}
         <VizagSection
-          onSelectLocality={() => onOpenRegister?.('STUDENT')}
+          onSelectLocality={(area) => openBookDemo({ area })}
         />
 
         {/* 10. HOW IT WORKS (01 Register, 02 Verify, 03 Connect, 04 Learn) */}
         <HowItWorksSection
-          onGetStarted={() => onOpenRegister?.('STUDENT')}
+          onGetStarted={() => openBookDemo()}
         />
 
         {/* 11. LEARNING AT HOME (Dedicated offline face-to-face home tuition focus) */}
         <LearningAtHomeSection
-          onGetStarted={() => onOpenRegister?.('STUDENT')}
+          onGetStarted={() => openBookDemo()}
         />
 
         {/* 11. FEATURED TUTORS (Verified credentialed local educators) */}
         <RegisteredTutorsSection
-          onRequestTuition={() => onOpenRegister?.('STUDENT')}
+          onRequestTuition={() => openBookDemo()}
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
         />
 
@@ -117,6 +129,7 @@ export const LandingPage = ({
         <FinalCtaSection
           onRegisterStudent={() => onOpenRegister?.('STUDENT')}
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
+          onBookDemo={() => openBookDemo()}
         />
       </main>
 
@@ -132,9 +145,17 @@ export const LandingPage = ({
         onSelectTab={(tab) => {
           if (tab === 'HOME') handleScrollToSection('hero');
           else if (tab === 'TUTORS') onNavigate?.('/tutors');
+          else if (tab === 'BOOK_DEMO') openBookDemo();
           else if (tab === 'REGISTER') onOpenRegister?.('STUDENT');
           else if (tab === 'LOGIN') onOpenLogin?.();
         }}
+      />
+
+      {/* 17. BOOK A FREE DEMO MODAL (Sends full address & demo booking to Admin Panel) */}
+      <BookDemoModal
+        isOpen={isDemoOpen}
+        onClose={() => setIsDemoOpen(false)}
+        prefill={demoPrefill}
       />
     </div>
   );

@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowRight, GraduationCap, BookOpen, Sparkles } from 'lucide-react';
+import { ArrowRight, GraduationCap, BookOpen, Sparkles, CalendarCheck, PhoneCall } from 'lucide-react';
 
-export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor }) => {
+export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor, onBookDemo }) => {
   return (
     <section style={{
       padding: '90px 24px',
@@ -77,10 +77,28 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor }) => {
         <div style={{
           display: 'flex',
           flexWrap: 'wrap',
-          gap: '16px',
+          gap: '14px',
           justifyContent: 'center',
           alignItems: 'center'
         }}>
+          <button
+            className="btn btn-sunrise btn-lg"
+            onClick={() => (onBookDemo ? onBookDemo() : onRegisterStudent?.())}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '14px 28px',
+              fontSize: '1rem',
+              fontWeight: 900,
+              boxShadow: '0 8px 24px rgba(249, 115, 22, 0.4)'
+            }}
+          >
+            <CalendarCheck size={19} />
+            BOOK A FREE DEMO
+            <ArrowRight size={18} />
+          </button>
+
           <button
             className="btn btn-primary btn-lg"
             onClick={onRegisterStudent}
@@ -88,14 +106,13 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '14px 28px',
-              fontSize: '1rem',
+              padding: '14px 26px',
+              fontSize: '0.96rem',
               fontWeight: 800
             }}
           >
             <GraduationCap size={18} />
             REGISTER AS STUDENT
-            <ArrowRight size={18} />
           </button>
 
           <button
@@ -105,7 +122,7 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '14px 26px',
+              padding: '14px 24px',
               fontSize: '0.96rem',
               fontWeight: 700
             }}
@@ -113,6 +130,25 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor }) => {
             <BookOpen size={18} />
             REGISTER AS TUTOR
           </button>
+
+          <a
+            href="tel:6300522644"
+            className="btn btn-lg"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '14px 24px',
+              fontSize: '0.96rem',
+              fontWeight: 800,
+              background: '#10b981',
+              color: '#ffffff',
+              textDecoration: 'none'
+            }}
+          >
+            <PhoneCall size={18} />
+            CALL 6300522644
+          </a>
         </div>
       </div>
     </section>

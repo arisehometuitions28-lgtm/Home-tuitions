@@ -10,14 +10,17 @@ import {
   X,
   ArrowRight,
   User,
-  GraduationCap
+  GraduationCap,
+  Sparkles,
+  PhoneCall
 } from 'lucide-react';
 
 export const Navbar = ({
   activeRoute = '/',
   onNavigate,
   onOpenLogin,
-  onOpenRegister
+  onOpenRegister,
+  onBookDemo
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -113,6 +116,44 @@ export const Navbar = ({
             )}
           </button>
 
+          {/* Highlighted Book a Free Demo CTA (Always visible on desktop/tablet) */}
+          <button
+            type="button"
+            onClick={() => (onBookDemo ? onBookDemo() : onOpenRegister?.('STUDENT'))}
+            className="btn btn-sunrise btn-sm navbar-demo-cta"
+            style={{
+              fontWeight: 800,
+              fontSize: '0.82rem',
+              padding: '7px 14px',
+              boxShadow: '0 4px 14px rgba(249, 115, 22, 0.35)',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <Sparkles size={14} />
+            <span>Book a Free Demo</span>
+          </button>
+
+          {/* Direct Coordinator Call Pill on Desktop */}
+          <a
+            href="tel:6300522644"
+            className="btn btn-secondary btn-sm navbar-call-pill"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontWeight: 800,
+              fontSize: '0.8rem',
+              color: '#059669',
+              borderColor: 'rgba(16, 185, 129, 0.35)',
+              textDecoration: 'none',
+              whiteSpace: 'nowrap'
+            }}
+            title="Call Coordinator: 6300522644"
+          >
+            <PhoneCall size={14} color="#059669" />
+            <span>6300522644</span>
+          </a>
+
           {/* Authenticated vs Guest Buttons */}
           {isAuthenticated ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -141,10 +182,10 @@ export const Navbar = ({
 
               <button
                 onClick={() => onOpenRegister?.('STUDENT')}
-                className="btn btn-sunrise btn-sm"
+                className="btn btn-primary btn-sm"
                 style={{
                   fontWeight: 700,
-                  fontSize: '0.88rem'
+                  fontSize: '0.86rem'
                 }}
               >
                 <span>Get Started</span>
@@ -201,7 +242,30 @@ export const Navbar = ({
             </button>
           ))}
 
-          <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '16px', display: 'flex', gap: '10px' }}>
+          <button
+            type="button"
+            className="btn btn-sunrise"
+            style={{ width: '100%', fontWeight: 800, marginTop: '6px' }}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              if (onBookDemo) onBookDemo();
+              else onOpenRegister?.('STUDENT');
+            }}
+          >
+            <Sparkles size={16} />
+            Book a Free Demo Class
+          </button>
+
+          <a
+            href="tel:6300522644"
+            className="btn btn-secondary"
+            style={{ width: '100%', fontWeight: 800, color: '#059669', textDecoration: 'none', justifyContent: 'center' }}
+          >
+            <PhoneCall size={16} color="#059669" />
+            Call Coordinator: 6300522644
+          </a>
+
+          <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '12px', display: 'flex', gap: '10px' }}>
             <button
               className="btn btn-secondary"
               style={{ flex: 1, fontWeight: 700 }}
@@ -236,9 +300,11 @@ export const Navbar = ({
         @media (max-width: 991px) {
           .desktop-nav-menu { display: none !important; }
           .mobile-menu-toggle { display: flex !important; }
+          .navbar-call-pill { display: none !important; }
         }
         @media (max-width: 640px) {
           .navbar-auth-desktop { display: none !important; }
+          .navbar-demo-cta { display: none !important; }
         }
       `}</style>
     </header>

@@ -10,61 +10,29 @@ import * as announcementService from '../services/announcementService.js';
 // ─────────────────────────────────────────────────────────────────────────────
 export async function getDashboardStats(req, res, next) {
   try {
+    // Batch 1 (5 queries) & Batch 2 (4 queries) to stay well within Prisma/Neon pool limits
     const [
-      totalStudents,
-      pendingStudents,
-      verifiedStudents,
-      totalTutors,
-      pendingTutors,
-      approvedActiveTutors,
-      rejectedOrSuspendedTutors,
+      studentGroups,
+      tutorGroups,
       pendingApplications,
-      totalEnquiries,
-      newEnquiries,
-      underReviewEnquiries,
-      coordinationEnquiries,
-      closedEnquiries,
-      totalRequests,
-      openRequests,
-      totalAssignments,
-      proposedAssignments,
-      acceptedAssignments,
-      activeAssignments,
-      completedAssignments,
-      totalPayments,
-      pendingPayments,
-      successfulPayments,
-      pendingTelegram,
-      failedTelegram,
-      recentLogins,
-      studentLoginsTotal,
-      tutorLoginsTotal
+      enquiryGroups,
+      requestGroups
     ] = await Promise.all([
-      prisma.studentProfile.count(),
-      prisma.studentProfile.count({ where: { verificationStatus: 'PENDING' } }),
-      prisma.studentProfile.count({ where: { verificationStatus: 'APPROVED' } }),
-      prisma.tutorProfile.count(),
-      prisma.tutorProfile.count({ where: { verificationStatus: 'PENDING' } }),
-      prisma.tutorProfile.count({ where: { verificationStatus: 'APPROVED', isActive: true } }),
-      prisma.tutorProfile.count({ where: { verificationStatus: { in: ['REJECTED', 'SUSPENDED'] } } }),
+      prisma.studentProfile.groupBy({ by: ['verificationStatus'], _count: { _all: true } }),
+      prisma.tutorProfile.groupBy({ by: ['verificationStatus', 'isActive'], _count: { _all: true } }),
       prisma.tutorApplication.count({ where: { status: 'PENDING' } }),
-      prisma.tuitionEnquiry.count(),
-      prisma.tuitionEnquiry.count({ where: { status: 'NEW' } }),
-      prisma.tuitionEnquiry.count({ where: { status: 'IN_REVIEW' } }),
-      prisma.tuitionEnquiry.count({ where: { status: 'COORDINATED' } }),
-      prisma.tuitionEnquiry.count({ where: { status: 'CLOSED' } }),
-      prisma.tuitionRequest.count(),
-      prisma.tuitionRequest.count({ where: { status: 'open' } }),
-      prisma.tutorAssignment.count(),
-      prisma.tutorAssignment.count({ where: { status: 'PROPOSED' } }),
-      prisma.tutorAssignment.count({ where: { status: 'ACCEPTED' } }),
-      prisma.tutorAssignment.count({ where: { status: 'ACTIVE' } }),
-      prisma.tutorAssignment.count({ where: { status: 'COMPLETED' } }),
-      prisma.payment.count(),
-      prisma.payment.count({ where: { status: 'PENDING' } }),
-      prisma.payment.count({ where: { status: 'SUCCESSFUL' } }),
-      prisma.tuitionEnquiry.count({ where: { telegramStatus: 'pending' } }),
-      prisma.tuitionEnquiry.count({ where: { telegramStatus: 'failed' } }),
+      prisma.tuitionEnquiry.groupBy({ by: ['status', 'telegramStatus'], _count: { _all: true } }),
+      prisma.tuitionRequest.groupBy({ by: ['status'], _count: { _all: true } })
+    ]);
+
+    const [
+      assignmentGroups,
+      paymentGroups,
+      recentLogins,
+      loginCounts
+    ] = await Promise.all([
+      prisma.tutorAssignment.groupBy({ by: ['status'], _count: { _all: true } }),
+      prisma.payment.groupBy({ by: ['status'], _count: { _all: true } }),
       prisma.adminAuditLog.findMany({
         where: {
           action: { in: ['STUDENT_LOGIN', 'TUTOR_LOGIN', 'ADMIN_LOGIN', 'USER_LOGIN'] }
@@ -72,9 +40,73 @@ export async function getDashboardStats(req, res, next) {
         take: 25,
         orderBy: { timestamp: 'desc' }
       }),
-      prisma.adminAuditLog.count({ where: { action: 'STUDENT_LOGIN' } }),
-      prisma.adminAuditLog.count({ where: { action: 'TUTOR_LOGIN' } })
+      prisma.adminAuditLog.groupBy({
+        by: ['action'],
+        where: { action: { in: ['STUDENT_LOGIN', 'TUTOR_LOGIN'] } },
+        _count: { _all: true }
+      })
     ]);
+
+    let totalStudents = 0, pendingStudents = 0, verifiedStudents = 0;
+    for (const g of studentGroups) {
+      const c = g._count._all;
+      totalStudents += c;
+      if (g.verificationStatus === 'PENDING') pendingStudents += c;
+      if (g.verificationStatus === 'APPROVED') verifiedStudents += c;
+    }
+
+    let totalTutors = 0, pendingTutors = 0, approvedActiveTutors = 0, rejectedOrSuspendedTutors = 0;
+    for (const g of tutorGroups) {
+      const c = g._count._all;
+      totalTutors += c;
+      if (g.verificationStatus === 'PENDING') pendingTutors += c;
+      if (g.verificationStatus === 'APPROVED' && g.isActive) approvedActiveTutors += c;
+      if (g.verificationStatus === 'REJECTED' || g.verificationStatus === 'SUSPENDED') rejectedOrSuspendedTutors += c;
+    }
+
+    let totalEnquiries = 0, newEnquiries = 0, underReviewEnquiries = 0, coordinationEnquiries = 0, closedEnquiries = 0;
+    let pendingTelegram = 0, failedTelegram = 0;
+    for (const g of enquiryGroups) {
+      const c = g._count._all;
+      totalEnquiries += c;
+      if (g.status === 'NEW') newEnquiries += c;
+      if (g.status === 'IN_REVIEW') underReviewEnquiries += c;
+      if (g.status === 'COORDINATED') coordinationEnquiries += c;
+      if (g.status === 'CLOSED') closedEnquiries += c;
+      if (g.telegramStatus === 'pending') pendingTelegram += c;
+      if (g.telegramStatus === 'failed') failedTelegram += c;
+    }
+
+    let totalRequests = 0, openRequests = 0;
+    for (const g of requestGroups) {
+      const c = g._count._all;
+      totalRequests += c;
+      if (g.status === 'open') openRequests += c;
+    }
+
+    let totalAssignments = 0, proposedAssignments = 0, acceptedAssignments = 0, activeAssignments = 0, completedAssignments = 0;
+    for (const g of assignmentGroups) {
+      const c = g._count._all;
+      totalAssignments += c;
+      if (g.status === 'PROPOSED') proposedAssignments += c;
+      if (g.status === 'ACCEPTED') acceptedAssignments += c;
+      if (g.status === 'ACTIVE') activeAssignments += c;
+      if (g.status === 'COMPLETED') completedAssignments += c;
+    }
+
+    let totalPayments = 0, pendingPayments = 0, successfulPayments = 0;
+    for (const g of paymentGroups) {
+      const c = g._count._all;
+      totalPayments += c;
+      if (g.status === 'PENDING') pendingPayments += c;
+      if (g.status === 'SUCCESSFUL') successfulPayments += c;
+    }
+
+    let studentLoginsTotal = 0, tutorLoginsTotal = 0;
+    for (const g of loginCounts) {
+      if (g.action === 'STUDENT_LOGIN') studentLoginsTotal += g._count._all;
+      if (g.action === 'TUTOR_LOGIN') tutorLoginsTotal += g._count._all;
+    }
 
     const formattedRecentLogins = (recentLogins || []).map((l) => {
       let meta = {};

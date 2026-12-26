@@ -738,7 +738,13 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
                       <div>
                         <strong style={{ fontSize: '0.92rem' }}>{req.studentName || 'Student'}</strong>
-                        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{req.academicClass || req.classGrade || 'Class 10'} • {req.tuitionLocality || req.areaLocality || 'Visakhapatnam'}</div>
+                        {(req.isFreeDemo || (req.remarks || '').toUpperCase().includes('FREE DEMO')) && (
+                          <span style={{ marginLeft: '6px', fontSize: '0.66rem', fontWeight: 800, color: '#ea580c', background: 'rgba(249,115,22,0.14)', padding: '2px 6px', borderRadius: '999px' }}>FREE DEMO</span>
+                        )}
+                        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{req.academicClass || req.classGrade || 'Class 10'} • {req.address || req.tuitionLocality || req.areaLocality || 'Visakhapatnam'}</div>
+                        {(req.phone || req.contactNumber) && (
+                          <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px' }}>📞 {req.phone || req.contactNumber}</div>
+                        )}
                       </div>
                       <Badge status={req.status || 'NEW'} />
                     </div>

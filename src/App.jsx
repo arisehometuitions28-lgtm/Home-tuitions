@@ -9,6 +9,7 @@ import { DataProvider } from './context/DataContext';
 import { ToastContainer } from './components/common/ToastContainer';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { OfflineStatusIndicator } from './components/common/OfflineStatusIndicator';
+import { BrandSplashIntro } from './components/common/BrandSplashIntro';
 
 // Public & Landing Views
 import { LandingPage } from './components/landing/LandingPage';
@@ -193,6 +194,7 @@ function MainRouterApp() {
 
   return (
     <div className="app-container">
+      <BrandSplashIntro />
       <ScrollToTop />
       <SpaRedirectRestorer />
       <Routes>
