@@ -133,25 +133,26 @@ export const Navbar = ({
             <span>Book a Free Demo</span>
           </button>
 
-          {/* Direct Coordinator Call Pill on Desktop */}
+          {/* Direct Coordinator Call Symbol (opens mobile dialpad with 6300522644; no number displayed) */}
           <a
             href="tel:6300522644"
-            className="btn btn-secondary btn-sm navbar-call-pill"
+            className="btn btn-secondary btn-icon"
             style={{
+              width: '36px',
+              height: '36px',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
-              fontWeight: 800,
-              fontSize: '0.8rem',
+              justifyContent: 'center',
               color: '#059669',
-              borderColor: 'rgba(16, 185, 129, 0.35)',
+              borderColor: 'rgba(16, 185, 129, 0.4)',
+              backgroundColor: 'rgba(16, 185, 129, 0.1)',
               textDecoration: 'none',
-              whiteSpace: 'nowrap'
+              flexShrink: 0
             }}
-            title="Call Coordinator: 6300522644"
+            title="Call Tuition Coordinator"
+            aria-label="Call Tuition Coordinator"
           >
-            <PhoneCall size={14} color="#059669" />
-            <span>6300522644</span>
+            <PhoneCall size={17} color="#059669" />
           </a>
 
           {/* Authenticated vs Guest Buttons */}
@@ -260,9 +261,10 @@ export const Navbar = ({
             href="tel:6300522644"
             className="btn btn-secondary"
             style={{ width: '100%', fontWeight: 800, color: '#059669', textDecoration: 'none', justifyContent: 'center' }}
+            aria-label="Call Tuition Coordinator"
           >
             <PhoneCall size={16} color="#059669" />
-            Call Coordinator: 6300522644
+            Call Coordinator
           </a>
 
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '12px', display: 'flex', gap: '10px' }}>
@@ -300,7 +302,6 @@ export const Navbar = ({
         @media (max-width: 991px) {
           .desktop-nav-menu { display: none !important; }
           .mobile-menu-toggle { display: flex !important; }
-          .navbar-call-pill { display: none !important; }
         }
         @media (max-width: 640px) {
           .navbar-auth-desktop { display: none !important; }

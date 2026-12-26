@@ -195,135 +195,6 @@ export const HeroSection = ({
             </button>
           </div>
 
-          {/* Trust Shield Container (Directly below Find a Tutor) */}
-          <div
-            style={{
-              position: 'relative',
-              marginBottom: '22px',
-              padding: '14px 16px',
-              borderRadius: '18px 18px 28px 28px',
-              background: isDark
-                ? 'linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 29, 56, 0.92) 55%, rgba(59, 130, 246, 0.1) 100%)'
-                : 'linear-gradient(145deg, #F0FDF4 0%, #FFFFFF 52%, #EFF6FF 100%)',
-              border: isDark ? '1.5px solid rgba(16, 185, 129, 0.35)' : '1.5px solid #A7F3D0',
-              boxShadow: isDark
-                ? '0 10px 28px rgba(0, 0, 0, 0.35)'
-                : '0 10px 26px rgba(5, 150, 105, 0.09)'
-            }}
-          >
-            {/* Shield Header */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginBottom: '10px',
-                paddingBottom: '8px',
-                borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 185, 129, 0.18)'
-              }}
-            >
-              <div
-                style={{
-                  width: '28px',
-                  height: '28px',
-                  borderRadius: '8px 8px 14px 14px',
-                  background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
-                  color: '#ffffff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                  boxShadow: '0 3px 10px rgba(16, 185, 129, 0.35)'
-                }}
-              >
-                <ShieldCheck size={16} />
-              </div>
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 900,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: isDark ? '#6EE7B7' : '#065F46'
-                }}
-              >
-                Arise Trust Shield • Verified Home Tuition Guarantee
-              </span>
-            </div>
-
-            {/* 4 Shield Trust Items */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-              <span style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '999px',
-                background: isDark ? 'rgba(16, 185, 129, 0.18)' : '#ECFDF5',
-                border: isDark ? '1px solid rgba(16, 185, 129, 0.4)' : '1.5px solid #6EE7B7',
-                color: isDark ? '#34d399' : '#065F46',
-                fontSize: '0.76rem',
-                fontWeight: 800
-              }}>
-                <ShieldCheck size={14} color={isDark ? '#34d399' : '#059669'} />
-                100% Verified Tutors
-              </span>
-
-              <button
-                type="button"
-                onClick={() => onBookDemo?.()}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '6px 12px',
-                  borderRadius: '999px',
-                  background: isDark ? 'rgba(249, 115, 22, 0.2)' : '#FFF7ED',
-                  border: isDark ? '1px solid rgba(249, 115, 22, 0.45)' : '1.5px solid #FB923C',
-                  color: isDark ? '#fb923c' : '#C2410C',
-                  fontSize: '0.76rem',
-                  fontWeight: 800,
-                  cursor: 'pointer'
-                }}
-              >
-                <Sparkles size={13} color={isDark ? '#fb923c' : '#EA580C'} />
-                Free Demo Class
-              </button>
-
-              <span style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '999px',
-                background: isDark ? 'rgba(59, 130, 246, 0.18)' : '#EFF6FF',
-                border: isDark ? '1px solid rgba(59, 130, 246, 0.4)' : '1.5px solid #93C5FD',
-                color: isDark ? '#93C5FD' : '#1E3A8A',
-                fontSize: '0.76rem',
-                fontWeight: 800
-              }}>
-                <MapPin size={13} color={isDark ? '#60A5FA' : '#1D4ED8'} />
-                Trusted Home Tuitions Across Vizag, Vizianagaram & Andhra Pradesh
-              </span>
-
-              <span style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '999px',
-                background: isDark ? 'rgba(245, 158, 11, 0.18)' : '#FEF3C7',
-                border: isDark ? '1px solid rgba(245, 158, 11, 0.4)' : '1.5px solid #FCD34D',
-                color: isDark ? '#fbbf24' : '#B45309',
-                fontSize: '0.76rem',
-                fontWeight: 800
-              }}>
-                <Sparkles size={13} color={isDark ? '#fbbf24' : '#B45309'} />
-                <span>Verified Mentors • Doorstep Learning</span>
-              </span>
-            </div>
-          </div>
-
           {/* Realistic Teacher Teaching Student Visual Card with Clickable Call Symbol (6300522644) */}
           <div
             style={{
@@ -433,21 +304,22 @@ export const HeroSection = ({
           </div>
         </div>
 
-        {/* Right Column: Attractive Find Your Local Home Tutor Widget */}
-        <div
-          className="glass-panel-elevated"
-          style={{
-            padding: '28px 26px',
-            borderRadius: '22px',
-            backgroundColor: isDark ? 'var(--bg-card)' : '#FFFFFF',
-            border: isDark ? '1.5px solid rgba(249, 115, 22, 0.35)' : '2px solid #FED7AA',
-            boxShadow: isDark
-              ? '0 24px 48px rgba(0, 0, 0, 0.55)'
-              : '0 22px 48px -10px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(249, 115, 22, 0.08)',
-            position: 'relative',
-            overflow: 'hidden'
-          }}
-        >
+        {/* Right Column: Find Your Local Home Tutor Widget + Separate Trust Shields Below */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div
+            className="glass-panel-elevated"
+            style={{
+              padding: '28px 26px',
+              borderRadius: '22px',
+              backgroundColor: isDark ? 'var(--bg-card)' : '#FFFFFF',
+              border: isDark ? '1.5px solid rgba(249, 115, 22, 0.35)' : '2px solid #FED7AA',
+              boxShadow: isDark
+                ? '0 24px 48px rgba(0, 0, 0, 0.55)'
+                : '0 22px 48px -10px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(249, 115, 22, 0.08)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}
+          >
           {/* Top gradient accent bar */}
           <div
             style={{
@@ -719,6 +591,138 @@ export const HeroSection = ({
               </button>
             </div>
           </form>
+        </div>
+
+          {/* 4 Separate Individual Trust Shields directly below "Find a Home Tutor Near You" */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px' }}>
+            {/* Shield 1: 100% Verified Tutors */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '11px 14px',
+                borderRadius: '14px 14px 24px 24px',
+                background: isDark ? 'rgba(16, 185, 129, 0.14)' : '#ECFDF5',
+                border: isDark ? '1.5px solid rgba(16, 185, 129, 0.4)' : '1.5px solid #6EE7B7',
+                boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.25)' : '0 4px 12px rgba(16, 185, 129, 0.1)'
+              }}
+            >
+              <div style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px 8px 14px 14px',
+                background: '#059669',
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <ShieldCheck size={16} />
+              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 800, color: isDark ? '#34d399' : '#065F46', lineHeight: 1.25 }}>
+                100% Verified Tutors
+              </span>
+            </div>
+
+            {/* Shield 2: Free Demo Class */}
+            <button
+              type="button"
+              onClick={() => onBookDemo?.()}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '11px 14px',
+                borderRadius: '14px 14px 24px 24px',
+                background: isDark ? 'rgba(249, 115, 22, 0.16)' : '#FFF7ED',
+                border: isDark ? '1.5px solid rgba(249, 115, 22, 0.45)' : '1.5px solid #FB923C',
+                boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.25)' : '0 4px 12px rgba(249, 115, 22, 0.12)',
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              <div style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px 8px 14px 14px',
+                background: '#EA580C',
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <Sparkles size={16} />
+              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 800, color: isDark ? '#fb923c' : '#C2410C', lineHeight: 1.25 }}>
+                Free Demo Class
+              </span>
+            </button>
+
+            {/* Shield 3: Trusted Home Tuitions Across Vizag, Vizianagaram & Andhra Pradesh */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '11px 14px',
+                borderRadius: '14px 14px 24px 24px',
+                background: isDark ? 'rgba(59, 130, 246, 0.15)' : '#EFF6FF',
+                border: isDark ? '1.5px solid rgba(59, 130, 246, 0.4)' : '1.5px solid #93C5FD',
+                boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.25)' : '0 4px 12px rgba(37, 99, 235, 0.1)'
+              }}
+            >
+              <div style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px 8px 14px 14px',
+                background: '#1D4ED8',
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <MapPin size={16} />
+              </div>
+              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: isDark ? '#93C5FD' : '#1E3A8A', lineHeight: 1.25 }}>
+                Trusted Home Tuitions Across Vizag, Vizianagaram & Andhra Pradesh
+              </span>
+            </div>
+
+            {/* Shield 4: Verified Mentors • Doorstep Learning */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '11px 14px',
+                borderRadius: '14px 14px 24px 24px',
+                background: isDark ? 'rgba(245, 158, 11, 0.15)' : '#FEF3C7',
+                border: isDark ? '1.5px solid rgba(245, 158, 11, 0.4)' : '1.5px solid #FCD34D',
+                boxShadow: isDark ? '0 4px 14px rgba(0,0,0,0.25)' : '0 4px 12px rgba(217, 119, 6, 0.1)'
+              }}
+            >
+              <div style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px 8px 14px 14px',
+                background: '#D97706',
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <Award size={16} />
+              </div>
+              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: isDark ? '#fbbf24' : '#B45309', lineHeight: 1.25 }}>
+                <span>Verified Mentors • Doorstep Learning</span>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
