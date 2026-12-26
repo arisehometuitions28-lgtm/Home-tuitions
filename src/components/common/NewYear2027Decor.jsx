@@ -3,6 +3,87 @@ import { Sparkles, Gift, CalendarCheck, Star } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { isNewYear2027Active } from '../../utils/newYear2027';
 
+const DIGIT_TILES = [
+  { digit: '2', bg: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 100%)', delay: '0s' },
+  { digit: '0', bg: 'linear-gradient(135deg, #FB923C 0%, #EA580C 100%)', delay: '0.2s' },
+  { digit: '2', bg: 'linear-gradient(135deg, #34D399 0%, #059669 100%)', delay: '0.4s' },
+  { digit: '7', bg: 'linear-gradient(135deg, #38BDF8 0%, #2563EB 100%)', delay: '0.6s' }
+];
+
+/**
+ * Continuous one-side-to-another running 2-0-2-7 separate digit tiles track.
+ * Automatically hidden after January 1, 2027.
+ */
+export const Running2027Digits = () => {
+  if (!isNewYear2027Active()) return null;
+
+  const renderGroup = (groupKey) => (
+    <div
+      key={groupKey}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '10px',
+        paddingRight: '32px'
+      }}
+    >
+      <Sparkles size={14} color="#FDE047" />
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+        {DIGIT_TILES.map((item, idx) => (
+          <span
+            key={`${groupKey}-${idx}`}
+            className="ny-2027-digit-tile"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '26px',
+              height: '26px',
+              borderRadius: '8px',
+              background: item.bg,
+              color: idx < 1 ? '#0F172A' : '#FFFFFF',
+              fontSize: '0.86rem',
+              fontWeight: 900,
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.25)',
+              border: '1.5px solid rgba(255, 255, 255, 0.85)',
+              animationDelay: item.delay
+            }}
+          >
+            {item.digit}
+          </span>
+        ))}
+      </div>
+      <span
+        style={{
+          fontSize: '0.72rem',
+          fontWeight: 900,
+          letterSpacing: '0.1em',
+          color: '#FDE047',
+          textTransform: 'uppercase'
+        }}
+      >
+        HAPPY NEW YEAR
+      </span>
+      <Star size={13} color="#F59E0B" fill="#FDE047" />
+    </div>
+  );
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        width: '100%',
+        overflow: 'hidden',
+        padding: '4px 0'
+      }}
+    >
+      <div className="ny-2027-marquee-track">
+        {[0, 1, 2, 3, 4, 5].map((n) => renderGroup(n))}
+      </div>
+    </div>
+  );
+};
+
 /**
  * Festive Happy New Year 2027 Top Celebration Strip for Arise Home Tuitions
  * Automatically hides after January 1, 2027.
@@ -22,28 +103,19 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
           ? 'linear-gradient(90deg, #09132B 0%, #1E293B 35%, #3B1D0A 65%, #09132B 100%)'
           : 'linear-gradient(90deg, #0F2042 0%, #1E3A8A 35%, #9A3412 70%, #0F2042 100%)',
         borderBottom: '2px solid rgba(251, 191, 36, 0.55)',
-        padding: '10px 16px',
+        padding: '8px 16px 10px',
         color: '#FFFFFF'
       }}
     >
-      {/* Subtle festive confetti dots */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          pointerEvents: 'none',
-          backgroundImage:
-            'radial-gradient(circle at 12% 35%, rgba(251, 191, 36, 0.45) 0 2px, transparent 3px), radial-gradient(circle at 28% 75%, rgba(249, 115, 22, 0.45) 0 2px, transparent 3px), radial-gradient(circle at 72% 30%, rgba(253, 224, 71, 0.45) 0 2px, transparent 3px), radial-gradient(circle at 88% 70%, rgba(56, 189, 248, 0.4) 0 2px, transparent 3px)'
-        }}
-      />
+      {/* Continuous running 2 0 2 7 digits from left to right */}
+      <Running2027Digits />
 
       <div
         style={{
           position: 'relative',
           zIndex: 1,
           maxWidth: '1280px',
-          margin: '0 auto',
+          margin: '4px auto 0',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -52,28 +124,6 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
           textAlign: 'center'
         }}
       >
-        {/* 2027 Gold Crest Pill */}
-        <span
-          className="ny-2027-shimmer"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '4px 12px',
-            borderRadius: '999px',
-            background: 'linear-gradient(135deg, #F59E0B 0%, #FDE047 50%, #F97316 100%)',
-            color: '#0F172A',
-            fontSize: '0.78rem',
-            fontWeight: 900,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            boxShadow: '0 2px 12px rgba(251, 191, 36, 0.4)'
-          }}
-        >
-          <Sparkles size={13} color="#0F172A" />
-          HAPPY NEW YEAR 2027
-        </span>
-
         <span
           style={{
             fontSize: '0.86rem',

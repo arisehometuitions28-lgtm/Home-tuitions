@@ -1,8 +1,9 @@
 import React from 'react';
-import { PhoneCall, Mail, ArrowUpRight } from 'lucide-react';
+import { PhoneCall, Mail, ArrowUpRight, Sparkles } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { InstagramIcon } from './InstagramIcon';
 import { useTheme } from '../../context/ThemeContext';
+import { isNewYear2027Active } from '../../utils/newYear2027';
 
 const CONNECT_CHANNELS = [
   {
@@ -74,13 +75,14 @@ const CONNECT_CHANNELS = [
  */
 export const QuickConnectBoxes = ({ columnsMinWidth = '340px' }) => {
   const { isDark } = useTheme();
+  const show2027 = isNewYear2027Active();
 
   return (
     <div
       style={{
         display: 'grid',
         gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${columnsMinWidth}), 1fr))`,
-        gap: '14px',
+        gap: '16px',
         width: '100%',
         maxWidth: '960px',
         margin: '0 auto'
@@ -94,22 +96,51 @@ export const QuickConnectBoxes = ({ columnsMinWidth = '340px' }) => {
           rel={ch.external ? 'noopener noreferrer' : undefined}
           className="gift-shield-card"
           style={{
+            position: 'relative',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '12px',
-            padding: '16px 18px',
-            borderRadius: '14px',
+            padding: '18px 18px',
+            borderRadius: '16px',
             background: isDark ? ch.darkBg : ch.lightBg,
-            border: `2px solid ${ch.borderColor}`,
+            border: `2px solid ${show2027 ? '#F59E0B' : ch.borderColor}`,
+            boxShadow: show2027
+              ? isDark
+                ? '0 8px 24px rgba(245, 158, 11, 0.22)'
+                : '0 8px 22px rgba(245, 158, 11, 0.16)'
+              : isDark
+                ? '0 8px 20px rgba(0, 0, 0, 0.3)'
+                : '0 6px 16px rgba(15, 23, 42, 0.08)',
             textDecoration: 'none',
-            boxShadow: isDark
-              ? '0 8px 20px rgba(0, 0, 0, 0.3)'
-              : '0 6px 16px rgba(15, 23, 42, 0.08)',
             cursor: 'pointer',
             minWidth: 0
           }}
         >
+          {show2027 && (
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: '-10px',
+                left: '16px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '2px 9px',
+                borderRadius: '999px',
+                background: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 60%, #EA580C 100%)',
+                color: '#0F172A',
+                fontSize: '0.62rem',
+                fontWeight: 900,
+                letterSpacing: '0.06em',
+                boxShadow: '0 2px 8px rgba(245, 158, 11, 0.45)',
+                border: '1px solid rgba(255, 255, 255, 0.85)'
+              }}
+            >
+              <Sparkles size={10} color="#0F172A" /> 2027 SPECIAL
+            </span>
+          )}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
             <div
               style={{
