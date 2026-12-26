@@ -62,7 +62,7 @@ export const Running2027Digits = () => {
           textTransform: 'uppercase'
         }}
       >
-        HAPPY NEW YEAR
+        ADVANCE HAPPY NEW YEAR
       </span>
       <Star size={13} color="#F59E0B" fill="#FDE047" />
     </div>
@@ -132,7 +132,7 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
             lineHeight: 1.4
           }}
         >
-          Make 2027 Your Top-Scoring Year — Verified Doorstep Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
+          Make 2027 Your Top-Scoring Year — Advance Happy New Year 2027! Verified Doorstep Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
         </span>
 
         {typeof onBookDemo === 'function' && (

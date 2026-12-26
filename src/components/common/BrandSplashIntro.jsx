@@ -206,7 +206,7 @@ export const BrandSplashIntro = () => {
                   fontFamily="'Outfit', sans-serif"
                 >
                   <textPath href="#ariseTopArc2027" startOffset="50%" textAnchor="middle">
-                    ★ NEW YEAR 2027 ★
+                    ★ ADVANCE HAPPY NEW YEAR 2027 ★
                   </textPath>
                 </text>
               </svg>
@@ -344,7 +344,7 @@ export const BrandSplashIntro = () => {
                 textTransform: 'uppercase'
               }}
             >
-              ★ Happy New Year 2027 ★
+              ★ Advance Happy New Year 2027 ★
             </span>
           )}
         </div>

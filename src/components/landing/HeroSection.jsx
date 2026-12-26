@@ -9,8 +9,7 @@ import {
   CheckCircle2,
   PhoneCall,
   CalendarCheck,
-  Award,
-  Gift
+  Award
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -126,7 +125,7 @@ export const HeroSection = ({
                 letterSpacing: '0.04em'
               }}>
                 <Sparkles size={13} color={isDark ? '#FDE047' : '#D97706'} />
-                NEW YEAR 2027
+                ADVANCE HAPPY NEW YEAR 2027
               </span>
             )}
           </div>
@@ -601,238 +600,132 @@ export const HeroSection = ({
           </form>
         </div>
 
-          {/* 4 Separate Individual Gift Shields directly below "Find a Home Tutor Near You" */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))', gap: '12px' }}>
-            {/* Gift Shield 1: 100% Verified Tutors */}
+          {/* 4 Clean Shield Badges Only below "Find a Home Tutor Near You" */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))', gap: '10px' }}>
+            {/* Shield 1: 100% Verified Tutors */}
             <div
-              className="gift-shield-card"
               style={{
-                position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '11px',
-                padding: '15px 14px 13px',
-                borderRadius: '14px 14px 28px 28px',
-                background: isDark
-                  ? 'linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.09) 100%)'
-                  : 'linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%)',
-                border: isDark ? '2px solid rgba(52, 211, 153, 0.5)' : '2px solid #34D399',
-                borderTopWidth: '4px',
-                boxShadow: isDark ? '0 6px 18px rgba(0,0,0,0.3)' : '0 6px 16px rgba(16, 185, 129, 0.16)'
+                gap: '10px',
+                padding: '10px 14px',
+                borderRadius: '10px 10px 22px 22px',
+                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
+                boxShadow: 'none'
               }}
             >
-              <span style={{
-                position: 'absolute',
-                top: '-10px',
-                right: '12px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '2px 8px',
-                borderRadius: '999px',
-                background: '#059669',
-                color: '#FFFFFF',
-                fontSize: '0.62rem',
-                fontWeight: 900,
-                letterSpacing: '0.06em',
-                boxShadow: '0 2px 6px rgba(5, 150, 105, 0.4)'
-              }}>
-                <Gift size={10} /> GIFT SHIELD
-              </span>
               <div style={{
-                width: '36px',
-                height: '40px',
-                borderRadius: '10px 10px 20px 20px',
-                background: 'linear-gradient(180deg, #10B981 0%, #047857 100%)',
-                color: '#ffffff',
+                width: '30px',
+                height: '32px',
+                borderRadius: '8px 8px 16px 16px',
+                background: 'rgba(16, 185, 129, 0.14)',
+                color: '#10B981',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                flexShrink: 0,
-                boxShadow: '0 3px 10px rgba(5, 150, 105, 0.35)'
+                flexShrink: 0
               }}>
-                <ShieldCheck size={18} />
+                <ShieldCheck size={17} />
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 900, color: isDark ? '#34d399' : '#065F46', lineHeight: 1.25 }}>
-                  100% Verified Tutors
-                </span>
-                <span style={{ fontSize: '0.68rem', fontWeight: 700, color: isDark ? '#A7F3D0' : '#047857' }}>
-                  ID &amp; Degree Checked
-                </span>
-              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
+                100% Verified Tutors
+              </span>
             </div>
 
-            {/* Gift Shield 2: Free Demo Class */}
+            {/* Shield 2: Free Demo Class */}
             <button
               type="button"
-              className="gift-shield-card"
               onClick={() => onBookDemo?.()}
               style={{
-                position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '11px',
-                padding: '15px 14px 13px',
-                borderRadius: '14px 14px 28px 28px',
-                background: isDark
-                  ? 'linear-gradient(180deg, rgba(249, 115, 22, 0.24) 0%, rgba(249, 115, 22, 0.1) 100%)'
-                  : 'linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 100%)',
-                border: isDark ? '2px solid rgba(251, 146, 60, 0.55)' : '2px solid #FB923C',
-                borderTopWidth: '4px',
-                boxShadow: isDark ? '0 6px 18px rgba(0,0,0,0.3)' : '0 6px 16px rgba(249, 115, 22, 0.18)',
+                gap: '10px',
+                padding: '10px 14px',
+                borderRadius: '10px 10px 22px 22px',
+                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
+                boxShadow: 'none',
                 cursor: 'pointer',
                 textAlign: 'left'
               }}
             >
-              <span style={{
-                position: 'absolute',
-                top: '-10px',
-                right: '12px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '2px 8px',
-                borderRadius: '999px',
-                background: 'linear-gradient(135deg, #F97316 0%, #F59E0B 100%)',
-                color: '#FFFFFF',
-                fontSize: '0.62rem',
-                fontWeight: 900,
-                letterSpacing: '0.06em',
-                boxShadow: '0 2px 6px rgba(234, 88, 12, 0.45)'
-              }}>
-                <Gift size={10} /> {show2027 ? '2027 GIFT' : 'FREE GIFT'}
-              </span>
               <div style={{
-                width: '36px',
-                height: '40px',
-                borderRadius: '10px 10px 20px 20px',
-                background: 'linear-gradient(180deg, #F97316 0%, #C2410C 100%)',
-                color: '#ffffff',
+                width: '30px',
+                height: '32px',
+                borderRadius: '8px 8px 16px 16px',
+                background: 'rgba(249, 115, 22, 0.14)',
+                color: '#EA580C',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                flexShrink: 0,
-                boxShadow: '0 3px 10px rgba(234, 88, 12, 0.35)'
+                flexShrink: 0
               }}>
-                <Gift size={18} />
+                <Sparkles size={16} />
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 900, color: isDark ? '#fb923c' : '#C2410C', lineHeight: 1.25 }}>
-                  Free Demo Class
-                </span>
-                <span style={{ fontSize: '0.68rem', fontWeight: 700, color: isDark ? '#FED7AA' : '#9A3412' }}>
-                  Tap to Book Free Trial →
-                </span>
-              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
+                Free Demo Class
+              </span>
             </button>
 
-            {/* Gift Shield 3: Trusted Home Tuitions Across Visakhapatnam, Vizianagaram & Andhra Pradesh */}
+            {/* Shield 3: Trusted Home Tuitions Across Visakhapatnam, Vizianagaram & Andhra Pradesh */}
             <div
-              className="gift-shield-card"
               style={{
-                position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '11px',
-                padding: '15px 14px 13px',
-                borderRadius: '14px 14px 28px 28px',
-                background: isDark
-                  ? 'linear-gradient(180deg, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0.09) 100%)'
-                  : 'linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%)',
-                border: isDark ? '2px solid rgba(96, 165, 250, 0.5)' : '2px solid #60A5FA',
-                borderTopWidth: '4px',
-                boxShadow: isDark ? '0 6px 18px rgba(0,0,0,0.3)' : '0 6px 16px rgba(37, 99, 235, 0.16)'
+                gap: '10px',
+                padding: '10px 14px',
+                borderRadius: '10px 10px 22px 22px',
+                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
+                boxShadow: 'none'
               }}
             >
-              <span style={{
-                position: 'absolute',
-                top: '-10px',
-                right: '12px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '2px 8px',
-                borderRadius: '999px',
-                background: '#1D4ED8',
-                color: '#FFFFFF',
-                fontSize: '0.62rem',
-                fontWeight: 900,
-                letterSpacing: '0.06em',
-                boxShadow: '0 2px 6px rgba(29, 78, 216, 0.4)'
-              }}>
-                <Gift size={10} /> DISTRICT SHIELD
-              </span>
               <div style={{
-                width: '36px',
-                height: '40px',
-                borderRadius: '10px 10px 20px 20px',
-                background: 'linear-gradient(180deg, #2563EB 0%, #1E3A8A 100%)',
-                color: '#ffffff',
+                width: '30px',
+                height: '32px',
+                borderRadius: '8px 8px 16px 16px',
+                background: 'rgba(37, 99, 235, 0.14)',
+                color: '#2563EB',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                flexShrink: 0,
-                boxShadow: '0 3px 10px rgba(37, 99, 235, 0.35)'
+                flexShrink: 0
               }}>
-                <MapPin size={18} />
+                <MapPin size={16} />
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 900, color: isDark ? '#93C5FD' : '#1E3A8A', lineHeight: 1.25 }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
                 Trusted Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
               </span>
             </div>
 
-            {/* Gift Shield 4: Verified Mentors • Doorstep Learning */}
+            {/* Shield 4: Verified Mentors • Doorstep Learning */}
             <div
-              className="gift-shield-card"
               style={{
-                position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '11px',
-                padding: '15px 14px 13px',
-                borderRadius: '14px 14px 28px 28px',
-                background: isDark
-                  ? 'linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(245, 158, 11, 0.1) 100%)'
-                  : 'linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%)',
-                border: isDark ? '2px solid rgba(251, 191, 36, 0.55)' : '2px solid #F59E0B',
-                borderTopWidth: '4px',
-                boxShadow: isDark ? '0 6px 18px rgba(0,0,0,0.3)' : '0 6px 16px rgba(217, 119, 6, 0.16)'
+                gap: '10px',
+                padding: '10px 14px',
+                borderRadius: '10px 10px 22px 22px',
+                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
+                boxShadow: 'none'
               }}
             >
-              <span style={{
-                position: 'absolute',
-                top: '-10px',
-                right: '12px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '2px 8px',
-                borderRadius: '999px',
-                background: '#B45309',
-                color: '#FEF3C7',
-                fontSize: '0.62rem',
-                fontWeight: 900,
-                letterSpacing: '0.06em',
-                boxShadow: '0 2px 6px rgba(180, 83, 9, 0.45)'
-              }}>
-                <Sparkles size={10} /> {show2027 ? '2027 SPECIAL' : 'TRUST SHIELD'}
-              </span>
               <div style={{
-                width: '36px',
-                height: '40px',
-                borderRadius: '10px 10px 20px 20px',
-                background: 'linear-gradient(180deg, #F59E0B 0%, #B45309 100%)',
-                color: '#ffffff',
+                width: '30px',
+                height: '32px',
+                borderRadius: '8px 8px 16px 16px',
+                background: 'rgba(217, 119, 6, 0.14)',
+                color: '#D97706',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                flexShrink: 0,
-                boxShadow: '0 3px 10px rgba(217, 119, 6, 0.35)'
+                flexShrink: 0
               }}>
-                <Award size={18} />
+                <Award size={16} />
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 900, color: isDark ? '#fbbf24' : '#92400E', lineHeight: 1.25 }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
                 <span>Verified Mentors • Doorstep Learning</span>
               </span>
             </div>
