@@ -40,8 +40,8 @@ const TUTOR_STEPS = [
   },
   {
     step: '5',
-    title: 'Select Service Areas',
-    desc: 'Pick your preferred colonies in Visakhapatnam and Vizianagaram where you can travel for home visits.',
+    title: 'Select District Zones',
+    desc: 'Pick your preferred areas across Total Visakhapatnam & Vizianagaram Districts where you can travel for home visits.',
     icon: MapPin
   },
   {
@@ -181,10 +181,10 @@ export const ForTutorsSection = ({ onRegisterTutor }) => {
               <ShieldCheck size={14} /> 100% Verified Educator Network
             </div>
             <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
-              Provide Offline Home Tuition in Your Neighborhood
+              Provide Offline Home Tuition Across Your District
             </h3>
             <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
-              Teach in your preferred areas across Visakhapatnam, Vizianagaram & Andhra Pradesh, receive verified student opportunities, and build lasting academic mentorships.
+              Teach across Total Visakhapatnam &amp; Vizianagaram Districts (plus Across AP), receive verified student opportunities, and build lasting academic mentorships.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginTop: '4px' }}>
               <button

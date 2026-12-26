@@ -73,7 +73,7 @@ export const ServiceAreasPage = ({
             </h1>
 
             <p className="text-body" style={{ maxWidth: '680px', margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-              Verified educators providing doorstep home visits across major residential colonies in Visakhapatnam and Vizianagaram.
+              Verified educators providing doorstep home visits across Total Visakhapatnam &amp; Vizianagaram Districts.
             </p>
           </div>
 

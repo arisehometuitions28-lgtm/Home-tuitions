@@ -20,8 +20,8 @@ const TRUST_PILLARS = [
   {
     id: 'local',
     icon: MapPin,
-    title: 'Hyperlocal Vizag & Vizianagaram',
-    description: 'We match educators who live within 5–10 km of your colony (Madhurawada, MVP Colony, Gajuwaka, Phool Bagh, Cantonment, etc.) ensuring punctual, regular attendance.'
+    title: 'Total Visakhapatnam & Vizianagaram Districts',
+    description: 'We assign background-verified educators across Total Visakhapatnam & Vizianagaram Districts ensuring punctual, regular doorstep attendance.'
   },
   {
     id: 'privacy',

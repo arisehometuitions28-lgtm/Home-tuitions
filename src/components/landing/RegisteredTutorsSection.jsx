@@ -92,7 +92,7 @@ export const RegisteredTutorsSection = ({ onRequestTuition, onRegisterTutor }) =
                 Verified Local Tutors Ready Across AP
               </h3>
               <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
-                Book a free demo to get matched with an admin-verified home tutor in your colony, or register as an educator to join our verified panel.
+                Book a free demo to get matched with an admin-verified home tutor across Total Visakhapatnam &amp; Vizianagaram Districts, or register as an educator to join our verified panel.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px' }}>
                 <button className="btn btn-sunrise" onClick={onRequestTuition} style={{ fontWeight: 800 }}>

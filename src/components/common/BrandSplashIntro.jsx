@@ -164,6 +164,23 @@ export const BrandSplashIntro = () => {
           >
             Arise • Learn • Achieve
           </span>
+
+          <span
+            style={{
+              marginTop: '6px',
+              padding: '4px 14px',
+              borderRadius: '999px',
+              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(249, 115, 22, 0.28) 100%)',
+              border: '1px solid rgba(253, 224, 71, 0.6)',
+              color: '#FDE047',
+              fontSize: '0.76rem',
+              fontWeight: 800,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase'
+            }}
+          >
+            ✨ Happy New Year 2027 ✨
+          </span>
         </div>
       </div>
     </div>

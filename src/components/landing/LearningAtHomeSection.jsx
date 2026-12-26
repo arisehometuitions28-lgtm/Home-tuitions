@@ -113,10 +113,10 @@ export const LearningAtHomeSection = ({ onGetStarted }) => {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 2px' }}>
-                    Consistent Neighborhood Punctuality
+                    Consistent District-Wide Punctuality
                   </h3>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-                    Educators live right in your locality (Madhurawada, MVP Colony, Gajuwaka, Phool Bagh, Cantonment, etc.), ensuring reliable, regular schedules.
+                    Verified educators available across Total Visakhapatnam &amp; Vizianagaram Districts, ensuring reliable, punctual doorstep schedules.
                   </p>
                 </div>
               </div>

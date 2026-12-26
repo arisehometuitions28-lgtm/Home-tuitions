@@ -1026,6 +1026,47 @@ main {
   }
 }
 
+/* ==========================================================================
+   NEW YEAR 2027 FESTIVE DECORATIONS & GIFT SHIELD ANIMATIONS
+   ========================================================================== */
+@keyframes nyFloatStar {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) rotate(8deg) scale(1.08);
+  }
+}
+
+@keyframes nyGoldPulse {
+  0%, 100% {
+    box-shadow: 0 2px 12px rgba(251, 191, 36, 0.35);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(251, 191, 36, 0.7);
+  }
+}
+
+.ny-float-star {
+  animation: nyFloatStar 3.8s ease-in-out infinite;
+}
+
+.ny-float-star-delayed {
+  animation: nyFloatStar 4.4s ease-in-out 1.1s infinite;
+}
+
+.ny-2027-shimmer {
+  animation: nyGoldPulse 2.8s ease-in-out infinite;
+}
+
+.gift-shield-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.gift-shield-card:hover {
+  transform: translateY(-3px);
+}
+
 /* Keep ARISE HOME TUITIONS brand logo straight and parallel in phone view */
 .brand-logo-container,
 .brand-logo-container * {

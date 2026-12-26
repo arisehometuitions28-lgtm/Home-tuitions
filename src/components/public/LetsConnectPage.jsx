@@ -565,19 +565,19 @@ export const LetsConnectPage = ({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.82rem' }}>
                   <div>
                     <strong style={{ color: 'var(--text-main)', display: 'block', marginBottom: '2px' }}>
-                      📍 Visakhapatnam Network:
+                      📍 Visakhapatnam District Network:
                     </strong>
                     <span style={{ color: 'var(--text-secondary)' }}>
-                      MVP Colony, Madhurawada, Gajuwaka, Siripuram, Seethammadhara, Rushikonda, Pendurthi, Dwaraka Nagar, Kurmannapalem.
+                      100% coverage across Total Visakhapatnam District — all towns, urban zones, suburbs, and mandals.
                     </span>
                   </div>
 
                   <div>
                     <strong style={{ color: 'var(--text-main)', display: 'block', marginBottom: '2px' }}>
-                      📍 Vizianagaram Network:
+                      📍 Vizianagaram District Network:
                     </strong>
                     <span style={{ color: 'var(--text-secondary)' }}>
-                      Cantonment, Fort Area, Balaji Nagar, Ring Road, Phool Baugh, RTC Complex Area.
+                      100% coverage across Total Vizianagaram District — all towns, municipal belts, and mandals.
                     </span>
                   </div>
 
@@ -876,7 +876,7 @@ export const LetsConnectPage = ({
                       id="letsconnectpage-subject-requirements-specific-go" name="subjectRequirementsSpecificGo"
                       className="form-input"
                       rows={3}
-                      placeholder="e.g. Need Class 10 CBSE Maths & Science tutor in MVP Colony. Student needs concept clarity for upcoming board exams."
+                      placeholder="e.g. Need Class 10 CBSE Maths & Science tutor in Visakhapatnam / Vizianagaram District. Student needs concept clarity for upcoming board exams."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       style={{ width: '100%', padding: '10px 14px', margin: 0 }}

@@ -458,7 +458,7 @@ export const LetsConnectSection = ({ onNavigate }) => {
                     id="letsconnectsection-subject-requirements-message" name="subjectRequirementsMessage"
                     className="form-input"
                     rows="3"
-                    placeholder="e.g. Need Class 10 CBSE Maths & Science tutor in MVP Colony..."
+                    placeholder="e.g. Need Class 10 CBSE Maths & Science tutor in Visakhapatnam / Vizianagaram District..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   />

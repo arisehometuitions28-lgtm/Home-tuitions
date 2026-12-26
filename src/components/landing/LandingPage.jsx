@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
 import { MobileBottomNav } from '../common/MobileBottomNav';
+import { NewYear2027Decor } from '../common/NewYear2027Decor';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
 import { AnnouncementsSection } from './AnnouncementsSection';
@@ -58,6 +59,9 @@ export const LandingPage = ({
       />
 
       <main style={{ flex: 1 }}>
+        {/* NEW YEAR 2027 FESTIVE CELEBRATION STRIP */}
+        <NewYear2027Decor onBookDemo={() => openBookDemo()} />
+
         {/* 3. HERO SECTION */}
         <HeroSection
           onRegisterStudent={(req) => {

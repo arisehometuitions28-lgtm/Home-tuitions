@@ -294,14 +294,14 @@ export const BookDemoModal = ({ isOpen, onClose, prefill = null }) => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
             <div>
-              <label htmlFor="bookdemo-locality" className="form-label">Colony / Locality *</label>
+              <label htmlFor="bookdemo-locality" className="form-label">Area / Town in District *</label>
               <input
                 id="bookdemo-locality"
                 name="areaLocality"
                 type="text"
                 list="bookdemo-locality-suggestions"
                 className="form-input"
-                placeholder="e.g. MVP Colony, Madhurawada, Gajuwaka"
+                placeholder="Enter your area / town across Visakhapatnam or Vizianagaram District"
                 value={formData.areaLocality}
                 onChange={(e) => setFormData(prev => ({ ...prev, areaLocality: e.target.value }))}
                 required

@@ -18,7 +18,7 @@ const STUDENT_STEPS = [
   {
     step: '01',
     title: 'Share Learning Needs',
-    description: 'Post your requirements including subjects, grade level, curriculum board (State/CBSE/ICSE), and your neighborhood locality.',
+    description: 'Post your requirements including subjects, grade level, curriculum board (State/CBSE/ICSE), and your district & area.',
     icon: UserPlus,
     color: '#4F46E5'
   },
