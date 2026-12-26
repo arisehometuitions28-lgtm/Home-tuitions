@@ -109,7 +109,7 @@ export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
             POPULAR HOME TUITION COURSES
           </h2>
           <p className="text-body" style={{ maxWidth: '680px', margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-            Clear, structured 1-on-1 home tuition programs across Total Visakhapatnam &amp; Vizianagaram Districts (plus Across AP) — from Primary classes to Intermediate &amp; JEE/NEET Foundations.
+            Clear, structured 1-on-1 home tuition programs across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh — from Primary classes to Intermediate &amp; JEE/NEET Foundations.
           </p>
         </div>
 

@@ -5,7 +5,6 @@ import { MobileBottomNav } from '../common/MobileBottomNav';
 import { NewYear2027Decor } from '../common/NewYear2027Decor';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
-import { AnnouncementsSection } from './AnnouncementsSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
 import { ForStudentsSection } from './ForStudentsSection';
@@ -14,9 +13,8 @@ import { PopularSubjectsSection } from './PopularSubjectsSection';
 import { VizagSection } from './VizagSection';
 import { HowItWorksSection } from './HowItWorksSection';
 import { LearningAtHomeSection } from './LearningAtHomeSection';
-import { EducationForEveryLearnerSection } from './EducationForEveryLearnerSection';
 import { RegisteredTutorsSection } from './RegisteredTutorsSection';
-import { FaqSection } from './FaqSection';
+import { LetsConnectSection } from './LetsConnectSection';
 import { FinalCtaSection } from './FinalCtaSection';
 
 export const LandingPage = ({
@@ -126,8 +124,8 @@ export const LandingPage = ({
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
         />
 
-        {/* 12. FREQUENTLY ASKED QUESTIONS */}
-        <FaqSection onContactSupport={() => onNavigate?.('/contact')} />
+        {/* 12. LET'S CONNECT (Clickable Call, WhatsApp, Instagram & Mail boxes + Inquiry Form) */}
+        <LetsConnectSection onNavigate={onNavigate} />
 
         {/* 13. FINAL CTA ("YOUR LEARNING JOURNEY STARTS HERE") */}
         <FinalCtaSection

@@ -6,32 +6,20 @@ import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
 import backendApi from '../../services/backendApi';
 import { sendTelegramNotification } from '../../services/telegramService';
-import { InstagramIcon } from '../common/InstagramIcon';
+import { QuickConnectBoxes } from '../common/QuickConnectBoxes';
 import {
-  Phone,
-  MessageSquare,
   Send,
   ShieldCheck,
-  CheckCircle2,
   MapPin,
   Clock,
-  Sparkles,
-  Users,
-  Copy,
-  Check,
   Building2,
   Lock,
   Zap,
   GraduationCap,
-  BookOpen,
-  Calendar,
   CheckCircle,
-  HelpCircle,
-  ChevronDown,
-  ArrowRight,
-  UserCheck,
-  Mail,
-  ExternalLink
+  CheckCircle2,
+  Phone,
+  UserCheck
 } from 'lucide-react';
 
 export const LetsConnectPage = ({
@@ -56,8 +44,6 @@ export const LetsConnectPage = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [savedEnquiryId, setSavedEnquiryId] = useState('');
-  const [copiedField, setCopiedField] = useState(null);
-  const [activeFaq, setActiveFaq] = useState(null);
 
   // Ensure page always opens from top to bottom
   useEffect(() => {
@@ -73,13 +59,6 @@ export const LetsConnectPage = ({
 
     return () => clearTimeout(timer);
   }, []);
-
-  const copyToClipboard = (text, fieldName) => {
-    navigator.clipboard?.writeText(text);
-    setCopiedField(fieldName);
-    toast.success(`Copied ${fieldName} to clipboard!`);
-    setTimeout(() => setCopiedField(null), 2000);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -172,25 +151,6 @@ export const LetsConnectPage = ({
     }
   };
 
-  const faqs = [
-    {
-      q: 'How quickly will Coordinator Nandi Mouli reach out?',
-      a: 'Inquiries submitted to this desk trigger an automated, 256-bit encrypted Telegram alert directly to Coordinator Nandi Mouli via @Arise18bot. Our guaranteed Service Level Agreement (SLA) response time is within 120 minutes during operational hours (8:00 AM – 9:00 PM).'
-    },
-    {
-      q: 'How are tutors background-verified before home visits?',
-      a: 'Every educator in our network undergoes mandatory physical Aadhaar identification, university graduation certificate verification, local residential address check, and pedagogical assessment. Parents can inspect the educator dossier before starting classes.'
-    },
-    {
-      q: 'Is there any fee to submit an academic inquiry or get guidance?',
-      a: 'No. Academic counseling, curriculum guidance, and tutor matching coordination are 100% free of charge for students and parents. You only pay the agreed tuition fee once a tutor is officially assigned.'
-    },
-    {
-      q: 'Can we schedule a demo class before confirming monthly tuition?',
-      a: 'Yes. Coordinator Nandi Mouli arranges a free trial demo session in your home so you can assess the tutor’s teaching style, communication, and subject clarity before confirming ongoing sessions.'
-    }
-  ];
-
   return (
     <div className="landing-page-root" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-app)' }}>
       {/* 1. NAVBAR */}
@@ -238,7 +198,7 @@ export const LetsConnectPage = ({
               justifyContent: 'center',
               gap: '12px',
               maxWidth: '920px',
-              margin: '0 auto'
+              margin: '0 auto 32px'
             }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 14px', borderRadius: '8px', background: isDark ? 'rgba(16, 185, 129, 0.15)' : 'rgba(5, 150, 105, 0.08)', border: isDark ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(5, 150, 105, 0.2)', fontSize: '0.82rem', fontWeight: 700, color: isDark ? '#34d399' : '#047857' }}>
                 <Zap size={14} /> 120-Min SLA Response
@@ -253,6 +213,9 @@ export const LetsConnectPage = ({
                 <Send size={14} /> Telegram Dispatched (@Arise18bot)
               </div>
             </div>
+
+            {/* 4 Click-to-Connect Rectangular Boxes (Call, WhatsApp, Instagram, Email) */}
+            <QuickConnectBoxes columnsMinWidth="245px" />
           </div>
 
           {/* ── 2-COLUMN ENTERPRISE LAYOUT ───────────────────────────── */}
@@ -319,192 +282,9 @@ export const LetsConnectPage = ({
                   Direct coordinator dedicated to helping families connect with trusted, verified local home tutors across Visakhapatnam and Vizianagaram.
                 </p>
 
-                {/* Direct Action Channels */}
-                <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  {/* Phone Hotline */}
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: isDark ? 'rgba(15, 29, 56, 0.6)' : 'var(--bg-app)',
-                    border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid var(--border-subtle)'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981', flexShrink: 0 }}>
-                        <Phone size={18} />
-                      </div>
-                      <div>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700 }}>Coordinator Hotline</div>
-                        <a href="tel:6300522644" style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-main)', textDecoration: 'none' }}>
-                          +91 6300522644
-                        </a>
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <a
-                        href="tel:6300522644"
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Call Coordinator"
-                        style={{ color: '#10b981' }}
-                      >
-                        <Phone size={15} />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard('6300522644', 'Phone')}
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Copy Phone"
-                      >
-                        {copiedField === 'Phone' ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Official WhatsApp */}
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: isDark ? 'rgba(15, 29, 56, 0.6)' : 'var(--bg-app)',
-                    border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid var(--border-subtle)'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(37, 211, 102, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#25D366', flexShrink: 0 }}>
-                        <MessageSquare size={18} />
-                      </div>
-                      <div>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700 }}>WhatsApp Coordinator</div>
-                        <a
-                          href="https://wa.me/916300522644"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-main)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}
-                        >
-                          +91 6300522644
-                          <ExternalLink size={13} color="#25D366" />
-                        </a>
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <a
-                        href="https://wa.me/916300522644"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Chat on WhatsApp"
-                        style={{ color: '#25D366' }}
-                      >
-                        <ExternalLink size={15} />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard('6300522644', 'WhatsApp')}
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Copy WhatsApp"
-                      >
-                        {copiedField === 'WhatsApp' ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Official Coordinator Email */}
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: isDark ? 'rgba(15, 29, 56, 0.6)' : 'var(--bg-app)',
-                    border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid var(--border-subtle)'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: isDark ? '#38bdf8' : '#0284c7', flexShrink: 0 }}>
-                        <Mail size={18} />
-                      </div>
-                      <div style={{ overflow: 'hidden' }}>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700 }}>Coordinator Mail ID</div>
-                        <a
-                          href="mailto:arisehometuitions28@gmail.com"
-                          style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--text-main)', textDecoration: 'none', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', display: 'block' }}
-                        >
-                          arisehometuitions28@gmail.com
-                        </a>
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <a
-                        href="mailto:arisehometuitions28@gmail.com"
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Send Email"
-                        style={{ color: isDark ? '#38bdf8' : '#0284c7' }}
-                      >
-                        <ExternalLink size={15} />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard('arisehometuitions28@gmail.com', 'Email')}
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Copy Email"
-                        style={{ flexShrink: 0 }}
-                      >
-                        {copiedField === 'Email' ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Instagram Page */}
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: isDark ? 'rgba(15, 29, 56, 0.6)' : 'var(--bg-app)',
-                    border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid var(--border-subtle)'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(244, 63, 94, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#f43f5e', flexShrink: 0 }}>
-                        <InstagramIcon size={18} color="#f43f5e" />
-                      </div>
-                      <div style={{ overflow: 'hidden' }}>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700 }}>Official Instagram</div>
-                        <a
-                          href="https://www.instagram.com/arise_home_tuitions/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--text-main)', textDecoration: 'none', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '6px' }}
-                        >
-                          arise_home_tuitions
-                          <ExternalLink size={13} color="#f43f5e" />
-                        </a>
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <a
-                        href="https://www.instagram.com/arise_home_tuitions/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Open Instagram Profile"
-                        style={{ color: '#f43f5e' }}
-                      >
-                        <ExternalLink size={15} />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard('arise_home_tuitions', 'Instagram')}
-                        className="btn btn-ghost btn-icon btn-sm"
-                        title="Copy Instagram Username"
-                        style={{ flexShrink: 0 }}
-                      >
-                        {copiedField === 'Instagram' ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
-                      </button>
-                    </div>
-                  </div>
+                {/* Direct Action Channels (Clickable Rectangular Cards) */}
+                <div style={{ marginTop: '20px' }}>
+                  <QuickConnectBoxes columnsMinWidth="220px" />
                 </div>
               </div>
 
@@ -565,19 +345,19 @@ export const LetsConnectPage = ({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.82rem' }}>
                   <div>
                     <strong style={{ color: 'var(--text-main)', display: 'block', marginBottom: '2px' }}>
-                      📍 Visakhapatnam District Network:
+                      📍 Visakhapatnam Network:
                     </strong>
                     <span style={{ color: 'var(--text-secondary)' }}>
-                      100% coverage across Total Visakhapatnam District — all towns, urban zones, suburbs, and mandals.
+                      100% coverage across Visakhapatnam — all towns, urban zones, suburbs, and mandals.
                     </span>
                   </div>
 
                   <div>
                     <strong style={{ color: 'var(--text-main)', display: 'block', marginBottom: '2px' }}>
-                      📍 Vizianagaram District Network:
+                      📍 Vizianagaram Network:
                     </strong>
                     <span style={{ color: 'var(--text-secondary)' }}>
-                      100% coverage across Total Vizianagaram District — all towns, municipal belts, and mandals.
+                      100% coverage across Vizianagaram — all towns, municipal belts, and mandals.
                     </span>
                   </div>
 
@@ -925,71 +705,6 @@ export const LetsConnectPage = ({
               )}
             </div>
 
-          </div>
-
-          {/* ── ENTERPRISE FAQ ACCORDION ─────────────────────────────── */}
-          <div style={{ maxWidth: '860px', margin: '0 auto 40px' }}>
-            <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-              <span style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: isDark ? '#38bdf8' : 'var(--secondary, #F97316)' }}>
-                Clarity & Transparency
-              </span>
-              <h2 style={{ fontSize: '1.65rem', fontWeight: 900, color: 'var(--text-main)', margin: '4px 0 8px' }}>
-                Frequently Answered Questions
-              </h2>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {faqs.map((faq, idx) => {
-                const isOpen = activeFaq === idx;
-                return (
-                  <div
-                    key={idx}
-                    className="glass-panel"
-                    style={{
-                      borderRadius: '14px',
-                      border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid var(--border-subtle)',
-                      background: isDark ? 'linear-gradient(135deg, rgba(15, 29, 56, 0.7) 0%, rgba(21, 38, 72, 0.5) 100%)' : 'var(--bg-card)',
-                      overflow: 'hidden',
-                      transition: 'all 0.2s ease'
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setActiveFaq(isOpen ? null : idx)}
-                      style={{
-                        width: '100%',
-                        padding: '16px 20px',
-                        background: 'transparent',
-                        border: 'none',
-                        color: 'var(--text-main)',
-                        fontSize: '0.94rem',
-                        fontWeight: 700,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        textAlign: 'left',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        size={18}
-                        style={{
-                          transform: isOpen ? 'rotate(180deg)' : 'rotate(0)',
-                          transition: 'transform 0.2s ease',
-                          color: isOpen ? (isDark ? '#38bdf8' : 'var(--primary)') : 'var(--text-muted)'
-                        }}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div style={{ padding: '0 20px 18px', fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
           </div>
 
         </div>

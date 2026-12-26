@@ -116,7 +116,7 @@ export const LearningAtHomeSection = ({ onGetStarted }) => {
                     Consistent District-Wide Punctuality
                   </h3>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-                    Verified educators available across Total Visakhapatnam &amp; Vizianagaram Districts, ensuring reliable, punctual doorstep schedules.
+                    Verified educators available across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh, ensuring reliable, punctual doorstep schedules.
                   </p>
                 </div>
               </div>

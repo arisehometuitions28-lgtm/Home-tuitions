@@ -28,7 +28,7 @@ const STUDENT_STEPS = [
   {
     step: '3',
     title: 'Select Your District & Area',
-    desc: 'Available across Total Visakhapatnam & Vizianagaram Districts (plus Across AP) for nearby educator dispatch.',
+    desc: 'Available across Visakhapatnam, Vizianagaram & Andhra Pradesh for nearby educator dispatch.',
     icon: MapPin
   },
   {
@@ -244,7 +244,7 @@ export const ForStudentsSection = ({ onRegisterStudent }) => {
               Ready for focused home tuition across Visakhapatnam or Vizianagaram District?
             </h3>
             <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
-              Submit your subject requirements today. Our Total Visakhapatnam &amp; Vizianagaram Districts coordinator will pair your child with a 100% verified home tutor for a free doorstep demo.
+              Submit your subject requirements today. Our Visakhapatnam, Vizianagaram &amp; Andhra Pradesh coordinator will pair your child with a 100% verified home tutor for a free doorstep demo.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px' }}>
               <button

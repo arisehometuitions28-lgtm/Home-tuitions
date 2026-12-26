@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Phone, MessageSquare, Send, ShieldCheck, UserCheck, CheckCircle2, Mail } from 'lucide-react';
-import { InstagramIcon } from '../common/InstagramIcon';
+import { Send, CheckCircle2, MapPin, Clock, Sparkles, ShieldCheck } from 'lucide-react';
+import { QuickConnectBoxes } from '../common/QuickConnectBoxes';
 import { useToast } from '../../context/ToastContext';
 import { useData } from '../../context/DataContext';
-import { BRANDING } from '../../config/branding';
 import backendApi from '../../services/backendApi';
 
 export const LetsConnectSection = ({ onNavigate }) => {
@@ -119,16 +118,21 @@ export const LetsConnectSection = ({ onNavigate }) => {
           )}
         </div>
 
-        {/* 2-Column Layout: Direct Contact Channels & Contact Form */}
+        {/* 4 Attractive Full-Rectangle Click-to-Connect Boxes (Call, WhatsApp, Instagram, Mail) */}
+        <div style={{ marginBottom: '36px' }}>
+          <QuickConnectBoxes columnsMinWidth="245px" />
+        </div>
+
+        {/* 2-Column Layout: Coordinator Details & Contact Form */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
           gap: '40px',
           alignItems: 'start'
         }}>
-          {/* Left Column: Direct Communication Channels & Coordinator Card */}
+          {/* Left Column: Coordinator Card & Service Highlights */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {/* Coordinator Profile Card (Phase 8) */}
+            {/* Coordinator Profile Card */}
             <div className="glass-panel" style={{
               padding: '28px',
               borderRadius: 'var(--radius-lg)',
@@ -145,205 +149,30 @@ export const LetsConnectSection = ({ onNavigate }) => {
                 Home Tuition Coordinator • Arise Home Tuitions
               </div>
               <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.55 }}>
-                Direct coordinator dedicated to helping families connect with trusted, verified local home tutors across Visakhapatnam and Vizianagaram.
+                Direct coordinator dedicated to helping families connect with trusted, verified local home tutors across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh.
               </p>
             </div>
 
-            {/* Direct Channel Cards (Phase 8: 3 main cards) */}
-            {/* 1. Call Us */}
             <div className="glass-panel" style={{
               padding: '22px 24px',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-subtle)',
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px'
+              flexDirection: 'column',
+              gap: '12px'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'rgba(249, 115, 22, 0.15)',
-                  color: 'var(--primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  <Phone size={22} />
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
-                    Call Us
-                  </span>
-                  <strong style={{ fontSize: '1.15rem', color: 'var(--text-main)' }}>
-                    6300522644
-                  </strong>
-                </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                <MapPin size={18} color="var(--primary)" />
+                <span>Visakhapatnam, Vizianagaram &amp; Andhra Pradesh</span>
               </div>
-
-              <a
-                href="tel:+916300522644"
-                className="btn btn-primary btn-sm"
-                style={{ padding: '9px 18px', fontWeight: 800, textDecoration: 'none' }}
-              >
-                Call Now
-              </a>
-            </div>
-
-            {/* 2. WhatsApp */}
-            <div className="glass-panel" style={{
-              padding: '22px 24px',
-              borderRadius: 'var(--radius-lg)',
-              border: '1px solid var(--border-subtle)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'rgba(16, 185, 129, 0.15)',
-                  color: '#10b981',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  <MessageSquare size={22} />
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
-                    WhatsApp
-                  </span>
-                  <strong style={{ fontSize: '1.15rem', color: 'var(--text-main)' }}>
-                    6300522644
-                  </strong>
-                </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.86rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                <Clock size={18} color="#10b981" />
+                <span>Coordinator Support: 8:00 AM – 9:00 PM IST (All Days)</span>
               </div>
-
-              <a
-                href="https://wa.me/916300522644"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm"
-                style={{
-                  backgroundColor: '#10b981',
-                  color: '#ffffff',
-                  padding: '9px 18px',
-                  fontWeight: 800,
-                  textDecoration: 'none',
-                  border: 'none'
-                }}
-              >
-                Chat on WhatsApp
-              </a>
-            </div>
-
-            {/* 3. Instagram */}
-            <div className="glass-panel" style={{
-              padding: '22px 24px',
-              borderRadius: 'var(--radius-lg)',
-              border: '1px solid var(--border-subtle)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'rgba(244, 63, 94, 0.15)',
-                  color: '#f43f5e',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  <InstagramIcon size={22} />
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
-                    Instagram
-                  </span>
-                  <strong style={{ fontSize: '1.05rem', color: 'var(--text-main)' }}>
-                    @arise_home_tuitions
-                  </strong>
-                </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.86rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                <Sparkles size={18} color="#F59E0B" />
+                <span>Click any box above to connect instantly via Call, WhatsApp, Instagram or Email</span>
               </div>
-
-              <a
-                href="https://www.instagram.com/arise_home_tuitions/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary btn-sm"
-                style={{
-                  borderColor: 'rgba(244, 63, 94, 0.4)',
-                  color: '#f43f5e',
-                  padding: '9px 18px',
-                  fontWeight: 800,
-                  textDecoration: 'none'
-                }}
-              >
-                Visit Instagram
-              </a>
-            </div>
-
-            {/* 4. Official Email */}
-            <div className="glass-panel" style={{
-              padding: '22px 24px',
-              borderRadius: 'var(--radius-lg)',
-              border: '1px solid var(--border-subtle)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
-                <div style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'rgba(2, 132, 199, 0.15)',
-                  color: '#38bdf8',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  <Mail size={22} />
-                </div>
-                <div style={{ overflow: 'hidden' }}>
-                  <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>
-                    Official Email
-                  </span>
-                  <strong style={{ fontSize: '0.98rem', color: 'var(--text-main)', wordBreak: 'break-all' }}>
-                    arisehometuitions28@gmail.com
-                  </strong>
-                </div>
-              </div>
-
-              <a
-                href="mailto:arisehometuitions28@gmail.com"
-                className="btn btn-secondary btn-sm"
-                style={{
-                  borderColor: 'rgba(2, 132, 199, 0.4)',
-                  color: '#38bdf8',
-                  padding: '9px 18px',
-                  fontWeight: 800,
-                  textDecoration: 'none',
-                  flexShrink: 0
-                }}
-              >
-                Send Email
-              </a>
             </div>
           </div>
 

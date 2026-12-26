@@ -20,8 +20,8 @@ const TRUST_PILLARS = [
   {
     id: 'local',
     icon: MapPin,
-    title: 'Total Visakhapatnam & Vizianagaram Districts',
-    description: 'We assign background-verified educators across Total Visakhapatnam & Vizianagaram Districts ensuring punctual, regular doorstep attendance.'
+    title: 'Visakhapatnam, Vizianagaram & Andhra Pradesh',
+    description: 'We assign background-verified educators across Visakhapatnam, Vizianagaram & Andhra Pradesh ensuring punctual, regular doorstep attendance.'
   },
   {
     id: 'privacy',

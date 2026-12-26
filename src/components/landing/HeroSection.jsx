@@ -158,7 +158,7 @@ export const HeroSection = ({
             marginBottom: '22px',
             maxWidth: '580px'
           }}>
-            Personalized 1-on-1 offline home tuition across Total Visakhapatnam &amp; Vizianagaram Districts (plus Across AP). Book a Free Demo Class at your doorstep with 100% admin-verified tutors.
+            Personalized 1-on-1 offline home tuition across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh. Book a Free Demo Class at your doorstep with 100% admin-verified tutors.
           </p>
 
           {/* Highlighted Main Action Buttons: BOOK A FREE DEMO + FIND A TUTOR */}
@@ -723,7 +723,7 @@ export const HeroSection = ({
               </div>
             </button>
 
-            {/* Gift Shield 3: Trusted Home Tuitions Across Total Visakhapatnam & Vizianagaram Districts */}
+            {/* Gift Shield 3: Trusted Home Tuitions Across Visakhapatnam, Vizianagaram & Andhra Pradesh */}
             <div
               className="gift-shield-card"
               style={{
@@ -774,7 +774,7 @@ export const HeroSection = ({
                 <MapPin size={18} />
               </div>
               <span style={{ fontSize: '0.78rem', fontWeight: 900, color: isDark ? '#93C5FD' : '#1E3A8A', lineHeight: 1.25 }}>
-                Trusted Home Tuitions Across Total Visakhapatnam &amp; Vizianagaram Districts
+                Trusted Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
               </span>
             </div>
 

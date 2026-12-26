@@ -79,7 +79,7 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
             lineHeight: 1.4
           }}
         >
-          Make 2027 Your Top-Scoring Year — Verified Doorstep Home Tuitions Across Total Visakhapatnam &amp; Vizianagaram Districts
+          Make 2027 Your Top-Scoring Year — Verified Doorstep Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
         </span>
 
         {typeof onBookDemo === 'function' && (

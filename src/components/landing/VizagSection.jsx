@@ -5,7 +5,7 @@ const DISTRICT_COVERAGE = [
   {
     id: 'vizag',
     badge: '100% Full District Coverage',
-    title: 'Total Visakhapatnam District',
+    title: 'Visakhapatnam',
     subtitle: 'Urban Zones, Suburbs, Townships & Coastal Corridors',
     description:
       'Every residential belt, gated community, apartment complex, and educational zone across the entire Visakhapatnam district is covered with punctual 1-on-1 offline doorstep home tutors.',
@@ -19,7 +19,7 @@ const DISTRICT_COVERAGE = [
   {
     id: 'vzm',
     badge: '100% Full District Coverage',
-    title: 'Total Vizianagaram District',
+    title: 'Vizianagaram',
     subtitle: 'All Municipal Zones, Mandals & Residential Belts',
     description:
       'Complete doorstep home tuition support across the entire Vizianagaram district — delivering dedicated 1-on-1 attention from KG to Degree & Competitive exam coaches.',
@@ -33,7 +33,7 @@ const DISTRICT_COVERAGE = [
   {
     id: 'ap',
     badge: 'Across Andhra Pradesh',
-    title: 'Across Andhra Pradesh (AP)',
+    title: 'Andhra Pradesh',
     subtitle: 'Expanding Verified Home Tuition Network',
     description:
       'Need a verified home tutor in another city or town across Andhra Pradesh? Submit your doorstep address and our central coordinator desk arranges trusted matches rapidly.',
@@ -55,14 +55,14 @@ export const VizagSection = ({ onSelectLocality }) => {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: 'var(--radius-full)', backgroundColor: 'rgba(249, 115, 22, 0.1)', border: '1px solid rgba(249, 115, 22, 0.25)', marginBottom: '12px' }}>
             <Globe size={14} color="var(--primary)" />
             <span style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)' }}>
-              Total District-Wide Home Tutor Network
+              Home Tutor Network Across AP
             </span>
           </div>
           <h2 className="text-h1" style={{ color: 'var(--text-main)', marginTop: '4px', marginBottom: '16px' }}>
-            Learning Across Total Visakhapatnam &amp; Vizianagaram Districts
+            Learning Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
           </h2>
           <p className="text-body" style={{ maxWidth: '720px', margin: '0 auto', fontSize: '1rem', color: 'var(--text-secondary)' }}>
-            100% doorstep home tutoring across every area, town, and mandal in Visakhapatnam District and Vizianagaram District — plus service expansion across Andhra Pradesh.
+            100% doorstep home tutoring across Visakhapatnam, Vizianagaram, and Andhra Pradesh — personalized 1-on-1 mentorship right at your home.
           </p>
         </div>
 
@@ -188,8 +188,8 @@ export const VizagSection = ({ onSelectLocality }) => {
             <ShieldCheck size={20} color="#10b981" />
           </div>
           <div style={{ fontSize: '0.92rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
-            <strong style={{ color: '#10b981', marginRight: '6px' }}>100% Total District Guarantee:</strong>
-            Wherever you live in Visakhapatnam District or Vizianagaram District, we assign admin-verified home tutors right to your doorstep within 24 hours.
+            <strong style={{ color: '#10b981', marginRight: '6px' }}>100% Coverage Guarantee:</strong>
+            Wherever you live across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh, we assign admin-verified home tutors right to your doorstep within 24 hours.
           </div>
         </div>
       </div>

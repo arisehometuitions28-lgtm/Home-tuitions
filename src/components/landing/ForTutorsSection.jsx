@@ -41,7 +41,7 @@ const TUTOR_STEPS = [
   {
     step: '5',
     title: 'Select District Zones',
-    desc: 'Pick your preferred areas across Total Visakhapatnam & Vizianagaram Districts where you can travel for home visits.',
+    desc: 'Pick your preferred areas across Visakhapatnam, Vizianagaram & Andhra Pradesh where you can travel for home visits.',
     icon: MapPin
   },
   {
@@ -184,7 +184,7 @@ export const ForTutorsSection = ({ onRegisterTutor }) => {
               Provide Offline Home Tuition Across Your District
             </h3>
             <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
-              Teach across Total Visakhapatnam &amp; Vizianagaram Districts (plus Across AP), receive verified student opportunities, and build lasting academic mentorships.
+              Teach across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh, receive verified student opportunities, and build lasting academic mentorships.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginTop: '4px' }}>
               <button
