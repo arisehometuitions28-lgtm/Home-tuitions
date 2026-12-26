@@ -9,7 +9,8 @@ import {
   Menu,
   X,
   ArrowRight,
-  User,
+  UserPlus,
+  LogIn,
   GraduationCap,
   Sparkles,
   PhoneCall
@@ -174,23 +175,31 @@ export const Navbar = ({
           ) : (
             <div className="navbar-auth-desktop" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <button
+                type="button"
                 onClick={onOpenLogin}
-                className="btn btn-ghost btn-sm"
-                style={{ fontWeight: 600, fontSize: '0.88rem' }}
+                className="btn btn-secondary btn-sm"
+                style={{ fontWeight: 700, fontSize: '0.84rem', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
               >
-                Login
+                <LogIn size={14} />
+                <span>Login</span>
+                <ArrowRight size={13} />
               </button>
 
               <button
+                type="button"
                 onClick={() => onOpenRegister?.('STUDENT')}
                 className="btn btn-primary btn-sm"
                 style={{
-                  fontWeight: 700,
-                  fontSize: '0.86rem'
+                  fontWeight: 800,
+                  fontSize: '0.84rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px'
                 }}
               >
-                <span>Get Started</span>
-                <ArrowRight size={14} />
+                <UserPlus size={14} />
+                <span>Create Account</span>
+                <ArrowRight size={13} />
               </button>
             </div>
           )}
@@ -269,25 +278,31 @@ export const Navbar = ({
 
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '12px', display: 'flex', gap: '10px' }}>
             <button
+              type="button"
               className="btn btn-secondary"
-              style={{ flex: 1, fontWeight: 700 }}
+              style={{ flex: 1, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenLogin?.();
               }}
             >
-              LOGIN
+              <LogIn size={15} />
+              <span>LOGIN</span>
+              <ArrowRight size={14} />
             </button>
 
             <button
+              type="button"
               className="btn btn-primary"
-              style={{ flex: 1, fontWeight: 800 }}
+              style={{ flex: 1, fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenRegister?.('STUDENT');
               }}
             >
-              REGISTER
+              <UserPlus size={15} />
+              <span>CREATE ACCOUNT</span>
+              <ArrowRight size={14} />
             </button>
           </div>
         </div>

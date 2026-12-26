@@ -74,6 +74,7 @@ export const LandingPage = ({
             }
           }}
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
+          onOpenLogin={onOpenLogin}
           onLetsConnect={() => onNavigate?.('/contact')}
           onExploreTutors={() => onNavigate?.('/tutors')}
           onBookDemo={(prefill) => openBookDemo(prefill)}
