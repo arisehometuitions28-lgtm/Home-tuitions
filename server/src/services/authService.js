@@ -565,21 +565,31 @@ export async function loginUser({ identifier, password }) {
     const roleUpper = role.toUpperCase();
     const parentName = user.studentProfile?.parentName || '';
     const displayName = user.studentProfile?.studentName || user.tutorProfile?.fullName || user.fullName;
+    const qualification = user.tutorProfile?.qualification || '';
+    const academicClass = user.studentProfile?.academicClass || '';
+    const subjects = user.tutorProfile?.subjectsTaught || user.studentProfile?.subjectsNeeded || [];
+    const address = user.studentProfile?.address || user.studentProfile?.tuitionLocality || '';
+    const qualOrClass = qualification || academicClass || (roleUpper === 'TUTOR' ? 'Educator' : 'Student');
+
     await recordAuditLog({
       adminId: user.id,
       adminEmail: user.email || `${user.mobileNumber}@arise.local`,
       action: `${roleUpper}_LOGIN`,
       targetModel: roleUpper === 'TUTOR' ? 'TutorProfile' : (roleUpper === 'STUDENT' ? 'StudentProfile' : 'User'),
       targetId: user.id,
-      safeSummary: `${roleUpper} "${displayName}"${parentName ? ` (Parent: ${parentName})` : ''} logged in successfully`,
-      details: `${displayName} (${roleUpper}${parentName ? `, Parent: ${parentName}` : ''}) logged in via ${isEmail ? 'email: ' + cleanEmail : 'mobile: ' + cleanMobile}`,
+      safeSummary: `${roleUpper} "${displayName}"${parentName ? ` (Parent: ${parentName})` : ''} (${qualOrClass}) logged in`,
+      details: `${displayName} (${roleUpper}) | Call: ${user.mobileNumber || 'N/A'} | Mail: ${user.email || 'N/A'} | ${roleUpper === 'TUTOR' ? 'Qualification' : 'Class'}: ${qualOrClass}`,
       metadata: {
         userId: user.id,
         userName: displayName,
         parentName,
         role: roleUpper,
-        mobileNumber: user.mobileNumber,
-        email: user.email,
+        mobileNumber: user.mobileNumber || '',
+        email: user.email || '',
+        qualification,
+        academicClass,
+        subjects,
+        address,
         loginTime: new Date().toISOString()
       }
     });
@@ -588,7 +598,11 @@ export async function loginUser({ identifier, password }) {
   }
 
   return {
-    user: toSafeUser(user),
+    user: {
+      ...toSafeUser(user),
+      qualification: user.tutorProfile?.qualification || '',
+      academicClass: user.studentProfile?.academicClass || ''
+    },
     profile: profile ? { ...profile, _id: profile.id } : null,
     token
   };

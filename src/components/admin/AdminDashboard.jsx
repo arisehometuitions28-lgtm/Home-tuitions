@@ -210,21 +210,30 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
     fetchStats();
   };
 
-  // Live user logins list (from live PostgreSQL database stats or fallback to activityLogs)
+  // Live user logins list (from live PostgreSQL database stats or fallback to local synced logins + activityLogs)
+  let localSavedLogins = [];
+  try {
+    localSavedLogins = JSON.parse(localStorage.getItem('arise_recent_logins_audit') || '[]');
+  } catch (_) {
+    localSavedLogins = [];
+  }
+
   const rawLoginsList = Array.isArray(backendStats?.recentLogins) && backendStats.recentLogins.length > 0
     ? backendStats.recentLogins
-    : (activityLogs || []).filter(a => a && (a.action || '').toUpperCase().includes('LOGIN')).map(a => {
-        const actionStr = (a.action || '').toUpperCase();
-        return {
-          id: a.id || `act-${Math.random()}`,
-          action: a.action || 'USER_LOGIN',
-          role: actionStr.includes('TUTOR') ? 'TUTOR' : (actionStr.includes('STUDENT') ? 'STUDENT' : 'ADMIN'),
-          userName: a.user || 'User',
-          details: a.details || 'Active session',
-          safeSummary: `${a.user || 'User'} logged in`,
-          timestamp: a.timestamp || new Date().toISOString()
-        };
-      });
+    : (localSavedLogins.length > 0
+        ? localSavedLogins
+        : (activityLogs || []).filter(a => a && (a.action || '').toUpperCase().includes('LOGIN')).map(a => {
+            const actionStr = (a.action || '').toUpperCase();
+            return {
+              id: a.id || `act-${Math.random()}`,
+              action: a.action || 'USER_LOGIN',
+              role: actionStr.includes('TUTOR') ? 'TUTOR' : (actionStr.includes('STUDENT') ? 'STUDENT' : 'ADMIN'),
+              userName: a.user || 'User',
+              details: a.details || 'Active session',
+              safeSummary: `${a.user || 'User'} logged in`,
+              timestamp: a.timestamp || new Date().toISOString()
+            };
+          }));
 
   const recentLoginsList = (rawLoginsList || []).filter(Boolean);
   const studentLoginsCount = backendStats?.studentLoginsTotal ?? recentLoginsList.filter(l => l && (l.role === 'STUDENT' || l.action === 'STUDENT_LOGIN')).length;
@@ -614,7 +623,7 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
                         {roleIcon}
                       </div>
                       <div>
-                        <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                           {login.userName || 'User'}
                           {login.parentName && (
                             <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
@@ -622,8 +631,16 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
                             </span>
                           )}
                         </div>
-                        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                          {login.mobileNumber || login.email || login.adminEmail || 'Verified User'}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', marginTop: '4px', fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
+                          {login.mobileNumber && (
+                            <span>📞 Call: <strong style={{ color: 'var(--text-main)' }}>{login.mobileNumber}</strong></span>
+                          )}
+                          {(login.email || login.adminEmail) && (
+                            <span>✉ Mail: <strong style={{ color: 'var(--text-main)' }}>{login.email || login.adminEmail}</strong></span>
+                          )}
+                          {(login.qualification || login.academicClass) && (
+                            <span>🎓 {isTutor ? 'Qualification' : 'Class'}: <strong style={{ color: 'var(--primary)' }}>{login.qualification || login.academicClass}</strong></span>
+                          )}
                         </div>
                       </div>
                     </div>

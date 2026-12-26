@@ -94,6 +94,8 @@ export const AuthProvider = ({ children }) => {
           phone: u.mobileNumber || '',
           mobileNumber: u.mobileNumber || '',
           role: mappedRole,
+          qualification: p.qualification || u.qualification || '',
+          academicClass: p.academicClass || u.academicClass || '',
           locality: p.tuitionLocality || p.city || 'Visakhapatnam',
           avatar: u.avatar || u.photo || (mappedRole === 'ADMIN' ? "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80" : null),
           onboardingComplete: true,
@@ -102,15 +104,27 @@ export const AuthProvider = ({ children }) => {
         };
         setCurrentUser(user);
 
-        // Broadcast login event across browser tabs so admin page updates immediately
+        // Broadcast login event & store recent login details for immediate Admin Panel visibility
         try {
-          localStorage.setItem('arise_latest_user_login', JSON.stringify({
+          const loginEventPayload = {
+            id: `local-login-${Date.now()}`,
+            action: `${user.role}_LOGIN`,
             userId: user.id,
+            userName: user.name,
             name: user.name,
             parentName: user.parentName,
             role: user.role,
+            mobileNumber: user.phone,
+            email: user.email,
+            qualification: user.qualification,
+            academicClass: user.academicClass,
             timestamp: new Date().toISOString()
-          }));
+          };
+          localStorage.setItem('arise_latest_user_login', JSON.stringify(loginEventPayload));
+          const existingLogins = JSON.parse(localStorage.getItem('arise_recent_logins_audit') || '[]');
+          const updatedLogins = [loginEventPayload, ...existingLogins].slice(0, 25);
+          localStorage.setItem('arise_recent_logins_audit', JSON.stringify(updatedLogins));
+          window.dispatchEvent(new Event('arise-user-login'));
         } catch (_) {}
 
         return user;
@@ -220,6 +234,8 @@ export const AuthProvider = ({ children }) => {
             phone: matched.mobileNumber || cleanEmail,
             mobileNumber: matched.mobileNumber || cleanEmail,
             role: (matched.role || 'TUTOR').toUpperCase(),
+            qualification: matched.qualification || '',
+            academicClass: matched.grade || '',
             locality: matched.locality || 'Visakhapatnam',
             avatar: null,
             onboardingComplete: true,
@@ -227,6 +243,23 @@ export const AuthProvider = ({ children }) => {
             _offlineSession: true
           };
           setCurrentUser(user);
+          try {
+            const loginEventPayload = {
+              id: `local-login-${Date.now()}`,
+              action: `${user.role}_LOGIN`,
+              userId: user.id,
+              userName: user.name,
+              role: user.role,
+              mobileNumber: user.phone,
+              email: user.email,
+              qualification: user.qualification,
+              academicClass: user.academicClass,
+              timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('arise_latest_user_login', JSON.stringify(loginEventPayload));
+            const existingLogins = JSON.parse(localStorage.getItem('arise_recent_logins_audit') || '[]');
+            localStorage.setItem('arise_recent_logins_audit', JSON.stringify([loginEventPayload, ...existingLogins].slice(0, 25)));
+          } catch (_) {}
           return user;
         }
       } catch (_) {}
@@ -328,6 +361,8 @@ export const AuthProvider = ({ children }) => {
       phone: phone || '',
       mobileNumber: phone || '',
       role: safeRole,
+      qualification: extraFields.qualification || '',
+      academicClass: extraFields.grade || extraFields.academicClass || '',
       locality: extraFields.area || 'Visakhapatnam',
       avatar: null,
       onboardingComplete: false,
@@ -338,12 +373,22 @@ export const AuthProvider = ({ children }) => {
     };
 
     try {
-      localStorage.setItem('arise_latest_user_login', JSON.stringify({
+      const loginPayload = {
+        id: `local-login-${Date.now()}`,
+        action: `${newUser.role}_LOGIN`,
         userId: newUser.id,
+        userName: newUser.name,
         name: newUser.name,
         role: newUser.role,
+        mobileNumber: newUser.phone,
+        email: newUser.email,
+        qualification: newUser.qualification,
+        academicClass: newUser.academicClass,
         timestamp: new Date().toISOString()
-      }));
+      };
+      localStorage.setItem('arise_latest_user_login', JSON.stringify(loginPayload));
+      const existingLogins = JSON.parse(localStorage.getItem('arise_recent_logins_audit') || '[]');
+      localStorage.setItem('arise_recent_logins_audit', JSON.stringify([loginPayload, ...existingLogins].slice(0, 25)));
     } catch (_) {}
 
     // Save to local registered credentials store
@@ -356,7 +401,11 @@ export const AuthProvider = ({ children }) => {
         password,
         role: safeRole,
         fullName: name,
-        name
+        name,
+        qualification: extraFields.qualification || '',
+        grade: extraFields.grade || extraFields.academicClass || '',
+        subjects: extraFields.subject || (Array.isArray(extraFields.subjects) ? extraFields.subjects.join(', ') : ''),
+        locality: extraFields.area || ''
       };
       const filtered = list.filter(u => u.identifier !== entry.identifier && u.mobileNumber !== entry.mobileNumber);
       localStorage.setItem('arisetutor_registered_credentials', JSON.stringify([entry, ...filtered]));

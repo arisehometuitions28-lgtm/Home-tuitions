@@ -5,12 +5,9 @@ import { useAuth } from '../../context/AuthContext';
 import {
   Sun,
   Moon,
-  Laptop,
   Menu,
   X,
   ArrowRight,
-  UserPlus,
-  LogIn,
   GraduationCap,
   Sparkles,
   PhoneCall
@@ -25,8 +22,8 @@ export const Navbar = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, themeMode, setThemeMode, toggleTheme } = useTheme();
-  const { isAuthenticated, currentUser, currentRole, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const { isAuthenticated, currentRole } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -180,7 +177,6 @@ export const Navbar = ({
                 className="btn btn-secondary btn-sm"
                 style={{ fontWeight: 700, fontSize: '0.84rem', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
               >
-                <LogIn size={14} />
                 <span>Login</span>
                 <ArrowRight size={13} />
               </button>
@@ -197,7 +193,6 @@ export const Navbar = ({
                   gap: '5px'
                 }}
               >
-                <UserPlus size={14} />
                 <span>Create Account</span>
                 <ArrowRight size={13} />
               </button>
@@ -286,7 +281,6 @@ export const Navbar = ({
                 onOpenLogin?.();
               }}
             >
-              <LogIn size={15} />
               <span>LOGIN</span>
               <ArrowRight size={14} />
             </button>
@@ -300,7 +294,6 @@ export const Navbar = ({
                 onOpenRegister?.('STUDENT');
               }}
             >
-              <UserPlus size={15} />
               <span>CREATE ACCOUNT</span>
               <ArrowRight size={14} />
             </button>

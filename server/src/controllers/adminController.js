@@ -124,6 +124,10 @@ export async function getDashboardStats(req, res, next) {
         adminEmail: l.adminEmail,
         mobileNumber: meta.mobileNumber || meta.phone || '',
         email: meta.email || l.adminEmail || '',
+        qualification: meta.qualification || '',
+        academicClass: meta.academicClass || meta.grade || '',
+        subjects: Array.isArray(meta.subjects) ? meta.subjects : [],
+        address: meta.address || meta.locality || '',
         details: summaryText,
         safeSummary: summaryText,
         timestamp: l.timestamp

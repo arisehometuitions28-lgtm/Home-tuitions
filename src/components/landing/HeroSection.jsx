@@ -9,10 +9,7 @@ import {
   CheckCircle2,
   PhoneCall,
   CalendarCheck,
-  Award,
-  UserPlus,
-  LogIn,
-  GraduationCap
+  Award
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -252,7 +249,7 @@ export const HeroSection = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px',
+                gap: '6px',
                 padding: '6px 12px',
                 borderRadius: '8px',
                 border: '1px solid rgba(249, 115, 22, 0.45)',
@@ -263,7 +260,6 @@ export const HeroSection = ({
                 cursor: 'pointer'
               }}
             >
-              <UserPlus size={14} />
               <span>Create Account</span>
               <ArrowRight size={13} />
             </button>
@@ -274,7 +270,7 @@ export const HeroSection = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px',
+                gap: '6px',
                 padding: '6px 12px',
                 borderRadius: '8px',
                 border: '1px solid rgba(2, 132, 199, 0.4)',
@@ -285,7 +281,6 @@ export const HeroSection = ({
                 cursor: 'pointer'
               }}
             >
-              <GraduationCap size={14} />
               <span>Tutor Register</span>
               <ArrowRight size={13} />
             </button>
@@ -296,7 +291,7 @@ export const HeroSection = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px',
+                gap: '6px',
                 padding: '6px 12px',
                 borderRadius: '8px',
                 border: '1px solid rgba(16, 185, 129, 0.45)',
@@ -307,7 +302,6 @@ export const HeroSection = ({
                 cursor: 'pointer'
               }}
             >
-              <LogIn size={14} />
               <span>Login</span>
               <ArrowRight size={13} />
             </button>

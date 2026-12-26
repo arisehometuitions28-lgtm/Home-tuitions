@@ -6,12 +6,16 @@ import { Checkbox } from '../ui/Checkbox';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
+import { useTheme } from '../../context/ThemeContext';
+import { BRANDING } from '../../config/branding';
+import { isNewYear2027Active } from '../../utils/newYear2027';
 import {
   User,
   Mail,
   Phone,
   Lock,
   ArrowRight,
+  ArrowLeft,
   GraduationCap,
   Briefcase,
   ShieldCheck,
@@ -19,7 +23,11 @@ import {
   PhoneCall,
   Home,
   MapPin,
-  BookOpen
+  BookOpen,
+  Sparkles,
+  Quote,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 
 export const RegisterPage = ({
@@ -33,7 +41,11 @@ export const RegisterPage = ({
 }) => {
   const { registerWithCredentials } = useAuth();
   const { registerStudent, registerTutor } = useData();
+  const { isDark } = useTheme();
   const toast = useToast();
+  const show2027 = isNewYear2027Active();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [role, setRole] = useState(initialRole);
   const [formData, setFormData] = useState({
@@ -432,35 +444,201 @@ export const RegisterPage = ({
   return (
     <div style={{
       minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: 'clamp(16px, 4vw, 40px) clamp(10px, 3vw, 20px)',
-      backgroundColor: 'var(--bg-app)',
-      position: 'relative'
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+      backgroundColor: 'var(--bg-app)'
     }}>
-      <div className="hero-glow-sunrise" />
-
-      <div className="glass-panel-elevated" style={{
-        maxWidth: '560px',
-        width: '100%',
-        padding: 'clamp(24px, 5vw, 40px) clamp(16px, 4vw, 36px)',
+      {/* LEFT COLUMN: Modern Editorial Brand & Network Highlights */}
+      <div style={{
+        background: 'linear-gradient(145deg, #071226 0%, #0F2042 52%, #1E293B 100%)',
+        padding: 'clamp(28px, 5vw, 48px) clamp(20px, 4vw, 40px)',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        gap: '28px',
         position: 'relative',
-        zIndex: 2,
-        border: '1px solid var(--border-light)'
+        overflow: 'hidden',
+        borderRight: '1px solid rgba(255, 255, 255, 0.08)'
       }}>
-        {/* Brand Logo & Header */}
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <div style={{ display: 'inline-flex', marginBottom: '16px' }}>
-            <BrandLogo variant="compact" size="md" onClick={() => onNavigate?.('/')} />
-          </div>
-          <h2 className="text-h2" style={{ color: 'var(--text-main)', marginBottom: '6px' }}>
-            Create Your Arise Home Tuitions Account
-          </h2>
-          <p className="text-body" style={{ fontSize: '0.9rem' }}>
-            Join Andhra Pradesh's trusted offline home tuition network in Visakhapatnam & Vizianagaram.
-          </p>
+        <div style={{
+          position: 'absolute',
+          top: '-12%',
+          right: '-10%',
+          width: '420px',
+          height: '420px',
+          background: 'radial-gradient(circle, rgba(249, 115, 22, 0.24) 0%, transparent 70%)',
+          filter: 'blur(45px)',
+          pointerEvents: 'none'
+        }} />
+
+        <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <BrandLogo variant="primary" size="lg" inverted onClick={() => onNavigate?.('/')} />
+          {show2027 && (
+            <span style={{
+              alignSelf: 'flex-start',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '4px 12px',
+              borderRadius: '999px',
+              background: 'linear-gradient(135deg, rgba(253, 224, 71, 0.2) 0%, rgba(249, 115, 22, 0.25) 100%)',
+              border: '1px solid rgba(253, 224, 71, 0.5)',
+              color: '#FDE047',
+              fontSize: '0.72rem',
+              fontWeight: 900,
+              letterSpacing: '0.06em'
+            }}>
+              <Sparkles size={12} /> ADVANCE HAPPY NEW YEAR 2027
+            </span>
+          )}
         </div>
+
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <div style={{
+            padding: '28px',
+            borderRadius: '20px',
+            backgroundColor: 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(249, 115, 22, 0.28)',
+            backdropFilter: 'blur(12px)'
+          }}>
+            <Quote size={24} color="#f97316" style={{ marginBottom: '12px' }} />
+            <p style={{
+              fontSize: '1.2rem',
+              fontWeight: 700,
+              color: '#ffffff',
+              lineHeight: 1.45,
+              fontFamily: 'var(--font-display)',
+              marginBottom: '12px'
+            }}>
+              "{BRANDING.inspirationalQuote.quote}"
+            </p>
+            <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase' }}>
+              — {BRANDING.inspirationalQuote.author}
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', color: '#E2E8F0' }}>
+                <CheckCircle2 size={15} color="#10B981" />
+                <span>Direct Admin Panel Sync &amp; Quick Coordinator Support</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', color: '#E2E8F0' }}>
+                <ShieldCheck size={15} color="#38BDF8" />
+                <span>Visakhapatnam, Vizianagaram &amp; Andhra Pradesh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+          <button
+            type="button"
+            onClick={() => onNavigate?.('/')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'rgba(255,255,255,0.08)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              color: '#FFFFFF',
+              padding: '7px 14px',
+              borderRadius: '999px',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              cursor: 'pointer'
+            }}
+          >
+            <ArrowLeft size={14} />
+            Back to Website
+          </button>
+
+          <a
+            href="tel:6300522644"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              color: '#34D399',
+              fontSize: '0.84rem',
+              fontWeight: 800,
+              textDecoration: 'none'
+            }}
+          >
+            <PhoneCall size={14} />
+            6300522644
+          </a>
+        </div>
+      </div>
+
+      {/* RIGHT COLUMN: Clean Modern Account Creation Card */}
+      <div style={{
+        padding: 'clamp(24px, 4vw, 44px) clamp(16px, 4vw, 36px)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}>
+        <div
+          className="glass-panel-elevated"
+          style={{
+            maxWidth: '540px',
+            width: '100%',
+            padding: 'clamp(22px, 4vw, 34px)',
+            borderRadius: '24px',
+            background: isDark ? 'rgba(15, 29, 56, 0.85)' : '#FFFFFF',
+            border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1.5px solid #E2E8F0',
+            boxShadow: isDark ? '0 20px 50px rgba(0,0,0,0.4)' : '0 18px 40px rgba(15, 23, 42, 0.08)'
+          }}
+        >
+          {/* Sign In / Create Account Top Switcher */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '6px',
+            padding: '5px',
+            borderRadius: '12px',
+            background: isDark ? 'rgba(255,255,255,0.06)' : '#F1F5F9',
+            marginBottom: '22px'
+          }}>
+            <button
+              type="button"
+              onClick={onLoginClick}
+              style={{
+                padding: '10px 12px',
+                borderRadius: '9px',
+                border: 'none',
+                background: 'transparent',
+                color: 'var(--text-secondary)',
+                fontWeight: 700,
+                fontSize: '0.86rem',
+                cursor: 'pointer'
+              }}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              style={{
+                padding: '10px 12px',
+                borderRadius: '9px',
+                border: 'none',
+                background: 'linear-gradient(135deg, #F97316 0%, #EA580C 100%)',
+                color: '#FFFFFF',
+                fontWeight: 800,
+                fontSize: '0.86rem',
+                cursor: 'default'
+              }}
+            >
+              Create Account
+            </button>
+          </div>
+
+          <div style={{ marginBottom: '20px' }}>
+            <h2 className="text-h2" style={{ color: 'var(--text-main)', marginBottom: '4px', fontWeight: 900 }}>
+              Create Your Account
+            </h2>
+            <p className="text-body" style={{ fontSize: '0.88rem', margin: 0, color: 'var(--text-secondary)' }}>
+              Visakhapatnam, Vizianagaram &amp; Andhra Pradesh Home Tuitions
+            </p>
+          </div>
 
         {/* Optional Prefill Banner */}
         {prefill && (prefill.subject || prefill.area || prefill.city) && (
@@ -678,29 +856,67 @@ export const RegisterPage = ({
           )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-            <Input
-              label="Create Password"
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              placeholder="Min 8 characters"
-              error={errors.password}
-              icon={Lock}
-              required
-            />
+            <div style={{ position: 'relative' }}>
+              <Input
+                label="Create Password"
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                placeholder="Min 8 characters"
+                error={errors.password}
+                icon={Lock}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(p => !p)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '34px',
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-muted)',
+                  cursor: 'pointer',
+                  padding: '4px'
+                }}
+              >
+                {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+              </button>
+            </div>
 
-            <Input
-              label="Confirm Password"
-              type="password"
-              name="confirmPassword"
-              value={formData.confirmPassword}
-              onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-              placeholder="Re-enter password"
-              error={errors.confirmPassword}
-              icon={Lock}
-              required
-            />
+            <div style={{ position: 'relative' }}>
+              <Input
+                label="Confirm Password"
+                type={showConfirmPassword ? 'text' : 'password'}
+                name="confirmPassword"
+                value={formData.confirmPassword}
+                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                placeholder="Re-enter password"
+                error={errors.confirmPassword}
+                icon={Lock}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(p => !p)}
+                aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '34px',
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-muted)',
+                  cursor: 'pointer',
+                  padding: '4px'
+                }}
+              >
+                {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+              </button>
+            </div>
           </div>
 
           <div style={{ marginBottom: '24px' }}>
@@ -736,23 +952,24 @@ export const RegisterPage = ({
           </Button>
         </form>
 
-        {/* Existing Member Link */}
-        <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-          Already have an account?{' '}
-          <button
-            type="button"
-            onClick={onLoginClick}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: 'var(--primary)',
-              fontWeight: 700,
-              cursor: 'pointer',
-              padding: 0
-            }}
-          >
-            Sign In here
-          </button>
+          {/* Existing Member Link */}
+          <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+            Already have an account?{' '}
+            <button
+              type="button"
+              onClick={onLoginClick}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'var(--primary)',
+                fontWeight: 800,
+                cursor: 'pointer',
+                padding: 0
+              }}
+            >
+              Sign In →
+            </button>
+          </div>
         </div>
       </div>
     </div>
