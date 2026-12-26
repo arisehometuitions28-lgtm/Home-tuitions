@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
+import { MissionVisionSection } from '../landing/MissionVisionSection';
 import { BRANDING } from '../../config/branding';
 import {
   ShieldCheck,
@@ -175,6 +176,9 @@ export const AboutPage = ({
               </p>
             </div>
           </div>
+
+          {/* Combined Our Mission & Our Vision */}
+          <MissionVisionSection compact={true} />
 
           {/* Coordination Desk Banner */}
           <div className="glass-panel" style={{

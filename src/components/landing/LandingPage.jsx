@@ -8,6 +8,7 @@ import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
+import { MissionVisionSection } from './MissionVisionSection';
 import { PopularSubjectsSection } from './PopularSubjectsSection';
 import { VizagSection } from './VizagSection';
 import { HowItWorksSection } from './HowItWorksSection';
@@ -97,6 +98,9 @@ export const LandingPage = ({
         >
           <QuickConnectBoxes columnsMinWidth="340px" />
         </section>
+
+        {/* COMBINED OUR MISSION & OUR VISION */}
+        <MissionVisionSection />
 
         {/* 7. POPULAR COURSES & SUBJECTS */}
         <PopularSubjectsSection
