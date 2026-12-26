@@ -3,7 +3,7 @@ import { useData } from '../../context/DataContext';
 import { ShieldCheck, MapPin, BookOpen, GraduationCap, Clock, ArrowRight, UserCheck, PhoneCall } from 'lucide-react';
 import { Modal } from '../common/Modal';
 import { Avatar } from '../ui/Avatar';
-import tutorPortraitImg from '../../assets/tutor-portrait.jpg';
+import verifiedTutorFemaleImg from '../../assets/verified-tutor-female.jpg';
 
 export const RegisteredTutorsSection = ({ onRequestTuition, onRegisterTutor }) => {
   const { tutors = [] } = useData();
@@ -65,11 +65,11 @@ export const RegisteredTutorsSection = ({ onRequestTuition, onRegisterTutor }) =
           }}>
             <div style={{ position: 'relative', minHeight: '220px', overflow: 'hidden' }}>
               <img
-                src={tutorPortraitImg}
-                alt="Verified Indian home tutor ready to teach students"
+                src={verifiedTutorFemaleImg}
+                alt="Verified Indian female home tutor ready to guide students"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
                 onError={(e) => {
-                  e.currentTarget.src = '/tutor-portrait.jpg';
+                  e.currentTarget.src = '/verified-tutor-female.jpg';
                 }}
               />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 50%, rgba(7,15,30,0.75) 100%)' }} />

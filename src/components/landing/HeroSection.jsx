@@ -87,78 +87,26 @@ export const HeroSection = ({
         position: 'relative',
         zIndex: 2
       }}>
-        {/* Left Column: Headline, Trust Badges, Highlighted Demo & Find Tutor CTAs, Realistic Tuition Card */}
+        {/* Left Column: Headline, Highlighted Demo & Find Tutor CTAs, Trust Shield Box, Realistic Tuition Card */}
         <div style={{ maxWidth: '640px' }}>
-          {/* 3 Highlighted Trust Badges */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '18px' }}>
+          {/* Compact Top Offline Label */}
+          <div style={{ marginBottom: '14px' }}>
             <span style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
-              padding: '6px 13px',
+              gap: '8px',
+              padding: '6px 14px',
               borderRadius: '999px',
-              background: isDark ? 'rgba(16, 185, 129, 0.18)' : '#ECFDF5',
-              border: isDark ? '1px solid rgba(16, 185, 129, 0.4)' : '1.5px solid #6EE7B7',
-              color: isDark ? '#34d399' : '#065F46',
-              fontSize: '0.76rem',
+              background: isDark ? 'rgba(249, 115, 22, 0.18)' : '#FFF7ED',
+              border: isDark ? '1px solid rgba(249, 115, 22, 0.4)' : '1.5px solid #FDBA74',
+              color: isDark ? '#fb923c' : '#C2410C',
+              fontSize: '0.78rem',
               fontWeight: 800,
-              letterSpacing: '0.02em'
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase'
             }}>
-              <ShieldCheck size={14} color={isDark ? '#34d399' : '#059669'} />
-              100% Verified Tutors
-            </span>
-
-            <button
-              type="button"
-              onClick={() => onBookDemo?.()}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 13px',
-                borderRadius: '999px',
-                background: isDark ? 'rgba(249, 115, 22, 0.2)' : '#FFF7ED',
-                border: isDark ? '1px solid rgba(249, 115, 22, 0.45)' : '1.5px solid #FB923C',
-                color: isDark ? '#fb923c' : '#C2410C',
-                fontSize: '0.76rem',
-                fontWeight: 800,
-                cursor: 'pointer'
-              }}
-            >
-              <Sparkles size={13} color={isDark ? '#fb923c' : '#EA580C'} />
-              Free Demo Class
-            </button>
-
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '6px 13px',
-              borderRadius: '999px',
-              background: isDark ? 'rgba(59, 130, 246, 0.18)' : '#EFF6FF',
-              border: isDark ? '1px solid rgba(59, 130, 246, 0.4)' : '1.5px solid #93C5FD',
-              color: isDark ? '#93C5FD' : '#1E3A8A',
-              fontSize: '0.76rem',
-              fontWeight: 800
-            }}>
-              <MapPin size={13} color={isDark ? '#60A5FA' : '#1D4ED8'} />
-              Trusted Home Tuitions Across Vizag, Vizianagaram & Andhra Pradesh
-            </span>
-
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '6px 12px',
-              borderRadius: '999px',
-              background: isDark ? 'rgba(245, 158, 11, 0.18)' : '#FEF3C7',
-              border: isDark ? '1px solid rgba(245, 158, 11, 0.4)' : '1.5px solid #FCD34D',
-              color: isDark ? '#fbbf24' : '#B45309',
-              fontSize: '0.76rem',
-              fontWeight: 800
-            }}>
-              <Sparkles size={13} color={isDark ? '#fbbf24' : '#B45309'} />
-              <span>Verified Mentors • Doorstep Learning</span>
+              <Home size={14} color={isDark ? '#fb923c' : '#C2410C'} />
+              100% Offline Doorstep Home Tuitions
             </span>
           </div>
 
@@ -190,7 +138,7 @@ export const HeroSection = ({
             color: isDark ? 'var(--text-secondary)' : '#334155',
             fontWeight: 500,
             lineHeight: 1.6,
-            marginBottom: '24px',
+            marginBottom: '22px',
             maxWidth: '580px'
           }}>
             Personalized 1-on-1 offline home tuition across Vizag, Vizianagaram & Andhra Pradesh. Book a Free Demo Class at your doorstep with 100% admin-verified tutors.
@@ -202,7 +150,7 @@ export const HeroSection = ({
             flexWrap: 'wrap',
             gap: '12px',
             alignItems: 'center',
-            marginBottom: '26px'
+            marginBottom: '18px'
           }}>
             <button
               type="button"
@@ -245,6 +193,135 @@ export const HeroSection = ({
               <Search size={18} />
               <span>Find a Tutor</span>
             </button>
+          </div>
+
+          {/* Trust Shield Container (Directly below Find a Tutor) */}
+          <div
+            style={{
+              position: 'relative',
+              marginBottom: '22px',
+              padding: '14px 16px',
+              borderRadius: '18px 18px 28px 28px',
+              background: isDark
+                ? 'linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 29, 56, 0.92) 55%, rgba(59, 130, 246, 0.1) 100%)'
+                : 'linear-gradient(145deg, #F0FDF4 0%, #FFFFFF 52%, #EFF6FF 100%)',
+              border: isDark ? '1.5px solid rgba(16, 185, 129, 0.35)' : '1.5px solid #A7F3D0',
+              boxShadow: isDark
+                ? '0 10px 28px rgba(0, 0, 0, 0.35)'
+                : '0 10px 26px rgba(5, 150, 105, 0.09)'
+            }}
+          >
+            {/* Shield Header */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                marginBottom: '10px',
+                paddingBottom: '8px',
+                borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 185, 129, 0.18)'
+              }}
+            >
+              <div
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '8px 8px 14px 14px',
+                  background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  boxShadow: '0 3px 10px rgba(16, 185, 129, 0.35)'
+                }}
+              >
+                <ShieldCheck size={16} />
+              </div>
+              <span
+                style={{
+                  fontSize: '0.72rem',
+                  fontWeight: 900,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: isDark ? '#6EE7B7' : '#065F46'
+                }}
+              >
+                Arise Trust Shield • Verified Home Tuition Guarantee
+              </span>
+            </div>
+
+            {/* 4 Shield Trust Items */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '999px',
+                background: isDark ? 'rgba(16, 185, 129, 0.18)' : '#ECFDF5',
+                border: isDark ? '1px solid rgba(16, 185, 129, 0.4)' : '1.5px solid #6EE7B7',
+                color: isDark ? '#34d399' : '#065F46',
+                fontSize: '0.76rem',
+                fontWeight: 800
+              }}>
+                <ShieldCheck size={14} color={isDark ? '#34d399' : '#059669'} />
+                100% Verified Tutors
+              </span>
+
+              <button
+                type="button"
+                onClick={() => onBookDemo?.()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 12px',
+                  borderRadius: '999px',
+                  background: isDark ? 'rgba(249, 115, 22, 0.2)' : '#FFF7ED',
+                  border: isDark ? '1px solid rgba(249, 115, 22, 0.45)' : '1.5px solid #FB923C',
+                  color: isDark ? '#fb923c' : '#C2410C',
+                  fontSize: '0.76rem',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                <Sparkles size={13} color={isDark ? '#fb923c' : '#EA580C'} />
+                Free Demo Class
+              </button>
+
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '999px',
+                background: isDark ? 'rgba(59, 130, 246, 0.18)' : '#EFF6FF',
+                border: isDark ? '1px solid rgba(59, 130, 246, 0.4)' : '1.5px solid #93C5FD',
+                color: isDark ? '#93C5FD' : '#1E3A8A',
+                fontSize: '0.76rem',
+                fontWeight: 800
+              }}>
+                <MapPin size={13} color={isDark ? '#60A5FA' : '#1D4ED8'} />
+                Trusted Home Tuitions Across Vizag, Vizianagaram & Andhra Pradesh
+              </span>
+
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '999px',
+                background: isDark ? 'rgba(245, 158, 11, 0.18)' : '#FEF3C7',
+                border: isDark ? '1px solid rgba(245, 158, 11, 0.4)' : '1.5px solid #FCD34D',
+                color: isDark ? '#fbbf24' : '#B45309',
+                fontSize: '0.76rem',
+                fontWeight: 800
+              }}>
+                <Sparkles size={13} color={isDark ? '#fbbf24' : '#B45309'} />
+                <span>Verified Mentors • Doorstep Learning</span>
+              </span>
+            </div>
           </div>
 
           {/* Realistic Teacher Teaching Student Visual Card with Clickable Call Symbol (6300522644) */}

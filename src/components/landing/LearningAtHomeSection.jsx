@@ -1,6 +1,6 @@
 import React from 'react';
 import { Home, Eye, HeartHandshake, Sparkles, CheckCircle2, PhoneCall } from 'lucide-react';
-import studentStudyImg from '../../assets/student-study.jpg';
+import learningAtHomeGirlImg from '../../assets/learning-at-home-girl.jpg';
 
 export const LearningAtHomeSection = ({ onGetStarted }) => {
   return (
@@ -131,13 +131,13 @@ export const LearningAtHomeSection = ({ onGetStarted }) => {
             overflow: 'hidden',
             position: 'relative'
           }}>
-            <div style={{ height: '200px', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ height: '210px', position: 'relative', overflow: 'hidden' }}>
               <img
-                src={studentStudyImg}
-                alt="Student learning peacefully at home under parental care"
+                src={learningAtHomeGirlImg}
+                alt="Female home tutor guiding a schoolgirl at a wooden study table at home"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
                 onError={(e) => {
-                  e.currentTarget.src = '/student-study.jpg';
+                  e.currentTarget.src = '/learning-at-home-girl.jpg';
                 }}
               />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 45%, rgba(7,15,30,0.75) 100%)' }} />
