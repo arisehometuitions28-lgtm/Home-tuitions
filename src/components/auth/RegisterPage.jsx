@@ -16,17 +16,7 @@ import {
   Briefcase,
   ShieldCheck,
   CheckCircle2,
-  Upload,
-  AlertCircle,
-  QrCode,
-  Copy,
-  Check,
-  Trash2,
-  IndianRupee,
-  Clock,
-  Image as ImageIcon,
   PhoneCall,
-  Sparkles,
   Home,
   MapPin,
   BookOpen
@@ -60,38 +50,9 @@ export const RegisterPage = ({
     agreeTerms: true
   });
 
-  const [paymentScreenshot, setPaymentScreenshot] = useState(null);
-  const [paymentScreenshotName, setPaymentScreenshotName] = useState('');
-  const [transactionRef, setTransactionRef] = useState('');
-  const [copiedUpi, setCopiedUpi] = useState(false);
-
-  const handleCopyUpi = () => {
-    navigator.clipboard.writeText('6300522644@ybl');
-    setCopiedUpi(true);
-    toast.success('UPI ID 6300522644@ybl copied to clipboard!');
-    setTimeout(() => setCopiedUpi(false), 2500);
-  };
-
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [registrationSuccessData, setRegistrationSuccessData] = useState(null);
-
-  const handleScreenshotChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('Screenshot must be under 5MB.');
-      return;
-    }
-    setPaymentScreenshotName(file.name);
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      setPaymentScreenshot(event.target?.result);
-      setErrors(prev => ({ ...prev, payment: null }));
-      toast.success('₹49/- Payment screenshot uploaded!');
-    };
-    reader.readAsDataURL(file);
-  };
 
   const validate = () => {
     const errs = {};
@@ -121,24 +82,18 @@ export const RegisterPage = ({
     }
 
     if (role === 'TUTOR') {
+      if (!formData.subjects?.trim()) {
+        errs.subjects = 'Subjects you teach are required (e.g. Mathematics, Science)';
+      }
       if (!formData.qualification?.trim()) {
         errs.qualification = 'Highest educational qualification is required (e.g. B.Tech / M.Sc / B.Ed)';
       }
-      if (!formData.subjects?.trim()) {
-        errs.subjects = 'Teaching subjects are required (e.g. Mathematics, Science)';
-      }
-      if (!formData.locality?.trim()) {
-        errs.locality = 'Preferred teaching localities in Vizag are required';
-      }
     } else {
       if (!formData.grade?.trim()) {
-        errs.grade = 'Student grade / class is required (e.g. Class 10)';
-      }
-      if (!formData.subjects?.trim()) {
-        errs.subjects = 'Subjects needed are required';
+        errs.grade = 'Class / Grade is required (e.g. Class 10)';
       }
       if (!formData.locality?.trim()) {
-        errs.locality = 'Residential locality in Vizag is required';
+        errs.locality = 'Residential address is required';
       }
     }
 
@@ -156,8 +111,12 @@ export const RegisterPage = ({
 
     setIsLoading(true);
     try {
-      const parsedSubjects = formData.subjects ? formData.subjects.split(',').map(s => s.trim()).filter(Boolean) : ['Mathematics'];
-      const parsedAreas = formData.locality ? formData.locality.split(',').map(s => s.trim()).filter(Boolean) : ['Visakhapatnam'];
+      const parsedSubjects = role === 'TUTOR' && formData.subjects
+        ? formData.subjects.split(',').map(s => s.trim()).filter(Boolean)
+        : ['All Subjects'];
+      const parsedAreas = role === 'STUDENT' && formData.locality
+        ? formData.locality.split(',').map(s => s.trim()).filter(Boolean)
+        : ['Visakhapatnam & Vizianagaram'];
 
       // 1. Register user session & persist directly in PostgreSQL backend (single authoritative request)
       const user = await registerWithCredentials({
@@ -634,9 +593,21 @@ export const RegisterPage = ({
             />
           </div>
 
-          {/* Genuine Profile Details — Educator Specific Fields */}
+          {/* Educator Specific Fields: Subjects Teach, Qualification & Experience */}
           {role === 'TUTOR' && (
             <>
+              <Input
+                label="Subjects You Teach *"
+                type="text"
+                name="subjects"
+                value={formData.subjects}
+                onChange={(e) => setFormData({ ...formData, subjects: e.target.value })}
+                placeholder="e.g. Mathematics, Physics, Chemistry"
+                error={errors.subjects}
+                icon={BookOpen}
+                required
+              />
+
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
                 <Input
                   label="Highest Qualification *"
@@ -647,31 +618,6 @@ export const RegisterPage = ({
                   placeholder="e.g. B.Tech / M.Sc / B.Ed / Degree"
                   error={errors.qualification}
                   icon={GraduationCap}
-                  required
-                />
-                <Input
-                  label="Teaching Subjects *"
-                  type="text"
-                  name="subjects"
-                  value={formData.subjects}
-                  onChange={(e) => setFormData({ ...formData, subjects: e.target.value })}
-                  placeholder="e.g. Mathematics, Physics, Chemistry"
-                  error={errors.subjects}
-                  icon={BookOpen}
-                  required
-                />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-                <Input
-                  label="Preferred Teaching Localities in Vizag *"
-                  type="text"
-                  name="locality"
-                  value={formData.locality}
-                  onChange={(e) => setFormData({ ...formData, locality: e.target.value })}
-                  placeholder="e.g. Gajuwaka, MVP Colony, Madhurawada"
-                  error={errors.locality}
-                  icon={MapPin}
                   required
                 />
                 <div className="form-group" style={{ marginBottom: '16px' }}>
@@ -703,45 +649,32 @@ export const RegisterPage = ({
             </>
           )}
 
-          {/* Genuine Profile Details — Student Specific Fields */}
+          {/* Student Specific Fields: Class & Address */}
           {role === 'STUDENT' && (
-            <>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-                <Input
-                  label="Class / Grade *"
-                  type="text"
-                  name="grade"
-                  value={formData.grade}
-                  onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                  placeholder="e.g. Class 10, Class 9, Intermediate"
-                  error={errors.grade}
-                  icon={GraduationCap}
-                  required
-                />
-                <Input
-                  label="Subjects Needed *"
-                  type="text"
-                  name="subjects"
-                  value={formData.subjects}
-                  onChange={(e) => setFormData({ ...formData, subjects: e.target.value })}
-                  placeholder="e.g. Mathematics, Science"
-                  error={errors.subjects}
-                  icon={BookOpen}
-                  required
-                />
-              </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
               <Input
-                label="Residential Locality in Vizag *"
+                label="Class / Course *"
+                type="text"
+                name="grade"
+                value={formData.grade}
+                onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
+                placeholder="e.g. Class 10, Class 9, Intermediate"
+                error={errors.grade}
+                icon={GraduationCap}
+                required
+              />
+              <Input
+                label="Address *"
                 type="text"
                 name="locality"
                 value={formData.locality}
                 onChange={(e) => setFormData({ ...formData, locality: e.target.value })}
-                placeholder="e.g. MVP Colony, Gajuwaka, Dwaraka Nagar"
+                placeholder="Enter full residential address (Area / Town / District)"
                 error={errors.locality}
                 icon={MapPin}
                 required
               />
-            </>
+            </div>
           )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
@@ -768,43 +701,6 @@ export const RegisterPage = ({
               icon={Lock}
               required
             />
-          </div>
-
-          {/* 100% Free Registration For Everyone Badge */}
-          <div style={{
-            background: 'rgba(16, 185, 129, 0.08)',
-            border: '1.5px solid rgba(16, 185, 129, 0.3)',
-            borderRadius: '14px',
-            padding: '16px 18px',
-            marginBottom: '22px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '14px'
-          }}>
-            <div style={{
-              width: '44px',
-              height: '44px',
-              borderRadius: '12px',
-              backgroundColor: 'rgba(16, 185, 129, 0.15)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#10B981',
-              flexShrink: 0
-            }}>
-              <CheckCircle2 size={24} />
-            </div>
-            <div>
-              <div style={{ fontSize: '0.96rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span>100% Free Registration For Everyone</span>
-                <span className="badge badge-success" style={{ fontSize: '0.72rem' }}>₹0 Fee</span>
-              </div>
-              <p style={{ margin: '3px 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                {role === 'TUTOR'
-                  ? 'Zero registration fees. Keep 100% of your earnings and teach students across your preferred Vizag localities.'
-                  : 'Zero platform fees for students & parents. Verified offline 1-on-1 home tuition pairing at zero booking cost.'}
-              </p>
-            </div>
           </div>
 
           <div style={{ marginBottom: '24px' }}>

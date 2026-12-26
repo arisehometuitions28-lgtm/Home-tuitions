@@ -493,41 +493,6 @@ export const TutorRegistrationModal = ({ isOpen, onClose, onSuccess }) => {
               </div>
             </div>
 
-            {/* 100% Free Tutor Registration Card */}
-            <div style={{
-              background: 'rgba(16, 185, 129, 0.08)',
-              border: '1.5px solid rgba(16, 185, 129, 0.3)',
-              borderRadius: '12px',
-              padding: '16px',
-              marginTop: '8px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}>
-              <div style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
-                backgroundColor: 'rgba(16, 185, 129, 0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#10B981',
-                flexShrink: 0
-              }}>
-                <CheckCircle2 size={22} />
-              </div>
-              <div>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>100% Free Educator Registration</span>
-                  <span className="badge badge-success" style={{ fontSize: '0.7rem' }}>₹0 Fee</span>
-                </div>
-                <p style={{ margin: '3px 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-                  Zero registration fees. Teach students in your preferred Vizag localities and retain 100% of your earnings.
-                </p>
-              </div>
-            </div>
-
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px' }}>
               <button
                 type="button"
