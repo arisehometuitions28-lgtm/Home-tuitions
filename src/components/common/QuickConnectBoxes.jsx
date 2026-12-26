@@ -69,9 +69,10 @@ const CONNECT_CHANNELS = [
 
 /**
  * Clickable rectangular channel cards (Phone, WhatsApp, Instagram, Mail).
- * Clicking anywhere on the rectangle immediately opens the connection channel.
+ * Laid out cleanly in a 2x2 desktop / 1-column mobile grid so full numbers,
+ * Instagram handle, and email remain legible without truncation.
  */
-export const QuickConnectBoxes = ({ columnsMinWidth = '240px' }) => {
+export const QuickConnectBoxes = ({ columnsMinWidth = '340px' }) => {
   const { isDark } = useTheme();
 
   return (
@@ -80,7 +81,9 @@ export const QuickConnectBoxes = ({ columnsMinWidth = '240px' }) => {
         display: 'grid',
         gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${columnsMinWidth}), 1fr))`,
         gap: '14px',
-        width: '100%'
+        width: '100%',
+        maxWidth: '960px',
+        margin: '0 auto'
       }}
     >
       {CONNECT_CHANNELS.map((ch) => (
@@ -140,12 +143,11 @@ export const QuickConnectBoxes = ({ columnsMinWidth = '240px' }) => {
               <strong
                 style={{
                   display: 'block',
-                  fontSize: '0.92rem',
+                  fontSize: '0.94rem',
                   fontWeight: 900,
                   color: 'var(--text-main)',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap'
+                  wordBreak: 'break-word',
+                  lineHeight: 1.25
                 }}
               >
                 {ch.value}
@@ -158,11 +160,11 @@ export const QuickConnectBoxes = ({ columnsMinWidth = '240px' }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px',
-              padding: '6px 11px',
+              padding: '7px 12px',
               borderRadius: '9px',
               background: ch.iconBg,
               color: '#FFFFFF',
-              fontSize: '0.74rem',
+              fontSize: '0.76rem',
               fontWeight: 800,
               flexShrink: 0,
               whiteSpace: 'nowrap',

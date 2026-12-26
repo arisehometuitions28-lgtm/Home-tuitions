@@ -215,7 +215,7 @@ export const LetsConnectPage = ({
             </div>
 
             {/* 4 Click-to-Connect Rectangular Boxes (Call, WhatsApp, Instagram, Email) */}
-            <QuickConnectBoxes columnsMinWidth="245px" />
+            <QuickConnectBoxes columnsMinWidth="340px" />
           </div>
 
           {/* ── 2-COLUMN ENTERPRISE LAYOUT ───────────────────────────── */}
@@ -284,7 +284,7 @@ export const LetsConnectPage = ({
 
                 {/* Direct Action Channels (Clickable Rectangular Cards) */}
                 <div style={{ marginTop: '20px' }}>
-                  <QuickConnectBoxes columnsMinWidth="220px" />
+                  <QuickConnectBoxes columnsMinWidth="300px" />
                 </div>
               </div>
 

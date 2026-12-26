@@ -120,7 +120,7 @@ export const LetsConnectSection = ({ onNavigate }) => {
 
         {/* 4 Attractive Full-Rectangle Click-to-Connect Boxes (Call, WhatsApp, Instagram, Mail) */}
         <div style={{ marginBottom: '36px' }}>
-          <QuickConnectBoxes columnsMinWidth="245px" />
+          <QuickConnectBoxes columnsMinWidth="340px" />
         </div>
 
         {/* 2-Column Layout: Coordinator Details & Contact Form */}

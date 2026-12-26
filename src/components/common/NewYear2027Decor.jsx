@@ -1,12 +1,15 @@
 import React from 'react';
 import { Sparkles, Gift, CalendarCheck, Star } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { isNewYear2027Active } from '../../utils/newYear2027';
 
 /**
  * Festive Happy New Year 2027 Top Celebration Strip for Arise Home Tuitions
+ * Automatically hides after January 1, 2027.
  */
 export const NewYear2027Decor = ({ onBookDemo }) => {
   const { isDark } = useTheme();
+  if (!isNewYear2027Active()) return null;
 
   return (
     <div
@@ -115,6 +118,7 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
  * Floating 2027 sparkles & celebratory corner crest inside HeroSection
  */
 export const NewYear2027HeroAccents = () => {
+  if (!isNewYear2027Active()) return null;
   return (
     <div
       aria-hidden="true"

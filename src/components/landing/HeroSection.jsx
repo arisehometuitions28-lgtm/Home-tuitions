@@ -15,6 +15,7 @@ import {
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
 import { NewYear2027HeroAccents } from '../common/NewYear2027Decor';
+import { isNewYear2027Active } from '../../utils/newYear2027';
 import mentorSessionImg from '../../assets/home-tuition-mentor.jpg';
 
 export const HeroSection = ({
@@ -25,6 +26,7 @@ export const HeroSection = ({
   onBookDemo
 }) => {
   const { isDark } = useTheme();
+  const show2027 = isNewYear2027Active();
   const { subjects = [] } = useData();
   const [selectedCity, setSelectedCity] = useState('vizag');
   const [selectedArea, setSelectedArea] = useState('');
@@ -109,22 +111,24 @@ export const HeroSection = ({
               <Home size={14} color={isDark ? '#fb923c' : '#C2410C'} />
               100% Offline Doorstep Home Tuitions
             </span>
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              padding: '6px 12px',
-              borderRadius: '999px',
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.28) 100%)',
-              border: '1.5px solid rgba(245, 158, 11, 0.55)',
-              color: isDark ? '#FDE047' : '#92400E',
-              fontSize: '0.75rem',
-              fontWeight: 900,
-              letterSpacing: '0.04em'
-            }}>
-              <Sparkles size={13} color={isDark ? '#FDE047' : '#D97706'} />
-              NEW YEAR 2027
-            </span>
+            {show2027 && (
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '6px 12px',
+                borderRadius: '999px',
+                background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.28) 100%)',
+                border: '1.5px solid rgba(245, 158, 11, 0.55)',
+                color: isDark ? '#FDE047' : '#92400E',
+                fontSize: '0.75rem',
+                fontWeight: 900,
+                letterSpacing: '0.04em'
+              }}>
+                <Sparkles size={13} color={isDark ? '#FDE047' : '#D97706'} />
+                NEW YEAR 2027
+              </span>
+            )}
           </div>
 
           {/* Main Headline */}
@@ -697,7 +701,7 @@ export const HeroSection = ({
                 letterSpacing: '0.06em',
                 boxShadow: '0 2px 6px rgba(234, 88, 12, 0.45)'
               }}>
-                <Gift size={10} /> 2027 GIFT
+                <Gift size={10} /> {show2027 ? '2027 GIFT' : 'FREE GIFT'}
               </span>
               <div style={{
                 width: '36px',
@@ -812,7 +816,7 @@ export const HeroSection = ({
                 letterSpacing: '0.06em',
                 boxShadow: '0 2px 6px rgba(180, 83, 9, 0.45)'
               }}>
-                <Sparkles size={10} /> 2027 SPECIAL
+                <Sparkles size={10} /> {show2027 ? '2027 SPECIAL' : 'TRUST SHIELD'}
               </span>
               <div style={{
                 width: '36px',

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
+import { isNewYear2027Active } from '../../utils/newYear2027';
 import brandLogoImg from '../../assets/arise-logo.jpg';
 
 /**
@@ -18,6 +19,7 @@ export const BrandLogo = ({
 }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark' || inverted;
+  const show2027 = isNewYear2027Active();
 
   // Proportional emblem sizing
   const dimensions = {
@@ -121,28 +123,30 @@ export const BrandLogo = ({
               }}
             >
               ARISE
-              <span
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  top: '-9px',
-                  left: '6px',
-                  transform: 'rotate(-11deg)',
-                  background: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 55%, #EA580C 100%)',
-                  color: '#0F172A',
-                  fontSize: '0.5rem',
-                  fontWeight: 900,
-                  letterSpacing: '0.06em',
-                  lineHeight: 1,
-                  padding: '2px 5px',
-                  borderRadius: '4px',
-                  boxShadow: '0 2px 6px rgba(245, 158, 11, 0.5)',
-                  border: '1px solid rgba(255, 255, 255, 0.8)',
-                  pointerEvents: 'none'
-                }}
-              >
-                2027
-              </span>
+              {show2027 && (
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    top: '-9px',
+                    left: '4px',
+                    transform: 'rotate(-11deg)',
+                    background: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 55%, #EA580C 100%)',
+                    color: '#0F172A',
+                    fontSize: '0.5rem',
+                    fontWeight: 900,
+                    letterSpacing: '0.06em',
+                    lineHeight: 1,
+                    padding: '2px 6px',
+                    borderRadius: '999px',
+                    boxShadow: '0 2px 6px rgba(245, 158, 11, 0.5)',
+                    border: '1px solid rgba(255, 255, 255, 0.85)',
+                    pointerEvents: 'none'
+                  }}
+                >
+                  2027
+                </span>
+              )}
             </span>
             <span
               className="brand-logo-descriptor"

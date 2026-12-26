@@ -97,6 +97,9 @@ export const LandingPage = ({
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
         />
 
+        {/* MIDDLE SECTION: LET'S CONNECT (Clickable Call, WhatsApp, Instagram & Mail boxes + Inquiry Form) */}
+        <LetsConnectSection onNavigate={onNavigate} />
+
         {/* 7. POPULAR COURSES & SUBJECTS */}
         <PopularSubjectsSection
           onSelectSubject={(subj) => openBookDemo({ subject: subj })}
@@ -123,9 +126,6 @@ export const LandingPage = ({
           onRequestTuition={() => openBookDemo()}
           onRegisterTutor={() => onOpenRegister?.('TUTOR')}
         />
-
-        {/* 12. LET'S CONNECT (Clickable Call, WhatsApp, Instagram & Mail boxes + Inquiry Form) */}
-        <LetsConnectSection onNavigate={onNavigate} />
 
         {/* 13. FINAL CTA ("YOUR LEARNING JOURNEY STARTS HERE") */}
         <FinalCtaSection
