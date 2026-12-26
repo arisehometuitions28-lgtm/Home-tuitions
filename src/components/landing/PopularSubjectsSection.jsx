@@ -7,10 +7,8 @@ import {
   Award,
   Laptop,
   CalendarCheck,
-  ArrowRight,
-  CheckCircle2
+  ArrowRight
 } from 'lucide-react';
-import { useData } from '../../context/DataContext';
 
 const POPULAR_COURSES = [
   {
@@ -76,9 +74,6 @@ const POPULAR_COURSES = [
 ];
 
 export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
-  const { educationLevels = [] } = useData();
-  const activeLevels = educationLevels.filter(lvl => lvl.isActive !== false);
-
   const handleCourseDemo = (course) => {
     if (onBookDemo) {
       onBookDemo({
@@ -114,7 +109,7 @@ export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
             POPULAR HOME TUITION COURSES
           </h2>
           <p className="text-body" style={{ maxWidth: '680px', margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-            Clear, structured 1-on-1 home tuition programs across Visakhapatnam, Vizianagaram & Andhra Pradesh — from Primary classes to Intermediate & JEE/NEET Foundations.
+            Clear, structured 1-on-1 home tuition programs across Total Visakhapatnam &amp; Vizianagaram Districts (plus Across AP) — from Primary classes to Intermediate &amp; JEE/NEET Foundations.
           </p>
         </div>
 
@@ -122,8 +117,7 @@ export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '20px',
-          marginBottom: '48px'
+          gap: '20px'
         }}>
           {POPULAR_COURSES.map((course) => {
             const Icon = course.icon;
@@ -215,56 +209,6 @@ export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
               </div>
             );
           })}
-        </div>
-
-        {/* Supported Education Levels Strip */}
-        <div className="glass-panel" style={{
-          padding: '28px 24px',
-          borderRadius: 'var(--radius-xl)',
-          border: '1px solid var(--border-subtle)'
-        }}>
-          <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
-              Supported Education Levels Across Andhra Pradesh
-            </h3>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-            gap: '12px'
-          }}>
-            {activeLevels.map((lvl) => {
-              const displayName = (lvl.id === 'lvl-08' || lvl.name?.toLowerCase().includes('competitive'))
-                ? 'Competitive & Entrance Exams'
-                : lvl.name;
-
-              return (
-                <div
-                  key={lvl.id}
-                  style={{
-                    padding: '10px 14px',
-                    borderRadius: '12px',
-                    background: 'var(--bg-app)',
-                    border: '1px solid var(--border-subtle)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px'
-                  }}
-                >
-                  <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0 }} />
-                  <div style={{ minWidth: 0 }}>
-                    <strong style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>
-                      {displayName}
-                    </strong>
-                    <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                      {lvl.category || 'Offline Home Tuition'}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         </div>
       </div>
     </section>
