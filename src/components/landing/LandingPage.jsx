@@ -7,8 +7,6 @@ import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
-import { ForStudentsSection } from './ForStudentsSection';
-import { ForTutorsSection } from './ForTutorsSection';
 import { PopularSubjectsSection } from './PopularSubjectsSection';
 import { VizagSection } from './VizagSection';
 import { HowItWorksSection } from './HowItWorksSection';
@@ -86,16 +84,6 @@ export const LandingPage = ({
 
         {/* 6. WHY JOIN ARISE HOME TUITIONS (4 Main Objectives) */}
         <WhyJoinSection />
-
-        {/* 5. FOR STUDENTS & PARENTS */}
-        <ForStudentsSection
-          onRegisterStudent={() => openBookDemo()}
-        />
-
-        {/* 6. FOR TUTORS */}
-        <ForTutorsSection
-          onRegisterTutor={() => onOpenRegister?.('TUTOR')}
-        />
 
         {/* MIDDLE SECTION: LET'S CONNECT (Clickable Call, WhatsApp, Instagram & Mail boxes + Inquiry Form) */}
         <LetsConnectSection onNavigate={onNavigate} />
