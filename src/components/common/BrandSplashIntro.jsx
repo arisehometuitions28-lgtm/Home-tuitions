@@ -128,6 +128,8 @@ export const BrandSplashIntro = () => {
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', whiteSpace: 'nowrap' }}>
             <span
               style={{
+                position: 'relative',
+                display: 'inline-block',
                 fontFamily: "'Outfit', sans-serif",
                 fontSize: 'clamp(2.2rem, 8vw, 3.4rem)',
                 fontWeight: 900,
@@ -136,6 +138,28 @@ export const BrandSplashIntro = () => {
               }}
             >
               ARISE
+              <span
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: '-14px',
+                  left: '10px',
+                  transform: 'rotate(-12deg)',
+                  background: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 55%, #EA580C 100%)',
+                  color: '#0F172A',
+                  fontSize: '0.82rem',
+                  fontWeight: 900,
+                  letterSpacing: '0.06em',
+                  lineHeight: 1,
+                  padding: '4px 9px',
+                  borderRadius: '6px',
+                  boxShadow: '0 4px 14px rgba(251, 191, 36, 0.55)',
+                  border: '1.5px solid rgba(255, 255, 255, 0.85)',
+                  pointerEvents: 'none'
+                }}
+              >
+                2027
+              </span>
             </span>
             <span
               style={{
