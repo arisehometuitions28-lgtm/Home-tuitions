@@ -3,6 +3,7 @@ import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
 import { MobileBottomNav } from '../common/MobileBottomNav';
 import { NewYear2027Decor } from '../common/NewYear2027Decor';
+import { QuickConnectBoxes } from '../common/QuickConnectBoxes';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
@@ -12,7 +13,6 @@ import { VizagSection } from './VizagSection';
 import { HowItWorksSection } from './HowItWorksSection';
 import { LearningAtHomeSection } from './LearningAtHomeSection';
 import { RegisteredTutorsSection } from './RegisteredTutorsSection';
-import { LetsConnectSection } from './LetsConnectSection';
 import { FinalCtaSection } from './FinalCtaSection';
 
 export const LandingPage = ({
@@ -85,8 +85,19 @@ export const LandingPage = ({
         {/* 6. WHY JOIN ARISE HOME TUITIONS (4 Main Objectives) */}
         <WhyJoinSection />
 
-        {/* MIDDLE SECTION: LET'S CONNECT (Clickable Call, WhatsApp, Instagram & Mail boxes + Inquiry Form) */}
-        <LetsConnectSection onNavigate={onNavigate} />
+        {/* DIRECT 4 CLICK-TO-CONNECT BOXES (Call, WhatsApp, Instagram, Official Mail) */}
+        <section
+          id="quick-connect"
+          aria-label="Quick Connect Channels"
+          style={{
+            padding: '28px 24px 36px',
+            backgroundColor: 'var(--bg-app)'
+          }}
+        >
+          <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+            <QuickConnectBoxes columnsMinWidth="340px" />
+          </div>
+        </section>
 
         {/* 7. POPULAR COURSES & SUBJECTS */}
         <PopularSubjectsSection
