@@ -1,5 +1,6 @@
 import React from 'react';
-import { Home, Eye, HeartHandshake, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Home, Eye, HeartHandshake, Sparkles, CheckCircle2, PhoneCall } from 'lucide-react';
+import studentStudyImg from '../../assets/student-study.jpg';
 
 export const LearningAtHomeSection = ({ onGetStarted }) => {
   return (
@@ -122,62 +123,92 @@ export const LearningAtHomeSection = ({ onGetStarted }) => {
             </div>
           </div>
 
-          {/* Right Column: Visual Showcase Card */}
+          {/* Right Column: Realistic Home Study Photo + Visual Showcase Card */}
           <div className="glass-panel-elevated" style={{
-            padding: '36px 30px',
             borderRadius: 'var(--radius-xl)',
-            background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, var(--bg-surface-elevated) 100%)',
+            background: 'var(--bg-card)',
+            border: '1.5px solid var(--border-subtle)',
+            overflow: 'hidden',
             position: 'relative'
           }}>
-            <div style={{
-              display: 'inline-flex',
-              padding: '4px 12px',
-              borderRadius: 'var(--radius-full)',
-              backgroundColor: 'rgba(16, 185, 129, 0.12)',
-              color: '#10b981',
-              fontSize: '0.76rem',
-              fontWeight: 800,
-              marginBottom: '16px'
-            }}>
-              ✓ Face-to-Face Mentorship Model
-            </div>
-
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '14px' }}>
-              Why In-Person Home Learning Wins
-            </h3>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <CheckCircle2 size={18} color="#10b981" />
-                <span>Immediate doubt clearance without digital disconnection</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <CheckCircle2 size={18} color="#10b981" />
-                <span>Accountable daily homework and chapter revision</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <CheckCircle2 size={18} color="#10b981" />
-                <span>Exam temperament coaching & real handwriting assessment</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <CheckCircle2 size={18} color="#10b981" />
-                <span>Safe, verified teachers backed by admin approval</span>
+            <div style={{ height: '200px', position: 'relative', overflow: 'hidden' }}>
+              <img
+                src={studentStudyImg}
+                alt="Student learning peacefully at home under parental care"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
+                onError={(e) => {
+                  e.currentTarget.src = '/student-study.jpg';
+                }}
+              />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 45%, rgba(7,15,30,0.75) 100%)' }} />
+              <div style={{
+                position: 'absolute',
+                bottom: '12px',
+                left: '16px',
+                display: 'inline-flex',
+                padding: '4px 12px',
+                borderRadius: 'var(--radius-full)',
+                backgroundColor: 'rgba(16, 185, 129, 0.94)',
+                color: '#ffffff',
+                fontSize: '0.74rem',
+                fontWeight: 800
+              }}>
+                ✓ Face-to-Face Mentorship Model
               </div>
             </div>
 
-            <div style={{
-              marginTop: '28px',
-              padding: '16px',
-              backgroundColor: 'rgba(249, 115, 22, 0.08)',
-              border: '1px solid rgba(249, 115, 22, 0.25)',
-              borderRadius: 'var(--radius-md)'
-            }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--primary)', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
-                Direct Coordination Desk
-              </span>
-              <p style={{ fontSize: '0.86rem', color: 'var(--text-main)', margin: 0 }}>
-                Speak directly with our coordinator <strong>Nandi Mouli (6300522644)</strong> for tailored teacher pairing in Visakhapatnam & Vizianagaram.
-              </p>
+            <div style={{ padding: '26px 28px' }}>
+              <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '14px' }}>
+                Why In-Person Home Learning Wins
+              </h3>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={18} color="#10b981" />
+                  <span>Immediate doubt clearance without digital disconnection</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={18} color="#10b981" />
+                  <span>Accountable daily homework and chapter revision</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={18} color="#10b981" />
+                  <span>Exam temperament coaching & real handwriting assessment</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={18} color="#10b981" />
+                  <span>Safe, verified teachers backed by admin approval</span>
+                </div>
+              </div>
+
+              <div style={{
+                marginTop: '22px',
+                padding: '14px 16px',
+                backgroundColor: 'rgba(249, 115, 22, 0.08)',
+                border: '1px solid rgba(249, 115, 22, 0.25)',
+                borderRadius: 'var(--radius-md)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+                flexWrap: 'wrap'
+              }}>
+                <div>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--primary)', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+                    Direct Coordination Desk
+                  </span>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-main)', margin: 0 }}>
+                    Coordinator <strong>Nandi Mouli</strong> • Vizag, Vzm & AP
+                  </p>
+                </div>
+                <a
+                  href="tel:6300522644"
+                  className="btn btn-sunrise btn-sm"
+                  style={{ textDecoration: 'none', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                >
+                  <PhoneCall size={14} /> 6300522644
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -1,58 +1,52 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import brandLogoImg from '../../assets/arise-logo.jpg';
 
 /**
  * BrandSplashIntro
  * ----------------
- * Triggers within 20ms on initial website open to showcase the ARISE HOME TUITIONS
- * brand crest and title cleanly, then fades out smoothly without blocking UX.
+ * On initial website open:
+ * - Performs a crisp fraction-of-a-second single blink pulse (~200ms),
+ * - Expands smoothly into a large prominent brand crest & title,
+ * - Stays cleanly visible for ~2.6 seconds (2-5s window) without repeated blinking,
+ * - Then fades smoothly into the main website (click anywhere to skip).
  */
 export const BrandSplashIntro = () => {
-  const [phase, setPhase] = useState(() => {
+  const [visible, setVisible] = useState(() => {
     if (typeof window !== 'undefined' && sessionStorage.getItem('arise_splash_seen') === '1') {
-      return 'done';
+      return false;
     }
-    return 'init'; // 'init' -> 'visible' (at 20ms) -> 'fading' -> 'done'
+    return true;
   });
+  const [fading, setFading] = useState(false);
+  const startedRef = useRef(false);
 
   useEffect(() => {
-    if (phase === 'done') return;
+    if (!visible || startedRef.current) return;
+    startedRef.current = true;
 
-    const showTimer = setTimeout(() => {
-      setPhase('visible');
-    }, 20);
+    try {
+      sessionStorage.setItem('arise_splash_seen', '1');
+    } catch (_) {}
 
     const fadeTimer = setTimeout(() => {
-      setPhase('fading');
-      try {
-        sessionStorage.setItem('arise_splash_seen', '1');
-      } catch (_) {}
-    }, 780);
+      setFading(true);
+    }, 2400);
 
-    const doneTimer = setTimeout(() => {
-      setPhase('done');
-    }, 1150);
+    const hideTimer = setTimeout(() => {
+      setVisible(false);
+    }, 2800);
 
     return () => {
-      clearTimeout(showTimer);
       clearTimeout(fadeTimer);
-      clearTimeout(doneTimer);
+      clearTimeout(hideTimer);
     };
-  }, [phase]);
+  }, [visible]);
 
-  if (phase === 'done') return null;
-
-  const isVisible = phase === 'visible';
-  const isFading = phase === 'fading';
+  if (!visible) return null;
 
   return (
     <div
-      onClick={() => {
-        try {
-          sessionStorage.setItem('arise_splash_seen', '1');
-        } catch (_) {}
-        setPhase('done');
-      }}
+      onClick={() => setVisible(false)}
       role="status"
       aria-label="Welcome to Arise Home Tuitions"
       style={{
@@ -63,33 +57,60 @@ export const BrandSplashIntro = () => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(circle at 50% 40%, #0f2952 0%, #071124 70%, #040914 100%)',
-        opacity: isFading ? 0 : 1,
-        pointerEvents: isFading ? 'none' : 'auto',
-        transition: 'opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
+        background: 'radial-gradient(circle at 50% 42%, #132c57 0%, #071226 68%, #040914 100%)',
+        opacity: fading ? 0 : 1,
+        pointerEvents: fading ? 'none' : 'auto',
+        transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
       }}
     >
+      <style>{`
+        @keyframes ariseQuickBlinkToBig {
+          0% {
+            opacity: 0.25;
+            transform: scale(0.62);
+          }
+          12% {
+            opacity: 1;
+            transform: scale(0.86);
+          }
+          22% {
+            opacity: 0.35;
+            transform: scale(0.92);
+          }
+          38% {
+            opacity: 1;
+            transform: scale(1.12);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1.06);
+          }
+        }
+        .arise-splash-hero-logo {
+          animation: ariseQuickBlinkToBig 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      `}</style>
+
       <div
+        className="arise-splash-hero-logo"
         style={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '16px',
-          padding: '24px',
-          textAlign: 'center',
-          transform: isVisible ? 'scale(1) translateY(0)' : 'scale(0.9) translateY(8px)',
-          opacity: isVisible || isFading ? 1 : 0.2,
-          transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease'
+          gap: '20px',
+          padding: '28px',
+          textAlign: 'center'
         }}
       >
+        {/* Big Prominent Brand Crest */}
         <div
           style={{
-            width: '92px',
-            height: '92px',
+            width: 'clamp(118px, 24vw, 152px)',
+            height: 'clamp(118px, 24vw, 152px)',
             borderRadius: '50%',
             overflow: 'hidden',
-            border: '3px solid #eab308',
-            boxShadow: '0 0 40px rgba(249, 115, 22, 0.55), 0 0 18px rgba(234, 179, 8, 0.4)',
+            border: '4px solid #eab308',
+            boxShadow: '0 0 60px rgba(249, 115, 22, 0.65), 0 0 28px rgba(234, 179, 8, 0.5)',
             background: '#091e3a'
           }}
         >
@@ -103,12 +124,12 @@ export const BrandSplashIntro = () => {
           />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', whiteSpace: 'nowrap' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', whiteSpace: 'nowrap' }}>
             <span
               style={{
                 fontFamily: "'Outfit', sans-serif",
-                fontSize: 'clamp(1.75rem, 6vw, 2.5rem)',
+                fontSize: 'clamp(2.2rem, 8vw, 3.4rem)',
                 fontWeight: 900,
                 letterSpacing: '-0.02em',
                 color: '#ffffff'
@@ -119,7 +140,7 @@ export const BrandSplashIntro = () => {
             <span
               style={{
                 fontFamily: "'Outfit', sans-serif",
-                fontSize: 'clamp(1.05rem, 3.8vw, 1.45rem)',
+                fontSize: 'clamp(1.25rem, 4.6vw, 1.95rem)',
                 fontWeight: 800,
                 letterSpacing: '0.06em',
                 background: 'linear-gradient(135deg, #f97316 0%, #fbbf24 100%)',
@@ -134,9 +155,9 @@ export const BrandSplashIntro = () => {
 
           <span
             style={{
-              fontSize: '0.78rem',
+              fontSize: 'clamp(0.82rem, 2.5vw, 0.96rem)',
               fontWeight: 700,
-              letterSpacing: '0.16em',
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
               color: '#fbbf24'
             }}

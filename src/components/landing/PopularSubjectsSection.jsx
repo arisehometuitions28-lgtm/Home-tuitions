@@ -1,11 +1,6 @@
 import React from 'react';
 import {
-  Calculator,
   Atom,
-  FlaskConical,
-  Dna,
-  BookA,
-  Code2,
   GraduationCap,
   Sparkles,
   BookOpen,
@@ -80,57 +75,6 @@ const POPULAR_COURSES = [
   }
 ];
 
-const SUBJECTS_CATALOG = [
-  {
-    id: 'math',
-    name: 'Mathematics',
-    icon: Calculator,
-    color: '#4F46E5',
-    classes: 'Class 1 to 12 & Calculus',
-    desc: 'Algebra, Geometry, Trigonometry, Calculus, and Numerical Mastery.'
-  },
-  {
-    id: 'phy',
-    name: 'Physics',
-    icon: Atom,
-    color: '#0EA5E9',
-    classes: 'Class 8 to 12 & JEE/NEET',
-    desc: 'Mechanics, Electromagnetism, Optics, and Numerical Problem Solving.'
-  },
-  {
-    id: 'chem',
-    name: 'Chemistry',
-    icon: FlaskConical,
-    color: '#14B8A6',
-    classes: 'Class 8 to 12 & Reactions',
-    desc: 'Organic, Inorganic, and Physical Chemistry with equations & bonding.'
-  },
-  {
-    id: 'bio',
-    name: 'Biology',
-    icon: Dna,
-    color: '#EC4899',
-    classes: 'Class 6 to 12 & NEET Prep',
-    desc: 'Botany, Zoology, Genetics, Diagrams, and Human Physiology.'
-  },
-  {
-    id: 'eng',
-    name: 'English & Languages',
-    icon: BookA,
-    color: '#F59E0B',
-    classes: 'Class 1 to 12 & Spoken English',
-    desc: 'Grammar, Creative Writing, Reading Comprehension & Telugu / Hindi.'
-  },
-  {
-    id: 'cs',
-    name: 'Computer Science',
-    icon: Code2,
-    color: '#6366F1',
-    classes: 'Class 6 to 12 & Coding',
-    desc: 'Python, C++, Java, Informatics Practices & Computer Fundamentals.'
-  }
-];
-
 export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
   const { educationLevels = [] } = useData();
   const activeLevels = educationLevels.filter(lvl => lvl.isActive !== false);
@@ -174,12 +118,12 @@ export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
           </p>
         </div>
 
-        {/* 6 Clear Popular Course Cards (Inspired by SRK Home Tuitions structure) */}
+        {/* 6 Clear Popular Course Cards */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
           gap: '20px',
-          marginBottom: '52px'
+          marginBottom: '48px'
         }}>
           {POPULAR_COURSES.map((course) => {
             const Icon = course.icon;
@@ -271,61 +215,6 @@ export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
               </div>
             );
           })}
-        </div>
-
-        {/* Subject-Wise Specialists Grid */}
-        <div style={{ marginBottom: '48px' }}>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', textAlign: 'center', marginBottom: '22px' }}>
-            Subject-Wise Home Tutors
-          </h3>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '16px'
-          }}>
-            {SUBJECTS_CATALOG.map((subj) => {
-              const Icon = subj.icon;
-              return (
-                <div
-                  key={subj.id}
-                  onClick={() => (onBookDemo ? onBookDemo({ subject: subj.name }) : onSelectSubject?.(subj.name))}
-                  className="glass-panel"
-                  style={{
-                    padding: '18px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '10px',
-                    borderRadius: '14px',
-                    border: '1px solid var(--border-subtle)',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      backgroundColor: `${subj.color}15`,
-                      color: subj.color,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      <Icon size={20} />
-                    </div>
-                    <div>
-                      <h4 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>{subj.name}</h4>
-                      <span style={{ fontSize: '0.72rem', color: subj.color, fontWeight: 700 }}>{subj.classes}</span>
-                    </div>
-                  </div>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45, margin: 0 }}>
-                    {subj.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
         </div>
 
         {/* Supported Education Levels Strip */}

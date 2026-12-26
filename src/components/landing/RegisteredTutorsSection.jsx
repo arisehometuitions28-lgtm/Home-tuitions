@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useData } from '../../context/DataContext';
-import { ShieldCheck, MapPin, BookOpen, GraduationCap, Clock, ArrowRight, UserCheck } from 'lucide-react';
+import { ShieldCheck, MapPin, BookOpen, GraduationCap, Clock, ArrowRight, UserCheck, PhoneCall } from 'lucide-react';
 import { Modal } from '../common/Modal';
 import { Avatar } from '../ui/Avatar';
+import tutorPortraitImg from '../../assets/tutor-portrait.jpg';
 
 export const RegisteredTutorsSection = ({ onRequestTuition, onRegisterTutor }) => {
   const { tutors = [] } = useData();
@@ -53,34 +54,55 @@ export const RegisteredTutorsSection = ({ onRequestTuition, onRegisterTutor }) =
         {/* Tutors Grid or Empty State (Phase 4.4) */}
         {approvedTutors.length === 0 ? (
           <div className="glass-panel" style={{
-            padding: '60px 24px',
-            textAlign: 'center',
-            maxWidth: '560px',
+            maxWidth: '780px',
             margin: '0 auto',
-            borderRadius: 'var(--radius-xl)'
+            borderRadius: 'var(--radius-xl)',
+            overflow: 'hidden',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            alignItems: 'stretch',
+            border: '1.5px solid var(--border-subtle)'
           }}>
-            <div style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '50%',
-              backgroundColor: 'rgba(249, 115, 22, 0.12)',
-              color: 'var(--primary)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 18px'
-            }}>
-              <UserCheck size={28} />
+            <div style={{ position: 'relative', minHeight: '220px', overflow: 'hidden' }}>
+              <img
+                src={tutorPortraitImg}
+                alt="Verified Indian home tutor ready to teach students"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
+                onError={(e) => {
+                  e.currentTarget.src = '/tutor-portrait.jpg';
+                }}
+              />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 50%, rgba(7,15,30,0.75) 100%)' }} />
+              <span style={{
+                position: 'absolute',
+                bottom: '12px',
+                left: '12px',
+                background: 'rgba(16, 185, 129, 0.94)',
+                color: '#ffffff',
+                padding: '4px 10px',
+                borderRadius: '999px',
+                fontSize: '0.72rem',
+                fontWeight: 800
+              }}>
+                ✓ 100% Background Verified
+              </span>
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '8px' }}>
-              Our Tutor Network Is Growing
-            </h3>
-            <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', marginBottom: '24px', lineHeight: 1.6 }}>
-              Be among the first tutors to join Arise Home Tuitions and help students learn with confidence.
-            </p>
-            <button className="btn btn-primary" onClick={onRegisterTutor}>
-              Register as a Tutor
-            </button>
+            <div style={{ padding: '32px 26px', display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'left', gap: '12px' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
+                Verified Local Tutors Ready Across AP
+              </h3>
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
+                Book a free demo to get matched with an admin-verified home tutor in your colony, or register as an educator to join our verified panel.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px' }}>
+                <button className="btn btn-sunrise" onClick={onRequestTuition} style={{ fontWeight: 800 }}>
+                  Book Free Demo
+                </button>
+                <button className="btn btn-primary" onClick={onRegisterTutor}>
+                  Register as a Tutor
+                </button>
+              </div>
+            </div>
           </div>
         ) : (
           <div style={{
