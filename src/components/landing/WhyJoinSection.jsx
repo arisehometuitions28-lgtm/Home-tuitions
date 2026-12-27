@@ -1,5 +1,6 @@
 import React from 'react';
 import { GraduationCap, UserCheck, ShieldCheck, MapPin } from 'lucide-react';
+import { MissionVisionSection } from './MissionVisionSection';
 
 const OBJECTIVES = [
   {
@@ -62,33 +63,38 @@ export const WhyJoinSection = () => {
           </h2>
 
           <p className="text-body" style={{ maxWidth: '640px', margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-            We are dedicated to making trustworthy, accountable, and result-oriented offline home tuition accessible across every neighborhood.
+            We are dedicated to making trustworthy, accountable, and result-oriented offline home tuition accessible across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh.
           </p>
         </div>
 
-        {/* 4 Main Objectives Enterprise Cards Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '24px'
-        }}>
+        {/* Combined Our Mission & Vision Inside the Why Join Showcase */}
+        <MissionVisionSection compact={true} />
+
+        {/* 4 Main Objectives Unified Panel */}
+        <div
+          className="glass-panel"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            borderRadius: '20px',
+            overflow: 'hidden',
+            border: '1px solid var(--border-subtle)',
+            backgroundColor: 'var(--bg-card)'
+          }}
+        >
           {OBJECTIVES.map((obj) => {
             const Icon = obj.icon;
             return (
               <div
                 key={obj.number}
-                className="glass-panel"
                 style={{
-                  padding: '32px 26px',
+                  padding: '26px 24px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '16px',
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid var(--border-subtle)',
-                  borderTop: `4px solid ${obj.accentColor}`,
-                  transition: 'all 0.25s ease',
-                  position: 'relative',
-                  overflow: 'hidden'
+                  gap: '12px',
+                  borderRight: '1px solid var(--border-subtle)',
+                  borderBottom: '1px solid var(--border-subtle)',
+                  borderTop: `3px solid ${obj.accentColor}`
                 }}
               >
                 {/* Top Row: Number & Icon */}

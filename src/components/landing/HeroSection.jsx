@@ -163,103 +163,110 @@ export const HeroSection = ({
             Personalized 1-on-1 offline home tuition across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh. Book a Free Demo Class at your doorstep with 100% admin-verified tutors.
           </p>
 
-          {/* Highlighted Main Action Buttons: BOOK A FREE DEMO + FIND A TUTOR + REGISTER + LOGIN */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
-            gap: '12px',
-            alignItems: 'stretch',
-            marginBottom: '20px'
-          }}>
-            <button
-              type="button"
-              className="btn btn-sunrise btn-lg"
-              onClick={() => onBookDemo?.()}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '14px 20px',
-                fontSize: '0.98rem',
-                fontWeight: 900,
-                boxShadow: '0 10px 26px rgba(249, 115, 22, 0.38)',
-                border: '2px solid rgba(255,255,255,0.28)'
-              }}
-            >
-              <CalendarCheck size={18} />
-              <span>Book a Free Demo</span>
-              <ArrowRight size={16} />
-            </button>
+          {/* Highlighted Action Buttons + Unified Register/Login Bar */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+              <button
+                type="button"
+                className="btn btn-sunrise btn-lg"
+                onClick={() => onBookDemo?.()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '14px 24px',
+                  fontSize: '1rem',
+                  fontWeight: 900,
+                  boxShadow: '0 10px 26px rgba(249, 115, 22, 0.38)',
+                  border: '2px solid rgba(255,255,255,0.28)'
+                }}
+              >
+                <CalendarCheck size={18} />
+                <span>Book a Free Demo</span>
+                <ArrowRight size={16} />
+              </button>
 
-            <button
-              type="button"
-              className="btn btn-primary btn-lg"
-              onClick={() => {
-                if (typeof onExploreTutors === 'function') onExploreTutors();
-                else if (typeof onRegisterStudent === 'function') onRegisterStudent();
-              }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '14px 20px',
-                fontSize: '0.98rem',
-                fontWeight: 800,
-                background: 'linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%)',
-                boxShadow: '0 8px 22px rgba(15, 32, 66, 0.25)'
-              }}
-            >
-              <Search size={18} />
-              <span>Find a Tutor</span>
-            </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
+                onClick={() => {
+                  if (typeof onExploreTutors === 'function') onExploreTutors();
+                  else if (typeof onRegisterStudent === 'function') onRegisterStudent();
+                }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '14px 22px',
+                  fontSize: '0.98rem',
+                  fontWeight: 800,
+                  background: 'linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%)',
+                  boxShadow: '0 8px 22px rgba(15, 32, 66, 0.25)'
+                }}
+              >
+                <Search size={18} />
+                <span>Find a Tutor</span>
+              </button>
+            </div>
 
-            <button
-              type="button"
-              className="btn btn-lg"
-              onClick={() => onRegisterStudent?.()}
+            {/* Unified Prominent Register + Login Connected Strip */}
+            <div
               style={{
                 display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '14px 20px',
-                fontSize: '0.98rem',
-                fontWeight: 900,
-                background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
-                color: '#FFFFFF',
-                border: '2px solid rgba(255,255,255,0.25)',
-                boxShadow: '0 10px 24px rgba(16, 185, 129, 0.32)',
-                cursor: 'pointer'
+                flexWrap: 'wrap',
+                alignItems: 'stretch',
+                borderRadius: '14px',
+                overflow: 'hidden',
+                border: isDark ? '1.5px solid rgba(56, 189, 248, 0.35)' : '1.5px solid #CBD5E1',
+                boxShadow: '0 8px 20px rgba(15, 23, 42, 0.1)',
+                alignSelf: 'flex-start'
               }}
             >
-              <span>Register</span>
-              <ArrowRight size={17} />
-            </button>
+              <button
+                type="button"
+                onClick={() => onRegisterStudent?.()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '12px 24px',
+                  fontSize: '0.96rem',
+                  fontWeight: 900,
+                  background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                <span>Register</span>
+                <ArrowRight size={16} />
+              </button>
 
-            <button
-              type="button"
-              className="btn btn-lg"
-              onClick={() => onOpenLogin?.()}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '14px 20px',
-                fontSize: '0.98rem',
-                fontWeight: 900,
-                background: 'linear-gradient(135deg, #1D4ED8 0%, #4F46E5 100%)',
-                color: '#FFFFFF',
-                border: '2px solid rgba(255,255,255,0.25)',
-                boxShadow: '0 10px 24px rgba(79, 70, 229, 0.3)',
-                cursor: 'pointer'
-              }}
-            >
-              <span>Login</span>
-              <ArrowRight size={17} />
-            </button>
+              <button
+                type="button"
+                onClick={() => onOpenLogin?.()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '12px 24px',
+                  fontSize: '0.96rem',
+                  fontWeight: 900,
+                  background: isDark ? '#0F1D38' : '#FFFFFF',
+                  color: isDark ? '#93C5FD' : '#1E3A8A',
+                  border: 'none',
+                  borderLeft: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #CBD5E1',
+                  cursor: 'pointer'
+                }}
+              >
+                <span>Login</span>
+                <ArrowRight size={16} />
+              </button>
+            </div>
           </div>
 
           {/* Realistic Teacher Teaching Student Visual Card with Clickable Call Symbol (6300522644) */}
@@ -647,25 +654,32 @@ export const HeroSection = ({
           </form>
         </div>
 
-          {/* 4 Clean Shield Badges Only below "Find a Home Tutor Near You" */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))', gap: '10px' }}>
+          {/* Combined Single Shield Trust Bar below "Find a Home Tutor Near You" */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
+              border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #CBD5E1'
+            }}
+          >
             {/* Shield 1: 100% Verified Tutors */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                padding: '10px 14px',
-                borderRadius: '10px 10px 22px 22px',
-                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
-                boxShadow: 'none'
+                padding: '11px 14px',
+                borderBottom: '1px solid var(--border-subtle)',
+                borderRight: '1px solid var(--border-subtle)'
               }}
             >
               <div style={{
-                width: '30px',
-                height: '32px',
-                borderRadius: '8px 8px 16px 16px',
+                width: '28px',
+                height: '30px',
+                borderRadius: '7px 7px 14px 14px',
                 background: 'rgba(16, 185, 129, 0.14)',
                 color: '#10B981',
                 display: 'flex',
@@ -673,7 +687,7 @@ export const HeroSection = ({
                 justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <ShieldCheck size={17} />
+                <ShieldCheck size={16} />
               </div>
               <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
                 100% Verified Tutors
@@ -688,19 +702,19 @@ export const HeroSection = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                padding: '10px 14px',
-                borderRadius: '10px 10px 22px 22px',
-                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
-                boxShadow: 'none',
+                padding: '11px 14px',
+                background: 'transparent',
+                border: 'none',
+                borderBottom: '1px solid var(--border-subtle)',
+                borderRight: '1px solid var(--border-subtle)',
                 cursor: 'pointer',
                 textAlign: 'left'
               }}
             >
               <div style={{
-                width: '30px',
-                height: '32px',
-                borderRadius: '8px 8px 16px 16px',
+                width: '28px',
+                height: '30px',
+                borderRadius: '7px 7px 14px 14px',
                 background: 'rgba(249, 115, 22, 0.14)',
                 color: '#EA580C',
                 display: 'flex',
@@ -708,7 +722,7 @@ export const HeroSection = ({
                 justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <Sparkles size={16} />
+                <Sparkles size={15} />
               </div>
               <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
                 Free Demo Class
@@ -721,17 +735,15 @@ export const HeroSection = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                padding: '10px 14px',
-                borderRadius: '10px 10px 22px 22px',
-                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
-                boxShadow: 'none'
+                padding: '11px 14px',
+                borderBottom: '1px solid var(--border-subtle)',
+                borderRight: '1px solid var(--border-subtle)'
               }}
             >
               <div style={{
-                width: '30px',
-                height: '32px',
-                borderRadius: '8px 8px 16px 16px',
+                width: '28px',
+                height: '30px',
+                borderRadius: '7px 7px 14px 14px',
                 background: 'rgba(37, 99, 235, 0.14)',
                 color: '#2563EB',
                 display: 'flex',
@@ -739,7 +751,7 @@ export const HeroSection = ({
                 justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <MapPin size={16} />
+                <MapPin size={15} />
               </div>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
                 Trusted Home Tuitions Across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh
@@ -752,17 +764,14 @@ export const HeroSection = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                padding: '10px 14px',
-                borderRadius: '10px 10px 22px 22px',
-                background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid #E2E8F0',
-                boxShadow: 'none'
+                padding: '11px 14px',
+                borderBottom: '1px solid var(--border-subtle)'
               }}
             >
               <div style={{
-                width: '30px',
-                height: '32px',
-                borderRadius: '8px 8px 16px 16px',
+                width: '28px',
+                height: '30px',
+                borderRadius: '7px 7px 14px 14px',
                 background: 'rgba(217, 119, 6, 0.14)',
                 color: '#D97706',
                 display: 'flex',
@@ -770,7 +779,7 @@ export const HeroSection = ({
                 justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <Award size={16} />
+                <Award size={15} />
               </div>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
                 <span>Verified Mentors • Doorstep Learning</span>

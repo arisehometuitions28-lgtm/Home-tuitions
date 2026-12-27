@@ -180,7 +180,14 @@ export const Footer = ({ onNavigate, onOpenRegister }) => {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#cbd5e1', textDecoration: 'none' }}
                 >
                   <Phone size={14} color="#fb923c" />
-                  <span>6300522644</span>
+                  <span>Tuition Helpline: +91 6300522644</span>
+                </a>
+                <a
+                  href="tel:7569202426"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#cbd5e1', textDecoration: 'none' }}
+                >
+                  <Phone size={14} color="#10b981" />
+                  <span>Coordinator: +91 7569202426</span>
                 </a>
                 <a
                   href="https://wa.me/916300522644"
@@ -189,7 +196,7 @@ export const Footer = ({ onNavigate, onOpenRegister }) => {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#cbd5e1', textDecoration: 'none' }}
                 >
                   <MessageSquare size={14} color="#10b981" />
-                  <span>WhatsApp: 6300522644</span>
+                  <span>WhatsApp: +91 6300522644</span>
                 </a>
                 <a
                   href="https://www.instagram.com/arise_home_tuitions/"
@@ -207,6 +214,9 @@ export const Footer = ({ onNavigate, onOpenRegister }) => {
                   <Mail size={14} color="#38bdf8" />
                   <span>arisehometuitions28@gmail.com</span>
                 </a>
+                <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '4px', lineHeight: 1.45 }}>
+                  📍 Dr. No. 48-14-8, VIP Road, CBM Compound, Visakhapatnam - 530003, AP • Open Daily 8 AM – 9 PM IST
+                </div>
               </div>
             </div>
           </div>

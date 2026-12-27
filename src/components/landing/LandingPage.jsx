@@ -3,13 +3,11 @@ import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
 import { MobileBottomNav } from '../common/MobileBottomNav';
 import { NewYear2027Decor, NewYear2027PageGarlands, FairyLightsString } from '../common/NewYear2027Decor';
-import { QuickConnectBoxes } from '../common/QuickConnectBoxes';
 import { FloatingEdgeConnect } from '../common/FloatingEdgeConnect';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
-import { MissionVisionSection } from './MissionVisionSection';
 import { PopularSubjectsSection } from './PopularSubjectsSection';
 import { VizagSection } from './VizagSection';
 import { HowItWorksSection } from './HowItWorksSection';
@@ -85,26 +83,11 @@ export const LandingPage = ({
           onBookDemo={(prefill) => openBookDemo(prefill)}
         />
 
-        {/* 5. TRUST INDICATORS (Real Database counts only, no fake statistics) */}
+        {/* COMBINED TRUST STATS + DIRECT 4-CHANNEL CONNECT */}
         <TrustIndicatorsSection />
 
-        {/* 6. WHY JOIN ARISE HOME TUITIONS (4 Main Objectives) */}
+        {/* COMBINED OUR MISSION, VISION & WHY ARISE */}
         <WhyJoinSection />
-
-        {/* COMBINED 4-CHANNEL QUICK CONNECT (Call, WhatsApp, Instagram, Mail) */}
-        <section
-          id="quick-connect"
-          aria-label="Quick Connect Channels"
-          style={{
-            padding: '20px 20px 36px',
-            backgroundColor: 'var(--bg-app)'
-          }}
-        >
-          <QuickConnectBoxes columnsMinWidth="340px" />
-        </section>
-
-        {/* COMBINED OUR MISSION & OUR VISION */}
-        <MissionVisionSection />
 
         {/* 7. POPULAR COURSES & SUBJECTS */}
         <PopularSubjectsSection
