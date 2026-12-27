@@ -129,6 +129,20 @@ export async function registerStudent(validatedData) {
       email: user.email
     });
 
+    // Send Telegram Alert for Student Registration
+    try {
+      await sendTelegramNotification({
+        enquiryId: user.studentProfile?.id || user.id,
+        studentName: cleanName,
+        contactNumber: cleanMobile,
+        userType: 'Student / Parent Registration',
+        city: locality || 'Andhra Pradesh',
+        academicClass: grade,
+        subjects: subjs,
+        userRemarks: `New Student registered on website/mobile. Email: ${cleanEmail || 'N/A'}, Class: ${grade}, Address: ${fullAddress || locality}. Please review in Admin Panel.`
+      }).catch((tgErr) => console.warn('[Telegram Alert Warning]', tgErr.message));
+    } catch (_) {}
+
     // Record student registration in PostgreSQL AdminAuditLog
     try {
       await recordAuditLog({
@@ -138,12 +152,17 @@ export async function registerStudent(validatedData) {
         targetModel: 'StudentProfile',
         targetId: user.studentProfile?.id || user.id,
         safeSummary: `New Student registered: ${cleanName} (${grade})`,
-        details: `Student account created for ${cleanName}. Contact: ${cleanMobile}, Grade: ${grade}, Locality: ${locality}, Subjects: ${subjs.join(', ')}`,
+        details: `Student account created for ${cleanName}. Contact: ${cleanMobile}, Email: ${cleanEmail || 'N/A'}, Grade: ${grade}, Locality: ${locality}`,
         metadata: {
           userId: user.id,
+          userName: cleanName,
           studentName: cleanName,
+          mobileNumber: cleanMobile,
           phone: cleanMobile,
+          email: cleanEmail || '',
+          academicClass: grade,
           grade,
+          address: fullAddress || locality,
           locality
         }
       });
@@ -200,7 +219,15 @@ export async function registerTutor(validatedData) {
   const cleanMobile = normalizeMobileNumber(mobileNumber || contactNumber);
   const cleanEmail = normalizeEmail(email);
   const qual = (qualification || 'Graduate Educator').trim();
-  const exp = Number(experienceYears || teachingExperienceYears || 0);
+  const rawExp = experienceYears ?? teachingExperienceYears ?? validatedData.experience ?? 0;
+  let exp = Number(rawExp);
+  if (Number.isNaN(exp)) {
+    const expStr = String(rawExp).toLowerCase();
+    if (expStr.includes('5+')) exp = 5;
+    else if (expStr.includes('3-5')) exp = 4;
+    else if (expStr.includes('1-3')) exp = 2;
+    else exp = 1;
+  }
   const subjects = Array.isArray(subjectsTaught) && subjectsTaught.length > 0
     ? subjectsTaught
     : ['Mathematics'];
@@ -344,17 +371,17 @@ export async function registerTutor(validatedData) {
       }
     });
 
-    // Alert Coordinator Nandi Mouli on Telegram about new tutor application and payment
+    // Alert Coordinator Nandi Mouli on Telegram about new tutor registration
     try {
-      sendTelegramNotification({
+      await sendTelegramNotification({
         enquiryId: appNumber,
         studentName: cleanName,
         contactNumber: cleanMobile,
-        userType: 'Tutor / Educator Registration (₹49 Fee Paid)',
-        city: 'Visakhapatnam',
+        userType: 'Tutor / Educator Registration',
+        city: areas[0] || 'Andhra Pradesh',
         academicClass: qual,
         subjects: subjects,
-        userRemarks: `New Tutor Application received with ₹49 registration fee paid. Payment Ref: ${paymentReference || 'Screenshot Attached'}. Please review in Admin Portal.`
+        userRemarks: `New Tutor registered on website/mobile. Email: ${cleanEmail || 'N/A'}, Qualification: ${qual}, Experience: ${exp} yrs, Subjects: ${subjects.join(', ')}. Please review in Admin Portal.`
       }).catch((tgErr) => console.warn('[Telegram Alert Warning]', tgErr.message));
     } catch (_) {}
 
@@ -377,12 +404,16 @@ export async function registerTutor(validatedData) {
         targetModel: 'TutorProfile',
         targetId: user.tutorProfile?.id || user.id,
         safeSummary: `New Tutor registration submitted: ${cleanName} (${qual})`,
-        details: `Tutor application registered for ${cleanName}. Contact: ${cleanMobile}, Qualification: ${qual}, Subjects: ${subjects.join(', ')}, Areas: ${areas.join(', ')}`,
+        details: `Tutor application registered for ${cleanName}. Contact: ${cleanMobile}, Email: ${cleanEmail || 'N/A'}, Qualification: ${qual}, Subjects: ${subjects.join(', ')}`,
         metadata: {
           userId: user.id,
+          userName: cleanName,
           tutorName: cleanName,
+          mobileNumber: cleanMobile,
           phone: cleanMobile,
+          email: cleanEmail || '',
           qualification: qual,
+          experienceYears: exp,
           subjects,
           areas
         }

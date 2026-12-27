@@ -153,11 +153,14 @@ class BackendApiService {
       this.isOfflineMode = false;
       return data;
     } catch (err) {
-      this.isOfflineMode = true;
-      this.lastOfflineCheck = now;
-      if (!err.status) {
-        err.status = 503;
-        err.isOffline = true;
+      // Only trip circuit breaker on genuine network/offline errors, never on 4xx/500 JSON API responses
+      if (err.isOffline || !err.status) {
+        this.isOfflineMode = true;
+        this.lastOfflineCheck = now;
+        if (!err.status) {
+          err.status = 503;
+          err.isOffline = true;
+        }
       }
       throw err;
     }
@@ -181,6 +184,7 @@ class BackendApiService {
   async registerStudent(payload) {
     const res = await this.request('/auth/register/student', {
       method: 'POST',
+      forceNetwork: true,
       body: JSON.stringify(payload)
     });
     if (res?.data?.token) {
@@ -192,6 +196,7 @@ class BackendApiService {
   async registerTutor(payload) {
     const res = await this.request('/auth/register/tutor', {
       method: 'POST',
+      forceNetwork: true,
       body: JSON.stringify(payload)
     });
     if (res?.data?.token) {
@@ -203,6 +208,7 @@ class BackendApiService {
   async login(identifier, password) {
     const res = await this.request('/auth/login', {
       method: 'POST',
+      forceNetwork: true,
       body: JSON.stringify({ identifier, password })
     });
     if (res?.data?.token) {

@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /app/
 Disallow: /tutor/
+Disallow: /parent/
 
-Sitemap: https://home-tuitions-nu.vercel.app/sitemap.xml
+Sitemap: https://arisehometuitions.vercel.app/sitemap.xml

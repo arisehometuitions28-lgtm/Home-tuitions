@@ -2,6 +2,7 @@ import React from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
 import { MissionVisionSection } from '../landing/MissionVisionSection';
+import { usePageSeo } from '../../utils/seo';
 import { BRANDING } from '../../config/branding';
 import {
   ShieldCheck,
@@ -20,6 +21,13 @@ export const AboutPage = ({
   onOpenLogin,
   onOpenRegister
 }) => {
+  usePageSeo({
+    title: 'About Arise Home Tuitions — Home Tuition in Andhra Pradesh',
+    description:
+      'Learn about Arise Home Tuitions, our mission, vision, and verification standards for offline and online 1-on-1 home tuition across Andhra Pradesh.',
+    canonicalPath: '/about'
+  });
+
   return (
     <div className="landing-page-root" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* 1. NAVBAR */}

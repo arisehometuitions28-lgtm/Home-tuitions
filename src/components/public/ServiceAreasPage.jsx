@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
 import { useData } from '../../context/DataContext';
+import { usePageSeo } from '../../utils/seo';
 import { MapPin, Search, ShieldCheck, Home, ArrowRight, Sparkles } from 'lucide-react';
 
 export const ServiceAreasPage = ({
@@ -10,6 +11,12 @@ export const ServiceAreasPage = ({
   onOpenRegister
 }) => {
   const { cities = [], areas = [], tutors = [] } = useData();
+  usePageSeo({
+    title: 'Service Areas — Home Tuition in Andhra Pradesh | Arise Home Tuitions',
+    description:
+      'Explore Arise Home Tuitions service areas across Visakhapatnam, Vizianagaram, and Andhra Pradesh enquiries for offline and online 1-on-1 home tutoring.',
+    canonicalPath: '/areas'
+  });
   const [selectedCityId, setSelectedCityId] = useState('vizag');
   const [searchQuery, setSearchQuery] = useState('');
 

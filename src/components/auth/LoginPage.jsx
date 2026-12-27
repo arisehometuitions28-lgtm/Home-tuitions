@@ -8,6 +8,7 @@ import { useToast } from '../../context/ToastContext';
 import { useTheme } from '../../context/ThemeContext';
 import { BRANDING } from '../../config/branding';
 import { useNewYear2027Phase } from '../../utils/newYear2027';
+import { usePageSeo } from '../../utils/seo';
 import {
   Mail,
   Lock,
@@ -33,6 +34,12 @@ export const LoginPage = ({
   const { isDark } = useTheme();
   const toast = useToast();
   const { isDecorActive: show2027, fullGreetingUpper } = useNewYear2027Phase();
+  usePageSeo({
+    title: 'Login | Arise Home Tuitions — Home Tuition in Andhra Pradesh',
+    description:
+      'Sign in to your Arise Home Tuitions student, parent, or tutor account.',
+    canonicalPath: '/login'
+  });
 
   const [formData, setFormData] = useState({
     email: '',

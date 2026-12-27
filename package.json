@@ -9,6 +9,7 @@
     "bootstrap:admin": "node server/src/scripts/bootstrapAdmin.js",
     "db:purge": "node server/src/scripts/triggerPurge.js",
     "db:clean": "node server/src/scripts/purgeDatabaseDirect.js",
+    "postinstall": "prisma generate",
     "build": "vite build",
     "lint": "oxlint",
     "test": "node --test --test-concurrency=1 test/*.test.mjs",

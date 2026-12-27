@@ -5,6 +5,7 @@ import { MobileBottomNav } from '../common/MobileBottomNav';
 import { NewYear2027Decor, NewYear2027PageGarlands, FairyLightsString } from '../common/NewYear2027Decor';
 import { FloatingEdgeConnect } from '../common/FloatingEdgeConnect';
 import { BookDemoModal } from '../public/BookDemoModal';
+import { usePageSeo } from '../../utils/seo';
 import { HeroSection } from './HeroSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
@@ -22,6 +23,15 @@ export const LandingPage = ({
 }) => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [demoPrefill, setDemoPrefill] = useState(null);
+
+  usePageSeo({
+    title: 'Home Tuition in Andhra Pradesh | Arise Home Tuitions — Offline & Online 1-on-1 Tutors',
+    description:
+      'Arise Home Tuitions connects students and parents with verified 1-on-1 Home Tuition in Andhra Pradesh. Active offline tutors in Visakhapatnam & Vizianagaram plus enquiries and Online Home Tuition for Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry.',
+    keywords:
+      'Home Tuition in Andhra Pradesh, Home Tutors in Andhra Pradesh, Home Tuition Near Me, Home Tuition in Visakhapatnam, Home Tuition in Vizianagaram, Home Tuition in Vijayawada, Home Tuition in Guntur, Home Tuition in Tirupati, Home Tuition in Kakinada, Home Tuition in Rajahmundry, Online Home Tuition in Andhra Pradesh',
+    canonicalPath: '/'
+  });
 
   const openBookDemo = (prefill = null) => {
     setDemoPrefill(prefill);
@@ -95,9 +105,11 @@ export const LandingPage = ({
           onBookDemo={(prefill) => openBookDemo(prefill)}
         />
 
-        {/* 9. SERVICE AREAS (Visakhapatnam & Vizianagaram) */}
+        {/* 9. ANDHRA PRADESH SERVICE COVERAGE (Verified Offline Hubs + Enquiry & Online Cities) */}
         <VizagSection
           onSelectLocality={(area) => openBookDemo({ area })}
+          onNavigate={(route) => onNavigate?.(route)}
+          onRegisterTutor={() => onOpenRegister?.('TUTOR')}
         />
 
         {/* 10. HOW IT WORKS (01 Register, 02 Verify, 03 Connect, 04 Learn) */}

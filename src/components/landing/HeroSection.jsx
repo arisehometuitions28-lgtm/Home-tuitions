@@ -160,7 +160,7 @@ export const HeroSection = ({
             marginBottom: '22px',
             maxWidth: '580px'
           }}>
-            Personalized 1-on-1 offline home tuition across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh. Book a Free Demo Class at your doorstep with 100% admin-verified tutors.
+            Trusted 1-on-1 <strong>Home Tuition in Andhra Pradesh</strong> — active offline doorstep tutors in Visakhapatnam &amp; Vizianagaram, plus online &amp; enquiry-based home tutors across AP. Book a Free Demo Class with verified educators.
           </p>
 
           {/* Highlighted Action Buttons + Unified Register/Login Bar */}

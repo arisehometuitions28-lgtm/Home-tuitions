@@ -240,9 +240,19 @@ export function validateTutorRegistration(body = {}) {
       university: stripHtmlTags((body.university || '').trim()).slice(0, 100),
       subjectsTaught,
       classesTaught,
-      experienceYears: !isNaN(Number(body.teachingExperienceYears || body.experienceYears || body.experience))
-        ? Math.min(60, Math.max(0, Number(body.teachingExperienceYears || body.experienceYears || body.experience || 0)))
-        : 0,
+      experienceYears: (() => {
+        const raw = body.teachingExperienceYears ?? body.experienceYears ?? body.experience;
+        if (raw === undefined || raw === null || raw === '') return 0;
+        if (!isNaN(Number(raw))) return Math.min(60, Math.max(0, Number(raw)));
+        const str = String(raw).toLowerCase();
+        if (str.includes('fresher') || str.includes('0')) return 0;
+        if (str.includes('1-3')) return 2;
+        if (str.includes('3-5')) return 4;
+        if (str.includes('5+')) return 5;
+        const m = str.match(/\d+/);
+        return m ? Math.min(60, Math.max(0, parseInt(m[0], 10))) : 0;
+      })(),
+      experience: typeof body.experience === 'string' ? stripHtmlTags(body.experience.trim()).slice(0, 50) : '',
       languagesSpoken: Array.isArray(body.languagesSpoken || body.languages)
         ? (body.languagesSpoken || body.languages).map(l => stripHtmlTags(String(l).trim())).slice(0, 10)
         : ['English', 'Telugu'],

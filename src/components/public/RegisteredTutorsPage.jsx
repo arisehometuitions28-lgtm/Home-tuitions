@@ -4,6 +4,7 @@ import { Footer } from '../common/Footer';
 import { BookDemoModal } from './BookDemoModal';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
+import { usePageSeo } from '../../utils/seo';
 import { Modal } from '../common/Modal';
 import { Avatar } from '../ui/Avatar';
 import {
@@ -36,6 +37,12 @@ export const RegisteredTutorsPage = ({
   onOpenRegister
 }) => {
   const { tutors = [], areas = [], subjects = [], addTuitionRequest, createTuitionRequest } = useData();
+  usePageSeo({
+    title: 'Verified Home Tutors in Andhra Pradesh | Arise Home Tuitions',
+    description:
+      'Browse background-verified 1-on-1 home tutors across Visakhapatnam, Vizianagaram & Andhra Pradesh or submit a free student enquiry with Arise Home Tuitions.',
+    canonicalPath: '/tutors'
+  });
   const toast = useToast();
   const [isDemoOpen, setIsDemoOpen] = useState(false);
 

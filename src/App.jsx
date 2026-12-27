@@ -19,6 +19,7 @@ import { WhyJoinPage } from './components/pages/WhyJoinPage';
 import { StudentsPage } from './components/pages/StudentsPage';
 import { ServiceAreasPage } from './components/pages/ServiceAreasPage';
 import { AboutPage } from './components/pages/AboutPage';
+import { LocationLandingPage } from './components/public/LocationLandingPage';
 
 // Authentication Views
 import { LoginPage } from './components/auth/LoginPage';
@@ -257,6 +258,62 @@ function MainRouterApp() {
           path="/areas"
           element={
             <ServiceAreasPage
+              onNavigate={(path, sectionId) => {
+                if (sectionId) navigate(`/#${sectionId}`);
+                else navigate(path);
+              }}
+              onOpenLogin={() => navigate('/login')}
+              onOpenRegister={(role = 'STUDENT') => navigate(`/register?role=${role}`)}
+            />
+          }
+        />
+        <Route
+          path="/home-tuition-in-andhra-pradesh"
+          element={
+            <LocationLandingPage
+              locationKey="andhra-pradesh"
+              onNavigate={(path, sectionId) => {
+                if (sectionId) navigate(`/#${sectionId}`);
+                else navigate(path);
+              }}
+              onOpenLogin={() => navigate('/login')}
+              onOpenRegister={(role = 'STUDENT') => navigate(`/register?role=${role}`)}
+            />
+          }
+        />
+        <Route
+          path="/home-tuition-in-visakhapatnam"
+          element={
+            <LocationLandingPage
+              locationKey="visakhapatnam"
+              onNavigate={(path, sectionId) => {
+                if (sectionId) navigate(`/#${sectionId}`);
+                else navigate(path);
+              }}
+              onOpenLogin={() => navigate('/login')}
+              onOpenRegister={(role = 'STUDENT') => navigate(`/register?role=${role}`)}
+            />
+          }
+        />
+        <Route
+          path="/home-tuition-in-vizianagaram"
+          element={
+            <LocationLandingPage
+              locationKey="vizianagaram"
+              onNavigate={(path, sectionId) => {
+                if (sectionId) navigate(`/#${sectionId}`);
+                else navigate(path);
+              }}
+              onOpenLogin={() => navigate('/login')}
+              onOpenRegister={(role = 'STUDENT') => navigate(`/register?role=${role}`)}
+            />
+          }
+        />
+        <Route
+          path="/online-home-tuition-in-andhra-pradesh"
+          element={
+            <LocationLandingPage
+              locationKey="online-ap"
               onNavigate={(path, sectionId) => {
                 if (sectionId) navigate(`/#${sectionId}`);
                 else navigate(path);

@@ -37,7 +37,7 @@ const POPULAR_COURSES = [
     badge: 'Board Exam Focus',
     boards: 'CBSE • ICSE • AP SSC',
     subjects: 'Maths, Physics, Chemistry, Biology, Social',
-    highlight: 'Chapter-wise tests, previous board papers & 95%+ score strategy.',
+    highlight: 'Chapter-wise tests, previous board papers & structured board exam mastery.',
     color: '#4F46E5',
     icon: Award
   },

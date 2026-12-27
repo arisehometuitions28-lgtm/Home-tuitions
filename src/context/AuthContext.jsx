@@ -316,8 +316,10 @@ export const AuthProvider = ({ children }) => {
           mobileNumber: phone || '9999999999',
           password: password || 'Student@2026',
           academicClass: extraFields.grade || extraFields.academicClass || 'Class 10',
-          tuitionLocality: extraFields.area || extraFields.city || 'Visakhapatnam',
-          subjectsNeeded: Array.isArray(extraFields.subjects) ? extraFields.subjects : (extraFields.subject ? String(extraFields.subject).split(',').map(s => s.trim()).filter(Boolean) : (extraFields.subjectsNeeded || ['Mathematics'])),
+          tuitionLocality: extraFields.area || extraFields.address || extraFields.city || 'Visakhapatnam',
+          address: extraFields.fullAddress || extraFields.address || extraFields.area || '',
+          fullAddress: extraFields.fullAddress || extraFields.address || extraFields.area || '',
+          subjectsNeeded: Array.isArray(extraFields.subjects) ? extraFields.subjects : (extraFields.subject ? String(extraFields.subject).split(',').map(s => s.trim()).filter(Boolean) : (extraFields.subjectsNeeded || ['All Subjects'])),
           board: extraFields.board || 'CBSE'
         };
         const res = await backendApi.registerStudent(studentPayload);
@@ -333,6 +335,8 @@ export const AuthProvider = ({ children }) => {
           password: password || 'Tutor@2026',
           qualification: extraFields.qualification || 'Graduate Educator',
           university: extraFields.university || 'Andhra University',
+          experience: extraFields.experience || '1-3 Years',
+          experienceYears: Number(extraFields.experienceYears ?? 1) || 0,
           subjectsTaught: Array.isArray(extraFields.subjects) ? extraFields.subjects : (extraFields.subject ? String(extraFields.subject).split(',').map(s => s.trim()).filter(Boolean) : (extraFields.subjectsTaught || ['Mathematics', 'General Science'])),
           classesTaught: extraFields.grade ? [extraFields.grade] : (extraFields.classesTaught || ['Class 9-10']),
           areasServed: Array.isArray(extraFields.areas) ? extraFields.areas : (extraFields.area ? String(extraFields.area).split(',').map(s => s.trim()).filter(Boolean) : (extraFields.areasServed || ['Visakhapatnam'])),

@@ -4,6 +4,7 @@ import { Footer } from '../common/Footer';
 import { useToast } from '../../context/ToastContext';
 import { useData } from '../../context/DataContext';
 import { useTheme } from '../../context/ThemeContext';
+import { usePageSeo } from '../../utils/seo';
 import backendApi from '../../services/backendApi';
 import { sendTelegramNotification } from '../../services/telegramService';
 import { QuickConnectBoxes } from '../common/QuickConnectBoxes';
@@ -30,6 +31,13 @@ export const LetsConnectPage = ({
   const toast = useToast();
   const { createSupportTicket } = useData();
   const { isDark } = useTheme();
+
+  usePageSeo({
+    title: 'Student Enquiry & Contact Desk — Home Tuition in Andhra Pradesh | Arise Home Tuitions',
+    description:
+      'Submit a student enquiry or request a verified home tutor in Visakhapatnam, Vizianagaram, Vijayawada, Guntur, Tirupati, Kakinada, Rajahmundry & across Andhra Pradesh.',
+    canonicalPath: '/contact'
+  });
 
   const [formData, setFormData] = useState({
     name: '',

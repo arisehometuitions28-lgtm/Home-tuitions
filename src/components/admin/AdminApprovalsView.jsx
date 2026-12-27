@@ -72,7 +72,7 @@ export const AdminApprovalsView = () => {
   const isTutorVerified = (t) => {
     const ver = String(t.verificationStatus || '').toUpperCase();
     const st = String(t.status || '').toUpperCase();
-    return ver === 'APPROVED' || ver === 'VERIFIED' || st === 'APPROVED' || st === 'VERIFIED' || t.isActive === true || t.verifiedBadge === true;
+    return ver === 'APPROVED' || ver === 'VERIFIED' || st === 'APPROVED' || st === 'VERIFIED' || t.verifiedBadge === true;
   };
 
   const isStudentVerified = (s) => {

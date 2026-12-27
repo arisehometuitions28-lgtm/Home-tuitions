@@ -103,11 +103,47 @@ export const Footer = ({ onNavigate, onOpenRegister }) => {
               </li>
               <li>
                 <button
+                  onClick={() => onNavigate?.('/home-tuition-in-andhra-pradesh')}
+                  style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                  className="footer-link"
+                >
+                  Home Tuition in Andhra Pradesh
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate?.('/home-tuition-in-visakhapatnam')}
+                  style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                  className="footer-link"
+                >
+                  Home Tuition in Visakhapatnam
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate?.('/home-tuition-in-vizianagaram')}
+                  style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                  className="footer-link"
+                >
+                  Home Tuition in Vizianagaram
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate?.('/online-home-tuition-in-andhra-pradesh')}
+                  style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                  className="footer-link"
+                >
+                  Online Home Tuition in AP
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onNavigate?.('/areas', 'service-areas')}
                   style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
                   className="footer-link"
                 >
-                  Service Areas (Vizag & Vzm)
+                  All Service Areas
                 </button>
               </li>
             </ul>

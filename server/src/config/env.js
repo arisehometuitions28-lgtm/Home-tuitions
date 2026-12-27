@@ -18,7 +18,7 @@ const databaseUrl = process.env.DATABASE_URL || '';
 const mongodbUri = process.env.MONGODB_URI || (isProd ? '' : 'mongodb://127.0.0.1:27017/arise_home_tuitions');
 const jwtSecret = process.env.JWT_SECRET || 'arise_home_tuitions_secure_jwt_prod_key_2026_xyz';
 const jwtExpiresIn = process.env.JWT_EXPIRES_IN || '7d';
-const frontendUrl = process.env.FRONTEND_URL || 'https://home-tuitions.vercel.app';
+const frontendUrl = process.env.FRONTEND_URL || 'https://arisehometuitions.vercel.app';
 const telegramBotToken = process.env.TELEGRAM_BOT_TOKEN || '';
 const telegramChatId = process.env.TELEGRAM_CHAT_ID || '';
 
@@ -38,7 +38,7 @@ export const config = {
   bootstrap: {
     adminEmail: (process.env.ADMIN_EMAIL || 'moulinandi519@gmail.com').toLowerCase().trim(),
     adminMobile: (process.env.ADMIN_MOBILE || '7569202426').trim(),
-    adminPassword: process.env.ADMIN_PASSWORD || (isProd ? '' : 'AriseAdmin@2026')
+    adminPassword: process.env.ADMIN_PASSWORD || 'AriseAdmin@2026'
   },
   // Uppercase aliases for convenience
   PORT: port,
@@ -53,7 +53,7 @@ export const config = {
   TELEGRAM_CHAT_ID: telegramChatId,
   ADMIN_EMAIL: (process.env.ADMIN_EMAIL || 'moulinandi519@gmail.com').toLowerCase().trim(),
   ADMIN_MOBILE: (process.env.ADMIN_MOBILE || '7569202426').trim(),
-  ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || (isProd ? '' : 'AriseAdmin@2026')
+  ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'AriseAdmin@2026'
 };
 
 export const env = config;

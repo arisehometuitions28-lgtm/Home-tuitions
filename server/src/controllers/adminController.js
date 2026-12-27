@@ -35,7 +35,7 @@ export async function getDashboardStats(req, res, next) {
       prisma.payment.groupBy({ by: ['status'], _count: { _all: true } }),
       prisma.adminAuditLog.findMany({
         where: {
-          action: { in: ['STUDENT_LOGIN', 'TUTOR_LOGIN', 'ADMIN_LOGIN', 'USER_LOGIN'] }
+          action: { in: ['STUDENT_LOGIN', 'TUTOR_LOGIN', 'ADMIN_LOGIN', 'USER_LOGIN', 'STUDENT_REGISTERED', 'TUTOR_REGISTERED'] }
         },
         take: 25,
         orderBy: { timestamp: 'desc' }

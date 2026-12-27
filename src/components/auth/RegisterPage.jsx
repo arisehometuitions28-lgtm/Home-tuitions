@@ -9,6 +9,7 @@ import { useToast } from '../../context/ToastContext';
 import { useTheme } from '../../context/ThemeContext';
 import { BRANDING } from '../../config/branding';
 import { useNewYear2027Phase } from '../../utils/newYear2027';
+import { usePageSeo } from '../../utils/seo';
 import {
   User,
   Mail,
@@ -44,6 +45,12 @@ export const RegisterPage = ({
   const { isDark } = useTheme();
   const toast = useToast();
   const { isDecorActive: show2027, fullGreetingUpper } = useNewYear2027Phase();
+  usePageSeo({
+    title: 'Student & Tutor Registration | Arise Home Tuitions — Andhra Pradesh',
+    description:
+      'Register as a Student, Parent, or Home Tutor with Arise Home Tuitions across Visakhapatnam, Vizianagaram & Andhra Pradesh.',
+    canonicalPath: '/register'
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -79,8 +86,8 @@ export const RegisterPage = ({
     const cleanPhone = formData.phone.replace(/\D/g, '');
     if (!formData.phone.trim()) {
       errs.phone = '10-digit mobile number is required';
-    } else if (cleanPhone.length !== 10) {
-      errs.phone = 'Mobile number must be locked to exactly 10 digits';
+    } else if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      errs.phone = 'Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9';
     }
 
     if (!formData.password) {
@@ -130,6 +137,15 @@ export const RegisterPage = ({
         ? formData.locality.split(',').map(s => s.trim()).filter(Boolean)
         : ['Visakhapatnam & Vizianagaram'];
 
+      const expStr = (formData.experience || '').toLowerCase();
+      const experienceYears = expStr.includes('5+')
+        ? 5
+        : expStr.includes('3-5')
+          ? 4
+          : expStr.includes('1-3')
+            ? 2
+            : 0;
+
       // 1. Register user session & persist directly in PostgreSQL backend (single authoritative request)
       const user = await registerWithCredentials({
         name: formData.name.trim(),
@@ -138,12 +154,16 @@ export const RegisterPage = ({
         password: formData.password,
         role,
         qualification: formData.qualification?.trim() || 'Graduate Educator',
+        experience: formData.experience || '1-3 Years',
+        experienceYears,
         subjects: parsedSubjects,
-        subject: formData.subjects?.trim() || 'Mathematics',
-        city: 'Visakhapatnam',
+        subject: formData.subjects?.trim() || 'All Subjects',
+        city: 'Andhra Pradesh',
         areas: parsedAreas,
-        area: formData.locality?.trim() || 'Visakhapatnam',
-        grade: formData.grade?.trim() || 'Class 9-10'
+        area: formData.locality?.trim() || 'Visakhapatnam & Vizianagaram',
+        address: formData.locality?.trim() || '',
+        fullAddress: formData.locality?.trim() || '',
+        grade: formData.grade?.trim() || 'Class 10'
       });
 
       // 2. Sync local DataContext state (skip duplicate backend POST if already synced)
@@ -385,10 +405,16 @@ export const RegisterPage = ({
               <strong style={{ color: 'var(--primary)' }}>{isTutor ? 'Educator / Tutor' : 'Student / Parent'}</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: 'var(--text-muted)' }}>Current Status:</span>
-              <span style={{ color: '#10b981', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <CheckCircle2 size={13} /> Requested to Admin Panel • Pending Acceptance
-              </span>
+              <span style={{ color: 'var(--text-muted)' }}>Admin Panel Sync:</span>
+              {registrationSuccessData.user?._syncedToDatabase ? (
+                <span style={{ color: '#10b981', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <CheckCircle2 size={13} /> Synced to Live Admin Panel Database
+                </span>
+              ) : (
+                <span style={{ color: '#f59e0b', fontWeight: 700 }}>
+                  Saved locally ({registrationSuccessData.user?._databaseNotice || 'Server unreachable'})
+                </span>
+              )}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ color: 'var(--text-muted)' }}>Admin Acceptance:</span>
