@@ -4,6 +4,7 @@ import { Footer } from '../common/Footer';
 import { MobileBottomNav } from '../common/MobileBottomNav';
 import { NewYear2027Decor, NewYear2027PageGarlands, FairyLightsString } from '../common/NewYear2027Decor';
 import { QuickConnectBoxes } from '../common/QuickConnectBoxes';
+import { FloatingEdgeConnect } from '../common/FloatingEdgeConnect';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { HeroSection } from './HeroSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
@@ -161,12 +162,15 @@ export const LandingPage = ({
         }}
       />
 
-      {/* 17. BOOK A FREE DEMO MODAL (Sends full address & demo booking to Admin Panel) */}
+      {/* BOOK A FREE DEMO MODAL (Sends full address & demo booking to Admin Panel) */}
       <BookDemoModal
         isOpen={isDemoOpen}
         onClose={() => setIsDemoOpen(false)}
         prefill={demoPrefill}
       />
+
+      {/* RIGHT-EDGE FLOATING PHONE (COORDINATOR + TUITION) & WHATSAPP QUICK CONNECT */}
+      <FloatingEdgeConnect />
     </div>
   );
 };

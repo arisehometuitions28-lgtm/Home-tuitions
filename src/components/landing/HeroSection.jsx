@@ -19,7 +19,6 @@ import mentorSessionImg from '../../assets/home-tuition-mentor.jpg';
 
 export const HeroSection = ({
   onRegisterStudent,
-  onRegisterTutor,
   onOpenLogin,
   onExploreTutors,
   onBookDemo
@@ -164,13 +163,13 @@ export const HeroSection = ({
             Personalized 1-on-1 offline home tuition across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh. Book a Free Demo Class at your doorstep with 100% admin-verified tutors.
           </p>
 
-          {/* Highlighted Main Action Buttons: BOOK A FREE DEMO + FIND A TUTOR */}
+          {/* Highlighted Main Action Buttons: BOOK A FREE DEMO + FIND A TUTOR + REGISTER + LOGIN */}
           <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
             gap: '12px',
-            alignItems: 'center',
-            marginBottom: '18px'
+            alignItems: 'stretch',
+            marginBottom: '20px'
           }}>
             <button
               type="button"
@@ -179,17 +178,18 @@ export const HeroSection = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '9px',
-                padding: '14px 26px',
-                fontSize: '1rem',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '14px 20px',
+                fontSize: '0.98rem',
                 fontWeight: 900,
                 boxShadow: '0 10px 26px rgba(249, 115, 22, 0.38)',
                 border: '2px solid rgba(255,255,255,0.28)'
               }}
             >
-              <CalendarCheck size={19} />
+              <CalendarCheck size={18} />
               <span>Book a Free Demo</span>
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </button>
 
             <button
@@ -202,8 +202,9 @@ export const HeroSection = ({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 gap: '8px',
-                padding: '14px 24px',
+                padding: '14px 20px',
                 fontSize: '0.98rem',
                 fontWeight: 800,
                 background: 'linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%)',
@@ -213,97 +214,51 @@ export const HeroSection = ({
               <Search size={18} />
               <span>Find a Tutor</span>
             </button>
-          </div>
-
-          {/* Clear Account Creation & Login Entrance Strip with Arrow Marks */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 14px',
-              marginBottom: '18px',
-              borderRadius: '14px',
-              background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
-              border: isDark ? '1px solid rgba(56, 189, 248, 0.28)' : '1.5px solid #CBD5E1',
-              boxShadow: isDark ? '0 4px 16px rgba(0,0,0,0.24)' : '0 4px 12px rgba(15, 23, 42, 0.06)'
-            }}
-          >
-            <span
-              style={{
-                fontSize: '0.74rem',
-                fontWeight: 800,
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                color: 'var(--text-muted)',
-                marginRight: '4px'
-              }}
-            >
-              Portal Access:
-            </span>
 
             <button
               type="button"
+              className="btn btn-lg"
               onClick={() => onRegisterStudent?.()}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '8px',
-                border: '1px solid rgba(249, 115, 22, 0.45)',
-                background: isDark ? 'rgba(249, 115, 22, 0.16)' : '#FFF7ED',
-                color: isDark ? '#fb923c' : '#C2410C',
-                fontSize: '0.8rem',
-                fontWeight: 800,
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '14px 20px',
+                fontSize: '0.98rem',
+                fontWeight: 900,
+                background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
+                color: '#FFFFFF',
+                border: '2px solid rgba(255,255,255,0.25)',
+                boxShadow: '0 10px 24px rgba(16, 185, 129, 0.32)',
                 cursor: 'pointer'
               }}
             >
-              <span>Student Register</span>
-              <ArrowRight size={13} />
+              <span>Register</span>
+              <ArrowRight size={17} />
             </button>
 
             <button
               type="button"
-              onClick={() => onRegisterTutor?.()}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '8px',
-                border: '1px solid rgba(2, 132, 199, 0.4)',
-                background: isDark ? 'rgba(2, 132, 199, 0.16)' : '#EFF6FF',
-                color: isDark ? '#38bdf8' : '#1D4ED8',
-                fontSize: '0.8rem',
-                fontWeight: 800,
-                cursor: 'pointer'
-              }}
-            >
-              <span>Tutor Register</span>
-              <ArrowRight size={13} />
-            </button>
-
-            <button
-              type="button"
+              className="btn btn-lg"
               onClick={() => onOpenLogin?.()}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '8px',
-                border: '1px solid rgba(16, 185, 129, 0.45)',
-                background: isDark ? 'rgba(16, 185, 129, 0.16)' : '#ECFDF5',
-                color: isDark ? '#34d399' : '#047857',
-                fontSize: '0.8rem',
-                fontWeight: 800,
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '14px 20px',
+                fontSize: '0.98rem',
+                fontWeight: 900,
+                background: 'linear-gradient(135deg, #1D4ED8 0%, #4F46E5 100%)',
+                color: '#FFFFFF',
+                border: '2px solid rgba(255,255,255,0.25)',
+                boxShadow: '0 10px 24px rgba(79, 70, 229, 0.3)',
                 cursor: 'pointer'
               }}
             >
               <span>Login</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={17} />
             </button>
           </div>
 

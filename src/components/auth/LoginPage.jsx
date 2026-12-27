@@ -276,7 +276,7 @@ export const LoginPage = ({
                 cursor: 'pointer'
               }}
             >
-              Student Register →
+              Register →
             </button>
           </div>
 
@@ -405,7 +405,7 @@ export const LoginPage = ({
                 padding: 0
               }}
             >
-              Student Register →
+              Register →
             </button>
           </div>
         </div>
