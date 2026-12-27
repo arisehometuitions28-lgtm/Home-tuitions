@@ -28,11 +28,26 @@ export const FloatingEdgeConnect = () => {
       const qual = tutorQualification.trim() || 'Graduate / Subject Specialist';
       const exp = tutorExperience.trim() || '1+ Years';
       const subj = tutorSubjects.trim() || 'School / Inter Subjects';
-      return `Hi Arise Home Tuitions, I am a Tutor interested in offline home tuition opportunities. Qualification: ${qual}. Teaching Experience: ${exp}. Subjects: ${subj}. Please guide me with verification.`;
+      return [
+        'Hi Arise Home Tuitions,',
+        '',
+        'Role: Home Tutor',
+        `Qualification: ${qual}`,
+        `Experience: ${exp}`,
+        `Subjects: ${subj}`,
+        'Request: Interested in home tuition opportunities & verification.'
+      ].join('\n');
     }
     const cls = studentClass.trim() || 'School / Inter Class';
     const area = studentArea.trim() || 'Visakhapatnam / Vizianagaram';
-    return `Hi Arise Home Tuitions, I am a Student/Parent looking for 1-on-1 home tuition. Class/Course: ${cls}. Location: ${area}. Please share verified tutor details and free demo timings.`;
+    return [
+      'Hi Arise Home Tuitions,',
+      '',
+      'Role: Student / Parent',
+      `Class / Course: ${cls}`,
+      `Location: ${area}`,
+      'Requirement: Looking for 1-on-1 offline home tuition & free demo class.'
+    ].join('\n');
   };
 
   const waUrl = `https://wa.me/${ARISE_WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
@@ -353,13 +368,14 @@ export const FloatingEdgeConnect = () => {
 
           {/* Auto-message preview */}
           <div style={{
-            padding: '8px 10px',
+            padding: '10px 12px',
             borderRadius: '10px',
             background: isDark ? 'rgba(255,255,255,0.04)' : '#F8FAFC',
             border: '1px solid var(--border-subtle)',
-            fontSize: '0.72rem',
+            fontSize: '0.74rem',
             color: 'var(--text-secondary)',
-            lineHeight: 1.4
+            lineHeight: 1.5,
+            whiteSpace: 'pre-line'
           }}>
             {buildWhatsAppMessage()}
           </div>
