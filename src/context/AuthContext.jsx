@@ -337,6 +337,8 @@ export const AuthProvider = ({ children }) => {
           university: extraFields.university || 'Andhra University',
           experience: extraFields.experience || '1-3 Years',
           experienceYears: Number(extraFields.experienceYears ?? 1) || 0,
+          teachingMode: extraFields.teachingMode || extraFields.mode || 'Offline Home Tuition',
+          mode: extraFields.teachingMode || extraFields.mode || 'Offline Home Tuition',
           subjectsTaught: Array.isArray(extraFields.subjects) ? extraFields.subjects : (extraFields.subject ? String(extraFields.subject).split(',').map(s => s.trim()).filter(Boolean) : (extraFields.subjectsTaught || ['Mathematics', 'General Science'])),
           classesTaught: extraFields.grade ? [extraFields.grade] : (extraFields.classesTaught || ['Class 9-10']),
           areasServed: Array.isArray(extraFields.areas) ? extraFields.areas : (extraFields.area ? String(extraFields.area).split(',').map(s => s.trim()).filter(Boolean) : (extraFields.areasServed || ['Visakhapatnam'])),
@@ -366,6 +368,7 @@ export const AuthProvider = ({ children }) => {
       mobileNumber: phone || '',
       role: safeRole,
       qualification: extraFields.qualification || '',
+      teachingMode: extraFields.teachingMode || extraFields.mode || '',
       academicClass: extraFields.grade || extraFields.academicClass || '',
       locality: extraFields.area || 'Visakhapatnam',
       avatar: null,
@@ -387,6 +390,7 @@ export const AuthProvider = ({ children }) => {
         mobileNumber: newUser.phone,
         email: newUser.email,
         qualification: newUser.qualification,
+        teachingMode: newUser.teachingMode,
         academicClass: newUser.academicClass,
         timestamp: new Date().toISOString()
       };

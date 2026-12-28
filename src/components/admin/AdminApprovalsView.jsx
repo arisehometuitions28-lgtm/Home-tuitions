@@ -432,6 +432,7 @@ export const AdminApprovalsView = () => {
                     <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '4px', background: 'var(--bg-app)', padding: '10px 12px', borderRadius: '8px' }}>
                       <div><strong>Education:</strong> {tutor.qualification} ({tutor.university})</div>
                       <div><strong>Subjects:</strong> {tutor.subjects?.join(', ') || 'General Subjects'}</div>
+                      <div><strong>Teaching Mode:</strong> <span style={{ color: '#0284c7', fontWeight: 700 }}>{tutor.teachingMode || tutor.mode || 'Offline Home Tuition'}</span></div>
                       <div><strong>Locality:</strong> 📍 {tutor.preferredAreas?.[0] || tutor.preferredLocalities?.[0] || 'Vizag'} • ₹{tutor.feePerMonth}/mo</div>
                     </div>
 
@@ -568,6 +569,9 @@ export const AdminApprovalsView = () => {
                           </div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                             📍 {tutor.preferredAreas?.[0] || tutor.preferredLocalities?.[0] || 'Vizag Central'}
+                          </div>
+                          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0284c7', marginTop: '4px' }}>
+                            📡 {tutor.teachingMode || tutor.mode || 'Offline Home Tuition'}
                           </div>
                         </td>
                         <td>

@@ -210,6 +210,7 @@ export async function registerTutor(validatedData) {
     expectedFeeRange,
     shortIntro,
     teachingMethodology,
+    teachingMode,
     teachingObjectives,
     paymentScreenshot,
     paymentReference
@@ -219,6 +220,8 @@ export async function registerTutor(validatedData) {
   const cleanMobile = normalizeMobileNumber(mobileNumber || contactNumber);
   const cleanEmail = normalizeEmail(email);
   const qual = (qualification || 'Graduate Educator').trim();
+  const cleanMode = (teachingMode || validatedData.mode || 'Offline Home Tuition').trim();
+  const effectiveMethodology = teachingMethodology || `Teaching Mode: ${cleanMode}`;
   const rawExp = experienceYears ?? teachingExperienceYears ?? validatedData.experience ?? 0;
   let exp = Number(rawExp);
   if (Number.isNaN(exp)) {
@@ -275,6 +278,7 @@ export async function registerTutor(validatedData) {
               areasServed: areas,
               city: 'Visakhapatnam',
               experienceYears: exp,
+              teachingMethodology: effectiveMethodology,
               verificationStatus: 'PENDING'
             },
             update: {
@@ -284,7 +288,8 @@ export async function registerTutor(validatedData) {
               classesTaught: classes,
               areasServed: areas,
               city: 'Visakhapatnam',
-              experienceYears: exp
+              experienceYears: exp,
+              teachingMethodology: effectiveMethodology
             }
           }
         }
@@ -338,7 +343,7 @@ export async function registerTutor(validatedData) {
             city: 'Visakhapatnam',
             feePerMonth: expectedFeeMonthly ? Number(expectedFeeMonthly) : null,
             shortIntro: shortIntro || null,
-            teachingMethodology: teachingMethodology || null,
+            teachingMethodology: effectiveMethodology,
             teachingObjectives: teachingObjectives || null,
             verificationStatus: 'PENDING',
             isActive: false,
@@ -381,7 +386,7 @@ export async function registerTutor(validatedData) {
         city: areas[0] || 'Andhra Pradesh',
         academicClass: qual,
         subjects: subjects,
-        userRemarks: `New Tutor registered on website/mobile. Email: ${cleanEmail || 'N/A'}, Qualification: ${qual}, Experience: ${exp} yrs, Subjects: ${subjects.join(', ')}. Please review in Admin Portal.`
+        userRemarks: `New Tutor registered on website/mobile. Email: ${cleanEmail || 'N/A'}, Qualification: ${qual}, Mode: ${cleanMode}, Experience: ${exp} yrs, Subjects: ${subjects.join(', ')}. Please review in Admin Portal.`
       }, { maxAttempts: 1, timeoutMs: 3500 }).catch((tgErr) => console.warn('[Telegram Alert Warning]', tgErr.message));
     } catch (_) {}
 
@@ -403,8 +408,8 @@ export async function registerTutor(validatedData) {
         action: 'TUTOR_REGISTERED',
         targetModel: 'TutorProfile',
         targetId: user.tutorProfile?.id || user.id,
-        safeSummary: `New Tutor registration submitted: ${cleanName} (${qual})`,
-        details: `Tutor application registered for ${cleanName}. Contact: ${cleanMobile}, Email: ${cleanEmail || 'N/A'}, Qualification: ${qual}, Subjects: ${subjects.join(', ')}`,
+        safeSummary: `New Tutor registration submitted: ${cleanName} (${qual} • ${cleanMode})`,
+        details: `Tutor application registered for ${cleanName}. Contact: ${cleanMobile}, Email: ${cleanEmail || 'N/A'}, Qualification: ${qual}, Mode: ${cleanMode}, Subjects: ${subjects.join(', ')}`,
         metadata: {
           userId: user.id,
           userName: cleanName,
@@ -413,6 +418,7 @@ export async function registerTutor(validatedData) {
           phone: cleanMobile,
           email: cleanEmail || '',
           qualification: qual,
+          teachingMode: cleanMode,
           experienceYears: exp,
           subjects,
           areas
@@ -425,6 +431,8 @@ export async function registerTutor(validatedData) {
       tutor: {
         ...user.tutorProfile,
         _id: user.tutorProfile?.id,
+        teachingMode: cleanMode,
+        mode: cleanMode,
         status: 'pending',
         verificationStatus: 'pending'
       },

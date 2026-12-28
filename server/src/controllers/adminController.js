@@ -125,6 +125,7 @@ export async function getDashboardStats(req, res, next) {
         mobileNumber: meta.mobileNumber || meta.phone || '',
         email: meta.email || l.adminEmail || '',
         qualification: meta.qualification || '',
+        teachingMode: meta.teachingMode || meta.mode || '',
         academicClass: meta.academicClass || meta.grade || '',
         subjects: Array.isArray(meta.subjects) ? meta.subjects : [],
         address: meta.address || meta.locality || '',
@@ -548,6 +549,20 @@ export async function getTutors(req, res, next) {
       expectedFeeMonthly: t.feePerMonth || 0,
       shortIntro: t.shortIntro || '',
       teachingMethodology: t.teachingMethodology || '',
+      teachingMode: (() => {
+        const m = String(t.teachingMethodology || '').trim();
+        if (m.startsWith('Teaching Mode:')) return m.replace('Teaching Mode:', '').trim();
+        if (/both/i.test(m)) return 'Both (Offline & Online)';
+        if (/online/i.test(m)) return 'Online Tuition';
+        return 'Offline Home Tuition';
+      })(),
+      mode: (() => {
+        const m = String(t.teachingMethodology || '').trim();
+        if (m.startsWith('Teaching Mode:')) return m.replace('Teaching Mode:', '').trim();
+        if (/both/i.test(m)) return 'Both (Offline & Online)';
+        if (/online/i.test(m)) return 'Online Tuition';
+        return 'Offline Home Tuition';
+      })(),
       teachingObjectives: t.teachingObjectives || '',
       verificationStatus: t.verificationStatus || 'PENDING',
       status: t.verificationStatus || 'PENDING',

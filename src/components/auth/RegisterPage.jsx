@@ -23,6 +23,7 @@ import {
   CheckCircle2,
   PhoneCall,
   Home,
+  Laptop,
   MapPin,
   BookOpen,
   Sparkles,
@@ -66,6 +67,7 @@ export const RegisterPage = ({
     locality: prefill?.area || '',
     grade: prefill?.grade || '',
     experience: '1-3 Years',
+    teachingMode: 'Offline Home Tuition',
     agreeTerms: true
   });
 
@@ -156,6 +158,7 @@ export const RegisterPage = ({
         qualification: formData.qualification?.trim() || 'Graduate Educator',
         experience: formData.experience || '1-3 Years',
         experienceYears,
+        teachingMode: formData.teachingMode || 'Offline Home Tuition',
         subjects: parsedSubjects,
         subject: formData.subjects?.trim() || 'All Subjects',
         city: 'Andhra Pradesh',
@@ -183,6 +186,8 @@ export const RegisterPage = ({
           city: 'Visakhapatnam',
           preferredAreas: parsedAreas,
           experience: formData.experience || '1-3 Years',
+          mode: formData.teachingMode || 'Offline Home Tuition',
+          teachingMode: formData.teachingMode || 'Offline Home Tuition',
           photo: null,
           registrationFee: 0,
           registrationFeePaid: true,
@@ -235,7 +240,8 @@ export const RegisterPage = ({
         role,
         name: formData.name,
         email: formData.email,
-        phone: formData.phone
+        phone: formData.phone,
+        teachingMode: formData.teachingMode || 'Offline Home Tuition'
       });
 
       toast.success(
@@ -404,6 +410,12 @@ export const RegisterPage = ({
               <span style={{ color: 'var(--text-muted)' }}>Account Role:</span>
               <strong style={{ color: 'var(--primary)' }}>{isTutor ? 'Educator / Tutor' : 'Student / Parent'}</strong>
             </div>
+            {isTutor && (
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: 'var(--text-muted)' }}>Teaching Mode:</span>
+                <strong style={{ color: '#0284c7' }}>{registrationSuccessData.teachingMode || 'Offline Home Tuition'}</strong>
+              </div>
+            )}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ color: 'var(--text-muted)' }}>Admin Panel Sync:</span>
               {registrationSuccessData.user?._syncedToDatabase ? (
@@ -848,6 +860,80 @@ export const RegisterPage = ({
                     <option value="3-5 Years">3-5 Years Experience</option>
                     <option value="5+ Years">5+ Years Professional Tutoring</option>
                   </select>
+                </div>
+              </div>
+
+              {/* Teaching Mode Selection: Offline / Online / Both */}
+              <div className="form-group" style={{ marginBottom: '18px' }}>
+                <span
+                  id="registerpage-teaching-mode-label"
+                  className="form-label"
+                  style={{ display: 'block', marginBottom: '8px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}
+                >
+                  Preferred Teaching Mode (Offline / Online) *
+                </span>
+                <div
+                  role="radiogroup"
+                  aria-labelledby="registerpage-teaching-mode-label"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                    gap: '10px'
+                  }}
+                >
+                  {[
+                    { value: 'Offline Home Tuition', label: 'Offline Home Tuition', desc: 'Visit student home', icon: Home },
+                    { value: 'Online Tuition', label: 'Online Tuition', desc: 'Live 1-to-1 online', icon: Laptop },
+                    { value: 'Both (Offline & Online)', label: 'Both Offline & Online', desc: 'Flexible teaching', icon: Sparkles }
+                  ].map((opt) => {
+                    const IconComp = opt.icon;
+                    const isSelected = formData.teachingMode === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => setFormData({ ...formData, teachingMode: opt.value })}
+                        style={{
+                          padding: '11px 12px',
+                          borderRadius: 'var(--radius-md, 10px)',
+                          border: isSelected ? '2px solid var(--accent)' : '1px solid var(--border-color)',
+                          background: isSelected ? 'rgba(242, 140, 40, 0.12)' : 'var(--bg-surface)',
+                          color: 'var(--text-main)',
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '10px',
+                          transition: 'all 0.18s ease',
+                          touchAction: 'manipulation'
+                        }}
+                      >
+                        <div style={{
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: '8px',
+                          background: isSelected ? 'var(--accent)' : 'var(--bg-surface-elevated)',
+                          color: isSelected ? '#ffffff' : 'var(--text-secondary)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0
+                        }}>
+                          <IconComp size={16} />
+                        </div>
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: '0.82rem', fontWeight: 700, lineHeight: 1.25 }}>
+                            {opt.label}
+                          </div>
+                          <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                            {opt.desc}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </>

@@ -253,6 +253,13 @@ export function validateTutorRegistration(body = {}) {
         return m ? Math.min(60, Math.max(0, parseInt(m[0], 10))) : 0;
       })(),
       experience: typeof body.experience === 'string' ? stripHtmlTags(body.experience.trim()).slice(0, 50) : '',
+      teachingMode: (() => {
+        const rawMode = stripHtmlTags(String(body.teachingMode || body.mode || body.preferredMode || 'Offline Home Tuition').trim());
+        const lower = rawMode.toLowerCase();
+        if (lower.includes('both') || (lower.includes('offline') && lower.includes('online'))) return 'Both (Offline & Online)';
+        if (lower.includes('online')) return 'Online Tuition';
+        return 'Offline Home Tuition';
+      })(),
       languagesSpoken: Array.isArray(body.languagesSpoken || body.languages)
         ? (body.languagesSpoken || body.languages).map(l => stripHtmlTags(String(l).trim())).slice(0, 10)
         : ['English', 'Telugu'],

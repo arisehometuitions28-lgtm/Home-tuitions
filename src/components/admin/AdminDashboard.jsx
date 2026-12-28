@@ -693,6 +693,9 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
                           {(login.qualification || login.academicClass) && (
                             <span>🎓 {isTutor ? 'Qualification' : 'Class'}: <strong style={{ color: 'var(--primary)' }}>{login.qualification || login.academicClass}</strong></span>
                           )}
+                          {isTutor && login.teachingMode && (
+                            <span>📡 Mode: <strong style={{ color: '#0284c7' }}>{login.teachingMode}</strong></span>
+                          )}
                         </div>
                       </div>
                     </div>
