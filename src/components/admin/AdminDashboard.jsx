@@ -123,50 +123,91 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
   }).length;
 
   const [statsError, setStatsError] = useState(null);
+  const [dbHealth, setDbHealth] = useState(null);
 
   // Load genuine PostgreSQL persistent database stats from backend API
-  const fetchStats = async () => {
-    if (!backendApi.getToken()) {
-      setIsLoadingStats(false);
-      return;
+  const fetchStats = async (silent = false) => {
+    if (!silent) {
+      setIsLoadingStats(true);
+      backendApi.resetOfflineMode();
     }
-    setIsLoadingStats(true);
-    setStatsError(null);
     try {
-      if (typeof refreshBackendData === 'function') {
+      const token = backendApi.getToken();
+      const [healthRes, statsRes] = await Promise.all([
+        backendApi.checkHealth().catch(() => ({ success: false, offline: true, database: 'disconnected' })),
+        token ? backendApi.getAdminStats() : Promise.resolve(null)
+      ]);
+
+      setDbHealth(healthRes);
+      if (healthRes?.database === 'connected') {
+        backendApi.resetOfflineMode();
+      }
+
+      if (token && typeof refreshBackendData === 'function') {
         refreshBackendData().catch(() => {});
       }
-      const res = await backendApi.getAdminStats();
-      if (res?.success && res?.data) {
-        setBackendStats(res.data);
+
+      if (statsRes?.success && statsRes?.data) {
+        setBackendStats(statsRes.data);
+        setStatsError(null);
+      } else if (!token) {
+        setBackendStats(null);
+        if (healthRes?.hasDatabaseUrl === false || healthRes?.errorCode === 'MISSING_DATABASE_URL') {
+          setStatsError('DATABASE_URL missing in Vercel Environment Variables.');
+        } else if (healthRes?.database === 'connected') {
+          setStatsError('Live DB connected — sign out and log back in as Admin to load live DB stats.');
+        } else if (healthRes?.offline) {
+          setStatsError('Backend server unreachable. Using local session data.');
+        } else {
+          setStatsError('Admin auth token missing — please log in again to sync live DB.');
+        }
       } else {
-        setStatsError('Database stats response unavailable.');
+        setBackendStats(null);
+        if (healthRes?.hasDatabaseUrl === false || healthRes?.errorCode === 'MISSING_DATABASE_URL') {
+          setStatsError('DATABASE_URL missing in Vercel Environment Variables.');
+        } else {
+          setStatsError(statsRes?.message || 'Unable to reach backend database.');
+        }
       }
       setLastRefreshed(new Date());
     } catch (err) {
-      // Graceful local mode: metrics are computed directly from DataContext, while surfacing connection status
       setBackendStats(null);
       setStatsError(err?.message || 'Unable to reach backend database.');
       setLastRefreshed(new Date());
     } finally {
-      setIsLoadingStats(false);
+      if (!silent) {
+        setIsLoadingStats(false);
+      }
     }
   };
 
   useEffect(() => {
-    fetchStats();
-    const interval = setInterval(fetchStats, 15000);
+    fetchStats(false);
+    const interval = setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        fetchStats(true);
+      }
+    }, 5000);
 
     const handleStorage = (e) => {
       if (e.key === 'arise_latest_user_login' || e.key === 'arise_auth_jwt_token') {
-        fetchStats();
+        fetchStats(true);
+      }
+    };
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        fetchStats(true);
       }
     };
     window.addEventListener('storage', handleStorage);
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
 
     return () => {
       clearInterval(interval);
       window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, []);
 
@@ -248,27 +289,38 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0 }}>Admin / Educator Workspace</h1>
             {backendStats ? (
               <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.74rem' }}>
-                <Database size={12} /> Database: Connected & Synchronized
+                <Database size={12} /> Database: Connected & Live{dbHealth?.latencyMs ? ` (${dbHealth.latencyMs}ms)` : ''}
               </span>
             ) : statsError ? (
               <span className="badge badge-warning" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.74rem' }} title={statsError}>
-                <AlertCircle size={12} /> Offline / Auth Sync Needed
+                <AlertCircle size={12} /> {
+                  dbHealth?.hasDatabaseUrl === false || dbHealth?.errorCode === 'MISSING_DATABASE_URL'
+                    ? 'DB Config Needed (DATABASE_URL Missing)'
+                    : dbHealth?.database === 'connected' && !backendApi.getToken()
+                      ? 'DB Online — Re-Login to Sync'
+                      : 'Offline / Auth Sync Needed'
+                }
               </span>
             ) : (
               <span className="badge badge-info" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.74rem' }}>
-                <RefreshCw size={12} /> Connecting to Database...
+                <RefreshCw size={12} className="animate-spin" /> Connecting to Database...
               </span>
             )}
           </div>
           <p className="dashboard-subtitle">
             ARISE HOME TUITIONS • Arise. Learn. Achieve. — Sole administrator central command center for 100% offline home tuition operations.
           </p>
+          {!backendStats && statsError && (
+            <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#b45309', background: '#fef3c7', border: '1px solid #fde68a', padding: '6px 10px', borderRadius: '6px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <AlertCircle size={13} /> {statsError}
+            </div>
+          )}
         </div>
 
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
           <button
             className="btn btn-secondary btn-sm"
-            onClick={fetchStats}
+            onClick={() => fetchStats(false)}
             title="Refresh Database Statistics"
             disabled={isLoadingStats}
             style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
@@ -298,7 +350,7 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
           <BookOpen size={14} color="var(--primary)" /> Enquiries ({m7_newEnquiries + m8_underReviewEnquiries})
         </button>
         <button className="btn btn-secondary btn-sm" onClick={() => onNavigateTab('MATCHING')}>
-          <Sparkles size={14} color="var(--gold-500)" /> Tutor Matching
+          <Sparkles size={14} color="#f59e0b" /> Tutor Matching
         </button>
         <button className="btn btn-secondary btn-sm" onClick={() => onNavigateTab('COORDINATION')}>
           <Clock size={14} color="#06b6d4" /> Coordination ({m9_awaitingResponse + m10_confirmedMatches})

@@ -174,14 +174,40 @@ class BackendApiService {
   // --- Health & Connection Check ---
   async checkHealth() {
     try {
-      this.resetOfflineMode();
-      const res = await this.request('/health', { method: 'GET', forceNetwork: true });
-      this.isOfflineMode = false;
-      return { online: true, data: res, url: this.baseUrl };
+      const controllerSignal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+        ? AbortSignal.timeout(8000)
+        : undefined;
+      const response = await fetch(`${this.baseUrl}/health`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json', 'Bypass-Tunnel-Reminder': 'true' },
+        ...(controllerSignal ? { signal: controllerSignal } : {})
+      });
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        return { online: false, success: false, offline: true, database: 'disconnected', errorCode: 'NON_JSON_RESPONSE', url: this.baseUrl };
+      }
+      const data = await response.json().catch(() => null);
+      if (response.ok && data?.database === 'connected') {
+        this.isOfflineMode = false;
+      }
+      return {
+        ...(data || {}),
+        online: Boolean(response.ok && data?.success),
+        httpStatus: response.status,
+        offline: false,
+        data,
+        url: this.baseUrl
+      };
     } catch (err) {
-      this.isOfflineMode = true;
-      this.lastOfflineCheck = Date.now();
-      return { online: false, error: err.message, url: this.baseUrl };
+      return {
+        online: false,
+        success: false,
+        offline: true,
+        database: 'disconnected',
+        errorCode: 'NETWORK_UNREACHABLE',
+        message: err.message,
+        url: this.baseUrl
+      };
     }
   }
 
@@ -321,16 +347,24 @@ class BackendApiService {
   // --- Admin APIs ---
   async getAdminStats() {
     try {
-      return await this.request('/admin/dashboard/stats', { method: 'GET' });
+      return await this.request('/admin/dashboard/stats', { method: 'GET', forceNetwork: true, timeoutMs: 10000 });
     } catch (err) {
-      return { success: false, offline: true, message: err.message, data: null };
+      return {
+        success: false,
+        offline: Boolean(err.isOffline || !err.status),
+        status: err.status || 503,
+        errorCode: err.data?.errorCode,
+        hasDatabaseUrl: err.data?.hasDatabaseUrl,
+        message: err.message,
+        data: null
+      };
     }
   }
 
   async getAdminStudents(params = {}) {
     try {
       const query = new URLSearchParams(params).toString();
-      return await this.request(`/admin/students${query ? `?${query}` : ''}`, { method: 'GET' });
+      return await this.request(`/admin/students${query ? `?${query}` : ''}`, { method: 'GET', forceNetwork: true });
     } catch (err) {
       return { success: false, offline: true, message: err.message, data: { students: [] } };
     }
@@ -346,7 +380,7 @@ class BackendApiService {
   async getAdminTutors(params = {}) {
     try {
       const query = new URLSearchParams(params).toString();
-      return await this.request(`/admin/tutors${query ? `?${query}` : ''}`, { method: 'GET' });
+      return await this.request(`/admin/tutors${query ? `?${query}` : ''}`, { method: 'GET', forceNetwork: true });
     } catch (err) {
       return { success: false, offline: true, message: err.message, data: { tutors: [] } };
     }

@@ -489,25 +489,36 @@ export const DataProvider = ({ children }) => {
   useEffect(() => {
     refreshBackendData();
 
-    // Auto-poll live database every 15 seconds if administrator is active
+    // Auto-poll live database every 5 seconds while tab is visible for real-time Admin sync
     let interval = null;
     if (currentRole === 'ADMIN') {
       interval = setInterval(() => {
-        refreshBackendData();
-      }, 15000);
+        if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+          refreshBackendData();
+        }
+      }, 5000);
     }
 
-    // Immediately synchronize if any user logs in from another tab in the same browser
+    // Immediately synchronize across tabs or when returning focus to the Admin tab
     const handleStorageChange = (e) => {
       if (e.key === 'arise_latest_user_login' || e.key === 'arise_auth_jwt_token') {
         refreshBackendData();
       }
     };
+    const handleVisibilityOrFocus = () => {
+      if (currentRole === 'ADMIN' && document.visibilityState === 'visible') {
+        refreshBackendData();
+      }
+    };
     window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
 
     return () => {
       if (interval) clearInterval(interval);
       window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, [currentUser, currentRole]);
 
