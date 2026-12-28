@@ -3,6 +3,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "/api?__vercel_path=$1"
+    },
+    {
       "source": "/((?!api(?:/|$)|assets/|sitemap\\.xml|robots\\.txt|sw\\.js|manifest\\.webmanifest).*)",
       "destination": "/index.html"
     }
