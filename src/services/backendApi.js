@@ -123,9 +123,14 @@ class BackendApiService {
     }
 
     try {
+      const timeoutMs = options.timeoutMs || 15000;
+      const signal = options.signal || (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+        ? AbortSignal.timeout(timeoutMs)
+        : undefined);
       const response = await fetch(url, {
         ...options,
-        headers
+        headers,
+        ...(signal ? { signal } : {})
       });
 
       const contentType = response.headers.get('content-type') || '';

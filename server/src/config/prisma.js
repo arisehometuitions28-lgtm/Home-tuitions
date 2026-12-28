@@ -10,10 +10,10 @@ export function getPrismaClient() {
     if (dbUrl && dbUrl.startsWith('postgres')) {
       const sep = dbUrl.includes('?') ? '&' : '?';
       if (!dbUrl.includes('pool_timeout=')) {
-        dbUrl += `${sep}pool_timeout=30`;
+        dbUrl += `${sep}pool_timeout=15`;
       }
       if (!dbUrl.includes('connect_timeout=')) {
-        dbUrl += `&connect_timeout=15`;
+        dbUrl += `&connect_timeout=10`;
       }
       if (dbUrl.includes('-pooler.') && !dbUrl.includes('pgbouncer=')) {
         dbUrl += `&pgbouncer=true`;
@@ -56,7 +56,7 @@ export async function connectPrisma(maxRetries = 3) {
       const isTransient = error.code === 'P1001' || error.code === 'P1002' || /can't reach database/i.test(error.message || '');
       if (isTransient && attempt < maxRetries) {
         console.warn(`[Prisma PostgreSQL] Database cold-start/retry (${attempt}/${maxRetries})...`);
-        await new Promise((r) => setTimeout(r, 1500));
+        await new Promise((r) => setTimeout(r, 400));
         continue;
       }
       console.error('[Prisma PostgreSQL Error] Could not connect to PostgreSQL:', error.message);

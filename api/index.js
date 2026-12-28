@@ -1,32 +1,17 @@
 import app from '../server/src/app.js';
-import { connectPrisma } from '../server/src/config/prisma.js';
-import { ensureAdminAccount } from '../server/src/services/authService.js';
-
-let initPromise = null;
-
-async function ensureBackendInitialized() {
-  if (!initPromise) {
-    initPromise = (async () => {
-      await connectPrisma(3);
-      await ensureAdminAccount().catch((err) => {
-        console.warn('[Vercel API] ensureAdminAccount notice:', err.message);
-      });
-    })().catch((err) => {
-      initPromise = null;
-      throw err;
-    });
-  }
-  return initPromise;
-}
+import { env } from '../server/src/config/env.js';
 
 export default async function handler(req, res) {
-  try {
-    await ensureBackendInitialized();
-  } catch (err) {
-    console.error('[Vercel API] Database initialization failed:', err.message);
+  const hasDatabaseUrl = Boolean(process.env.DATABASE_URL || env.DATABASE_URL);
+  const isHealthCheck = (req.url || '').startsWith('/api/health');
+
+  if (!hasDatabaseUrl && !isHealthCheck) {
     return res.status(503).json({
       success: false,
-      message: 'Backend database is temporarily unavailable. Please try again in a few seconds.'
+      database: 'disconnected',
+      hasDatabaseUrl: false,
+      errorCode: 'MISSING_DATABASE_URL',
+      message: 'DATABASE_URL environment variable is missing in Vercel Project Settings.'
     });
   }
 

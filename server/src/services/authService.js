@@ -140,7 +140,7 @@ export async function registerStudent(validatedData) {
         academicClass: grade,
         subjects: subjs,
         userRemarks: `New Student registered on website/mobile. Email: ${cleanEmail || 'N/A'}, Class: ${grade}, Address: ${fullAddress || locality}. Please review in Admin Panel.`
-      }).catch((tgErr) => console.warn('[Telegram Alert Warning]', tgErr.message));
+      }, { maxAttempts: 1, timeoutMs: 3500 }).catch((tgErr) => console.warn('[Telegram Alert Warning]', tgErr.message));
     } catch (_) {}
 
     // Record student registration in PostgreSQL AdminAuditLog
@@ -382,7 +382,7 @@ export async function registerTutor(validatedData) {
         academicClass: qual,
         subjects: subjects,
         userRemarks: `New Tutor registered on website/mobile. Email: ${cleanEmail || 'N/A'}, Qualification: ${qual}, Experience: ${exp} yrs, Subjects: ${subjects.join(', ')}. Please review in Admin Portal.`
-      }).catch((tgErr) => console.warn('[Telegram Alert Warning]', tgErr.message));
+      }, { maxAttempts: 1, timeoutMs: 3500 }).catch((tgErr) => console.warn('[Telegram Alert Warning]', tgErr.message));
     } catch (_) {}
 
     const safeUser = toSafeUser(user);

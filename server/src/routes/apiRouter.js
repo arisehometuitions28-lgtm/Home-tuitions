@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { prisma } from '../config/prisma.js';
+import { env } from '../config/env.js';
 import { requireDatabase } from '../middleware/dbCheck.js';
 import authRoutes from './authRoutes.js';
 import studentRoutes from './studentRoutes.js';
@@ -31,14 +33,34 @@ apiRouter.get('/', (req, res) => {
   });
 });
 
-// Health check endpoint (always permitted)
-apiRouter.get('/health', (req, res) => {
-  res.status(200).json({
-    status: 'ok',
-    service: 'ARISE HOME TUITIONS API',
-    tagline: 'Arise. Learn. Achieve.',
-    timestamp: new Date().toISOString()
-  });
+// Health check endpoint (verifies live PostgreSQL query connectivity)
+apiRouter.get('/health', async (req, res) => {
+  const startedAt = Date.now();
+  const hasDatabaseUrl = Boolean(process.env.DATABASE_URL || env.DATABASE_URL);
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    return res.status(200).json({
+      status: 'ok',
+      success: true,
+      database: 'connected',
+      hasDatabaseUrl,
+      latencyMs: Date.now() - startedAt,
+      service: 'ARISE HOME TUITIONS API',
+      tagline: 'Arise. Learn. Achieve.',
+      timestamp: new Date().toISOString()
+    });
+  } catch (err) {
+    return res.status(503).json({
+      status: 'error',
+      success: false,
+      database: 'disconnected',
+      hasDatabaseUrl,
+      errorCode: err.code || err.name || 'DB_PING_FAILED',
+      latencyMs: Date.now() - startedAt,
+      service: 'ARISE HOME TUITIONS API',
+      timestamp: new Date().toISOString()
+    });
+  }
 });
 
 // Direct Telegram Enquiry Dispatch Endpoint
