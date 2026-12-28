@@ -1,5 +1,7 @@
 // Arise Tutor — AI Provider Abstraction Layer (Phase 6)
-// Defines the common AIProvider interface with MockProvider and OpenAICompatibleProvider implementations
+// Defines the common AIProvider interface with BackendAIProvider, MockProvider, and OpenAICompatibleProvider
+
+import { getApiBaseUrl } from '../backendApi.js';
 
 /**
  * Base AI Provider interface
@@ -408,6 +410,65 @@ export class OpenAICompatibleProvider extends AIProvider {
 }
 
 /**
+ * BackendAIProvider — Connects to /api/ai/chat (Neon AI Gateway / Gemini / OpenAI / Built-in Arise AI)
+ * with graceful fallback to MockProvider when offline.
+ */
+export class BackendAIProvider extends AIProvider {
+  constructor(config = {}) {
+    super(config);
+    this.name = 'AriseBackendAIProvider';
+    this.fallback = new MockProvider(config);
+  }
+
+  async generateText({ prompt, systemPrompt = '', streamCallback, mode = 'EXPLAIN', language = 'en', subject = '' }) {
+    try {
+      const apiBase = getApiBaseUrl();
+      const signal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+        ? AbortSignal.timeout(10000)
+        : undefined;
+      const response = await fetch(`${apiBase}/ai/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: prompt,
+          systemPrompt,
+          mode,
+          language,
+          subject
+        }),
+        ...(signal ? { signal } : {})
+      });
+      const json = await response.json().catch(() => null);
+      if (response.ok && json?.success && json?.data?.reply) {
+        const textResponse = json.data.reply;
+        if (typeof streamCallback === 'function') {
+          streamCallback({ token: textResponse, accumulated: textResponse });
+        }
+        return {
+          text: textResponse,
+          model: json.data.model || 'arise-edu-v1',
+          usage: {
+            promptTokens: Math.round(prompt.length / 4),
+            completionTokens: Math.round(textResponse.length / 4),
+            totalTokens: Math.round((prompt.length + textResponse.length) / 4)
+          }
+        };
+      }
+    } catch {
+      // Fallback cleanly to built-in MockProvider
+    }
+    return this.fallback.generateText({ prompt, systemPrompt, streamCallback, mode, language });
+  }
+
+  async generateStructuredOutput(params) { return this.fallback.generateStructuredOutput(params); }
+  async generateQuiz(params) { return this.fallback.generateQuiz(params); }
+  async generateFlashcards(params) { return this.fallback.generateFlashcards(params); }
+  async generateSummary(params) { return this.fallback.generateSummary(params); }
+  async moderateContent(params) { return this.fallback.moderateContent(params); }
+  async createEmbedding(params) { return this.fallback.createEmbedding(params); }
+}
+
+/**
  * AI Provider Factory
  */
 export function createAIProvider(config = {}) {
@@ -420,6 +481,6 @@ export function createAIProvider(config = {}) {
     }
   }
 
-  // Otherwise return MockProvider for development
-  return new MockProvider(config);
+  // Use BackendAIProvider (live /api/ai/chat with graceful offline MockProvider fallback)
+  return new BackendAIProvider(config);
 }

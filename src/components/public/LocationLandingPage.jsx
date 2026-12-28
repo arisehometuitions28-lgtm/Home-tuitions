@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Navbar } from '../common/Navbar';
 import { Footer } from '../common/Footer';
+import { FloatingEdgeConnect } from '../common/FloatingEdgeConnect';
 import { BookDemoModal } from './BookDemoModal';
 import { SEO_LOCATION_PAGES } from '../../data/seoLocations';
 import { INITIAL_AREAS } from '../../data/locationData';
@@ -454,6 +455,12 @@ export const LocationLandingPage = ({
                 ? 'Vizianagaram'
                 : 'Andhra Pradesh'
         }}
+      />
+
+      <FloatingEdgeConnect
+        onBookDemo={() => setIsDemoOpen(true)}
+        onRegisterStudent={() => onOpenRegister?.('STUDENT')}
+        onRegisterTutor={() => onOpenRegister?.('TUTOR')}
       />
     </div>
   );

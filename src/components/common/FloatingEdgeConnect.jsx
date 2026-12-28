@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { PhoneCall, X, ArrowRight, GraduationCap, Briefcase } from 'lucide-react';
+import { PhoneCall, X, ArrowRight, GraduationCap, Briefcase, Sparkles } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { AriseAIAssistant } from './AriseAIAssistant';
 import { useTheme } from '../../context/ThemeContext';
 
 const COORDINATOR_PHONE = '7569202426';
@@ -13,9 +14,9 @@ const ARISE_WHATSAPP_NUMBER = '916300522644';
  * - WhatsApp button builds an instant pre-filled "Hi Arise Home Tuitions..." message
  *   tailored for Student/Parent (Class & Area) or Tutor (Qualification, Experience & Subjects).
  */
-export const FloatingEdgeConnect = () => {
+export const FloatingEdgeConnect = ({ onBookDemo, onRegisterStudent, onRegisterTutor }) => {
   const { isDark } = useTheme();
-  const [activePanel, setActivePanel] = useState(null); // null | 'CALL' | 'WHATSAPP'
+  const [activePanel, setActivePanel] = useState(null); // null | 'CALL' | 'WHATSAPP' | 'AI'
   const [waRole, setWaRole] = useState('STUDENT'); // 'STUDENT' | 'TUTOR'
   const [studentClass, setStudentClass] = useState('');
   const [studentArea, setStudentArea] = useState('');
@@ -66,6 +67,15 @@ export const FloatingEdgeConnect = () => {
       }}
     >
       {/* Floating Popover Panel */}
+      {activePanel === 'AI' && (
+        <AriseAIAssistant
+          onClose={() => setActivePanel(null)}
+          onBookDemo={() => { setActivePanel(null); onBookDemo?.(); }}
+          onRegisterStudent={() => { setActivePanel(null); onRegisterStudent?.(); }}
+          onRegisterTutor={() => { setActivePanel(null); onRegisterTutor?.(); }}
+        />
+      )}
+
       {activePanel === 'CALL' && (
         <div
           role="dialog"
@@ -406,7 +416,32 @@ export const FloatingEdgeConnect = () => {
         </div>
       )}
 
-      {/* Right-Edge Stacked Floating WhatsApp & Call Symbols */}
+      {/* Right-Edge Stacked Floating Arise AI, WhatsApp & Call Symbols */}
+      <button
+        type="button"
+        onClick={() => setActivePanel(prev => (prev === 'AI' ? null : 'AI'))}
+        aria-label="Open Arise AI Assistant"
+        title="Ask Arise AI Assistant"
+        style={{
+          width: '50px',
+          height: '50px',
+          borderRadius: '50%',
+          border: '2px solid #FFFFFF',
+          background: 'linear-gradient(135deg, #4f46e5 0%, #0284c7 100%)',
+          color: '#FFFFFF',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          boxShadow: '0 8px 22px rgba(79, 70, 229, 0.45)',
+          gap: '1px'
+        }}
+      >
+        <Sparkles size={18} color="#fde047" />
+        <span style={{ fontSize: '0.58rem', fontWeight: 900, letterSpacing: '0.03em', lineHeight: 1 }}>AI</span>
+      </button>
+
       <button
         type="button"
         onClick={() => setActivePanel(prev => (prev === 'WHATSAPP' ? null : 'WHATSAPP'))}

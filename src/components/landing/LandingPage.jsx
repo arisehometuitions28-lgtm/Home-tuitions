@@ -164,8 +164,12 @@ export const LandingPage = ({
         prefill={demoPrefill}
       />
 
-      {/* RIGHT-EDGE FLOATING PHONE (COORDINATOR + TUITION) & WHATSAPP QUICK CONNECT */}
-      <FloatingEdgeConnect />
+      {/* RIGHT-EDGE FLOATING ARISE AI, PHONE & WHATSAPP QUICK CONNECT */}
+      <FloatingEdgeConnect
+        onBookDemo={() => openBookDemo()}
+        onRegisterStudent={() => onOpenRegister?.('STUDENT')}
+        onRegisterTutor={() => onOpenRegister?.('TUTOR')}
+      />
     </div>
   );
 };

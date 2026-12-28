@@ -8,6 +8,7 @@ import tutorRoutes from './tutorRoutes.js';
 import publicRoutes from './publicRoutes.js';
 import enquiryRoutes from './enquiryRoutes.js';
 import adminRoutes from './adminRoutes.js';
+import aiRoutes from './aiRoutes.js';
 import { sendTelegramNotification } from '../services/telegramService.js';
 
 const apiRouter = Router();
@@ -72,6 +73,9 @@ apiRouter.post('/telegram-enquiry', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// Direct AI Assistant & Academic Doubt Solver (fast, works even before DB cold-start)
+apiRouter.use('/ai', aiRoutes);
 
 // Enforce active persistence for all business routes (returns 503 if DB is offline)
 apiRouter.use(requireDatabase);
