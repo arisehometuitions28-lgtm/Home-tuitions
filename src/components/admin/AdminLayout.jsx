@@ -688,9 +688,9 @@ export const AdminLayout = ({
                               <button
                                 className="btn btn-secondary btn-sm"
                                 onClick={() => {
-                                  backendApi.verifyStudent(student.id || student._id, 'inactive').catch(err => console.warn(err.message));
+                                  backendApi.verifyStudent(student.id || student._id, 'suspended').catch(err => console.warn(err.message));
                                   updateStudentStatus(student.id, 'SUSPENDED');
-                                  toast.warning(`Suspended account for ${student.name}`);
+                                  toast.warning(`Suspended & removed ${student.name} from database`);
                                 }}
                                 title="Suspend Account"
                               >
@@ -775,9 +775,9 @@ export const AdminLayout = ({
                           <button
                             className="btn btn-secondary btn-sm"
                             onClick={() => {
-                              backendApi.verifyStudent(student.id || student._id, 'inactive').catch(err => console.warn(err.message));
+                              backendApi.verifyStudent(student.id || student._id, 'suspended').catch(err => console.warn(err.message));
                               updateStudentStatus(student.id, 'SUSPENDED');
-                              toast.warning(`Suspended ${student.name}`);
+                              toast.warning(`Suspended & removed ${student.name} from database`);
                             }}
                             style={{ fontSize: '0.76rem', color: '#ef4444' }}
                           >
@@ -955,7 +955,7 @@ export const AdminLayout = ({
                             onClick={() => {
                               backendApi.suspendTutor(tutor.id || tutor._id, 'Suspended by admin review.').catch(err => console.warn(err.message));
                               updateTutorVerification(tutor.id, 'SUSPENDED');
-                              toast.warning(`Suspended ${tutor.fullName}`);
+                              toast.warning(`Suspended & removed ${tutor.fullName} from database`);
                             }}
                           >
                             Suspend
@@ -2344,9 +2344,10 @@ export const AdminLayout = ({
               <button
                 className="btn btn-danger"
                 onClick={() => {
+                  backendApi.verifyStudent(selectedStudent.id || selectedStudent._id, 'suspended').catch(err => console.warn(err.message));
                   updateStudentStatus(selectedStudent.id, 'SUSPENDED');
-                  setSelectedStudent(prev => ({ ...prev, status: 'SUSPENDED' }));
-                  toast.warning(`Suspended ${selectedStudent.name}`);
+                  setSelectedStudent(null);
+                  toast.warning(`Suspended & removed ${selectedStudent.name} from database`);
                 }}
               >
                 Suspend Account

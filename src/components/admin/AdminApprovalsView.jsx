@@ -56,17 +56,32 @@ export const AdminApprovalsView = () => {
   const [isPurging, setIsPurging] = useState(false);
   const [loadError, setLoadError] = useState(null);
 
-  // Merge real database tutors with local tutors seamlessly
-  const allTutors = [
-    ...dbTutors,
-    ...tutors.filter(t => !dbTutors.some(d => d.id === t.id || d._id === t.id || (d.email && d.email === t.email)))
-  ];
+  // Merge real database tutors with local tutors cleanly (deduplicated by id, phone & email; excludes SUSPENDED)
+  const dedupeList = (list) => {
+    const seenIds = new Set();
+    const seenPhones = new Set();
+    const seenEmails = new Set();
+    return (list || []).filter((item) => {
+      if (!item) return false;
+      const st = String(item.verificationStatus || item.status || '').toUpperCase();
+      if (st === 'SUSPENDED') return false;
+      const itemId = item._id || item.id;
+      const phone = String(item.phone || item.mobileNumber || item.contactNumber || '').replace(/\D/g, '').slice(-10);
+      const email = String(item.email || '').toLowerCase().trim();
+      if (itemId && seenIds.has(itemId)) return false;
+      if (phone && seenPhones.has(phone)) return false;
+      if (email && seenEmails.has(email)) return false;
+      if (itemId) seenIds.add(itemId);
+      if (phone) seenPhones.add(phone);
+      if (email) seenEmails.add(email);
+      return true;
+    });
+  };
 
-  // Merge real database students with local students seamlessly
-  const allStudents = [
-    ...dbStudents,
-    ...students.filter(s => !dbStudents.some(d => d.id === s.id || d._id === s.id || (d.email && d.email === s.email)))
-  ];
+  const allTutors = dedupeList([...dbTutors, ...tutors]);
+
+  // Merge real database students with local students cleanly (deduplicated by id, phone & email; excludes SUSPENDED)
+  const allStudents = dedupeList([...dbStudents, ...students]);
 
   // Classification helpers ensuring instant tab transitions upon Verification
   const isTutorVerified = (t) => {
@@ -190,7 +205,7 @@ export const AdminApprovalsView = () => {
         } else if (type === 'SUSPEND') {
           try { await backendApi.suspendTutor(tutorId, note || 'Suspended by admin.'); } catch (_) {}
           suspendTutor(item.id, note || 'Suspended by administrative review.');
-          toast.warn(`Suspended tutor ${item.fullName}. Profile hidden from public directory.`);
+          toast.warn(`Suspended & permanently removed ${item.fullName} from the database.`);
         } else if (type === 'DEACTIVATE') {
           deactivateTutor(item.id);
           toast.info(`Deactivated tutor ${item.fullName}.`);

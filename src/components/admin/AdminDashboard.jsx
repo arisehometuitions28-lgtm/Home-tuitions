@@ -276,7 +276,16 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
             };
           }));
 
-  const recentLoginsList = (rawLoginsList || []).filter(Boolean);
+  const seenRecentKeys = new Set();
+  const recentLoginsList = (rawLoginsList || []).filter((item) => {
+    if (!item) return false;
+    const phone = String(item.mobileNumber || '').replace(/\D/g, '').slice(-10);
+    const email = String(item.email || item.adminEmail || '').toLowerCase().trim();
+    const key = `${item.action || item.role || 'LOGIN'}:${phone || email || item.userName || item.id}`;
+    if (seenRecentKeys.has(key)) return false;
+    seenRecentKeys.add(key);
+    return true;
+  });
   const studentLoginsCount = backendStats?.studentLoginsTotal ?? recentLoginsList.filter(l => l && (l.role === 'STUDENT' || l.action === 'STUDENT_LOGIN')).length;
   const tutorLoginsCount = backendStats?.tutorLoginsTotal ?? recentLoginsList.filter(l => l && (l.role === 'TUTOR' || l.action === 'TUTOR_LOGIN')).length;
 

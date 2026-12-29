@@ -108,14 +108,21 @@ export async function getDashboardStats(req, res, next) {
       if (g.action === 'TUTOR_LOGIN') tutorLoginsTotal += g._count._all;
     }
 
-    const formattedRecentLogins = (recentLogins || []).map((l) => {
+    const dedupedRecentLogins = [];
+    const seenLoginKeys = new Set();
+    for (const l of recentLogins || []) {
       let meta = {};
       try {
         meta = typeof l.metadata === 'string' ? JSON.parse(l.metadata || '{}') : (l.metadata || {});
       } catch (_) {}
       const role = l.action.includes('TUTOR') ? 'TUTOR' : (l.action.includes('STUDENT') ? 'STUDENT' : 'ADMIN');
       const summaryText = l.details || '';
-      return {
+      const normPhone = String(meta.mobileNumber || meta.phone || '').replace(/\D/g, '').slice(-10);
+      const normEmail = String(meta.email || l.adminEmail || '').toLowerCase().trim();
+      const dedupeKey = `${l.action}:${normPhone || normEmail || l.targetId || l.id}`;
+      if (seenLoginKeys.has(dedupeKey)) continue;
+      seenLoginKeys.add(dedupeKey);
+      dedupedRecentLogins.push({
         id: l.id,
         action: l.action,
         role: role,
@@ -132,8 +139,9 @@ export async function getDashboardStats(req, res, next) {
         details: summaryText,
         safeSummary: summaryText,
         timestamp: l.timestamp
-      };
-    });
+      });
+    }
+    const formattedRecentLogins = dedupedRecentLogins;
 
     return res.status(200).json({
       success: true,
@@ -277,7 +285,7 @@ export async function getStudents(req, res, next) {
       }
     }
 
-    const formattedStudents = students.map((s) => ({
+    const rawFormattedStudents = students.map((s) => ({
       _id: s.id,
       id: s.id,
       userId: s.userId,
@@ -311,14 +319,26 @@ export async function getStudents(req, res, next) {
       assignmentsCount: s.assignments?.length || 0
     }));
 
+    const seenStudentKeys = new Set();
+    const formattedStudents = rawFormattedStudents.filter((s) => {
+      if (s.verificationStatus === 'SUSPENDED' || s.userStatus === 'SUSPENDED') return false;
+      const phoneKey = String(s.phone || '').replace(/\D/g, '').slice(-10);
+      const emailKey = String(s.email || '').toLowerCase().trim();
+      if (phoneKey && seenStudentKeys.has(`p:${phoneKey}`)) return false;
+      if (emailKey && seenStudentKeys.has(`e:${emailKey}`)) return false;
+      if (phoneKey) seenStudentKeys.add(`p:${phoneKey}`);
+      if (emailKey) seenStudentKeys.add(`e:${emailKey}`);
+      return true;
+    });
+
     return res.status(200).json({
       success: true,
       data: {
         students: formattedStudents,
-        total,
+        total: formattedStudents.length,
         page: pageNum,
         limit: limitNum,
-        totalPages: Math.ceil(total / limitNum) || 1
+        totalPages: Math.ceil(formattedStudents.length / limitNum) || 1
       }
     });
   } catch (error) {
@@ -353,6 +373,36 @@ export async function verifyStudent(req, res, next) {
     if (['VERIFIED', 'APPROVED', 'ACTIVE'].includes(s)) newVerification = 'APPROVED';
     else if (['REJECTED'].includes(s)) newVerification = 'REJECTED';
     else if (['SUSPENDED', 'INACTIVE'].includes(s)) newVerification = 'SUSPENDED';
+
+    // Automatically remove suspended student & credentials permanently from database
+    if (newVerification === 'SUSPENDED') {
+      const studentName = student.studentName;
+      const userId = student.userId;
+      await prisma.payment.deleteMany({ where: { studentId: student.id } }).catch(() => null);
+      await prisma.tutorAssignment.deleteMany({ where: { studentId: student.id } }).catch(() => null);
+      await prisma.tuitionRequest.deleteMany({ where: { studentId: student.id } }).catch(() => null);
+      await prisma.studentProfile.delete({ where: { id: student.id } });
+      if (userId) {
+        await prisma.adminAuditLog.deleteMany({ where: { adminId: userId } }).catch(() => null);
+        await prisma.user.delete({ where: { id: userId } }).catch(() => null);
+      }
+
+      await recordAuditLog({
+        adminId: req.user?.id || req.user?._id,
+        adminEmail: req.user?.email || 'admin@arisehometuitions.com',
+        action: 'STUDENT_SUSPENDED_REMOVED',
+        targetModel: 'StudentProfile',
+        targetId: student.id,
+        safeSummary: `Suspended and permanently removed student ${studentName} from database.`
+      });
+
+      return res.status(200).json({
+        success: true,
+        deleted: true,
+        message: `Student ${studentName} suspended and removed from the database.`,
+        data: { id: student.id, deleted: true }
+      });
+    }
 
     const updated = await prisma.studentProfile.update({
       where: { id: student.id },
@@ -525,7 +575,7 @@ export async function getTutors(req, res, next) {
       } catch (_) {}
     }
 
-    const formattedTutors = (tutors || []).map((t) => ({
+    const rawFormattedTutors = (tutors || []).map((t) => ({
       _id: t.id,
       id: t.id,
       userId: t.userId,
@@ -566,6 +616,7 @@ export async function getTutors(req, res, next) {
       teachingObjectives: t.teachingObjectives || '',
       verificationStatus: t.verificationStatus || 'PENDING',
       status: t.verificationStatus || 'PENDING',
+      userStatus: t.user?.status || 'PENDING',
       isActive: t.isActive,
       adminNotes: t.adminNotes || '',
       lastLogin: tutorLastLoginMap[t.userId] || null,
@@ -586,14 +637,26 @@ export async function getTutors(req, res, next) {
       assignmentsCount: t.assignments?.length || 0
     }));
 
+    const seenTutorKeys = new Set();
+    const formattedTutors = rawFormattedTutors.filter((t) => {
+      if (t.verificationStatus === 'SUSPENDED' || t.userStatus === 'SUSPENDED') return false;
+      const phoneKey = String(t.phone || '').replace(/\D/g, '').slice(-10);
+      const emailKey = String(t.email || '').toLowerCase().trim();
+      if (phoneKey && seenTutorKeys.has(`p:${phoneKey}`)) return false;
+      if (emailKey && seenTutorKeys.has(`e:${emailKey}`)) return false;
+      if (phoneKey) seenTutorKeys.add(`p:${phoneKey}`);
+      if (emailKey) seenTutorKeys.add(`e:${emailKey}`);
+      return true;
+    });
+
     return res.status(200).json({
       success: true,
       data: {
         tutors: formattedTutors,
-        total: total || formattedTutors.length,
+        total: formattedTutors.length,
         page: pageNum,
         limit: limitNum,
-        totalPages: Math.ceil((total || formattedTutors.length) / limitNum) || 1
+        totalPages: Math.ceil(formattedTutors.length / limitNum) || 1
       }
     });
   } catch (error) {
@@ -900,35 +963,33 @@ export async function suspendTutor(req, res, next) {
       return res.status(404).json({ success: false, message: 'Tutor profile not found.' });
     }
 
-    const updated = await prisma.tutorProfile.update({
-      where: { id: tutor.id },
-      data: {
-        verificationStatus: 'SUSPENDED',
-        isActive: false,
-        adminNotes: reason ? `Suspended: ${reason}` : 'Suspended by admin review.'
-      }
-    });
+    const fullName = tutor.fullName;
+    const userId = tutor.userId;
 
-    if (tutor.userId) {
-      await prisma.user.update({
-        where: { id: tutor.userId },
-        data: { status: 'SUSPENDED' }
-      });
+    // Automatically remove suspended tutor profile, applications, assignments & user credentials from database
+    await prisma.tutorAssignment.deleteMany({ where: { tutorId: tutor.id } }).catch(() => null);
+    await prisma.tutorApplication.deleteMany({ where: { tutorId: tutor.id } }).catch(() => null);
+    await prisma.tutorProfile.delete({ where: { id: tutor.id } });
+
+    if (userId) {
+      await prisma.adminAuditLog.deleteMany({ where: { adminId: userId } }).catch(() => null);
+      await prisma.user.delete({ where: { id: userId } }).catch(() => null);
     }
 
     await recordAuditLog({
       adminId: req.user?.id || req.user?._id,
       adminEmail: req.user?.email || 'admin@arisehometuitions.com',
-      action: 'TUTOR_SUSPENDED',
+      action: 'TUTOR_SUSPENDED_REMOVED',
       targetModel: 'TutorProfile',
       targetId: tutor.id,
-      safeSummary: `Suspended tutor ${tutor.fullName}. Reason: ${reason || 'Administrative review'}`
+      safeSummary: `Suspended & permanently removed tutor ${fullName} from database. Reason: ${reason || 'Administrative review'}`
     });
 
     return res.status(200).json({
       success: true,
-      message: `Tutor ${tutor.fullName} suspended successfully.`,
-      data: updated
+      deleted: true,
+      message: `Tutor ${fullName} suspended and automatically removed from database.`,
+      data: { id: tutor.id, deleted: true }
     });
   } catch (error) {
     return next(error);

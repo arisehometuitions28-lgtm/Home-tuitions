@@ -114,20 +114,28 @@ export async function createEnquiry(userData, enquiryPayload) {
   const city = enquiryPayload.city || 'Visakhapatnam';
   const uniqueId = generateEnquiryId();
 
-  // Handle accidental double-click submissions safely within 15 seconds
-  const recentDuplicate = await prisma.tuitionEnquiry.findFirst({
+  // Deduplicate open/identical enquiries with same phone, student name, and grade
+  const existingDuplicate = await prisma.tuitionEnquiry.findFirst({
     where: {
       contactNumber: contactPhone,
-      studentName,
+      studentName: { equals: studentName, mode: 'insensitive' },
       classGrade,
-      createdAt: {
-        gte: new Date(Date.now() - 15 * 1000)
-      }
-    }
+      status: { in: ['NEW', 'IN_REVIEW'] }
+    },
+    orderBy: { createdAt: 'desc' }
   }).catch(() => null);
 
-  if (recentDuplicate) {
-    return recentDuplicate;
+  if (existingDuplicate) {
+    const updatedDup = await prisma.tuitionEnquiry.update({
+      where: { id: existingDuplicate.id },
+      data: {
+        city,
+        subjects,
+        userRemarks: remarks || existingDuplicate.userRemarks,
+        updatedAt: new Date()
+      }
+    }).catch(() => existingDuplicate);
+    return updatedDup;
   }
 
   // Create Enquiry in PostgreSQL

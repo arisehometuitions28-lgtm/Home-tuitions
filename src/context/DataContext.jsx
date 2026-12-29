@@ -154,6 +154,36 @@ export const DataProvider = ({ children }) => {
 
   const SYNC_QUEUE_KEY = 'arise_pending_backend_sync_queue';
 
+  // Helper to strip suspended entries & duplicate copies sharing phone/email/id
+  const removeLocalRecordCopies = (predicate) => {
+    try {
+      const creds = JSON.parse(localStorage.getItem('arisetutor_registered_credentials') || '[]');
+      const nextCreds = creds.filter((c) => !predicate(c));
+      localStorage.setItem('arisetutor_registered_credentials', JSON.stringify(nextCreds));
+    } catch (_) {}
+  };
+
+  const dedupeByIdentity = (items = []) => {
+    const seenIds = new Set();
+    const seenPhones = new Set();
+    const seenEmails = new Set();
+    return (items || []).filter((item) => {
+      if (!item) return false;
+      const st = String(item.verificationStatus || item.status || '').toUpperCase();
+      if (st === 'SUSPENDED') return false;
+      const itemId = item.id || item._id;
+      const phone = String(item.phone || item.mobileNumber || item.contactNumber || '').replace(/\D/g, '').slice(-10);
+      const email = String(item.email || '').toLowerCase().trim();
+      if (itemId && seenIds.has(itemId)) return false;
+      if (phone && seenPhones.has(phone)) return false;
+      if (email && seenEmails.has(email)) return false;
+      if (itemId) seenIds.add(itemId);
+      if (phone) seenPhones.add(phone);
+      if (email) seenEmails.add(email);
+      return true;
+    });
+  };
+
   const enqueuePendingSync = (type, payload) => {
     try {
       const existing = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]');
@@ -621,6 +651,32 @@ export const DataProvider = ({ children }) => {
   // 2. Student Actions
   const updateStudentStatus = (studentId, newStatus) => {
     const isApproved = newStatus === 'APPROVED' || newStatus === 'ACTIVE' || newStatus === 'VERIFIED';
+    const isSuspended = newStatus === 'SUSPENDED';
+
+    if (isSuspended) {
+      const targetStudent = (data.students || []).find(s => s.id === studentId || s._id === studentId);
+      const targetPhone = String(targetStudent?.phone || targetStudent?.mobileNumber || '').replace(/\D/g, '').slice(-10);
+      const targetEmail = String(targetStudent?.email || '').toLowerCase().trim();
+      setData(prev => ({
+        ...prev,
+        students: (prev.students || []).filter(s =>
+          s.id !== studentId &&
+          s._id !== studentId &&
+          (!targetPhone || String(s.phone || s.mobileNumber || '').replace(/\D/g, '').slice(-10) !== targetPhone) &&
+          (!targetEmail || String(s.email || '').toLowerCase().trim() !== targetEmail)
+        )
+      }));
+      removeLocalRecordCopies((c) => {
+        const cp = String(c.mobileNumber || c.identifier || '').replace(/\D/g, '').slice(-10);
+        const ce = String(c.email || '').toLowerCase().trim();
+        return (targetPhone && cp === targetPhone) || (targetEmail && ce === targetEmail);
+      });
+      logActivity('Admin', `Suspended & removed student from database`, `Student ID: ${studentId}`);
+      backendApi.verifyStudent(studentId, 'suspended')
+        .then(() => refreshBackendData())
+        .catch(() => null);
+      return;
+    }
     
     // If student is approved, dispatch automated SMS and Email confirmation to their registered mobile number
     if (isApproved) {
@@ -686,8 +742,8 @@ export const DataProvider = ({ children }) => {
 
     setData(prev => ({
       ...prev,
-      students: [newStudent, ...prev.students],
-      subscriptions: [newSub, ...prev.subscriptions]
+      students: dedupeByIdentity([newStudent, ...(prev.students || [])]),
+      subscriptions: [newSub, ...(prev.subscriptions || []).filter(s => s.userId !== newId)]
     }));
 
     sendNotification({
@@ -756,10 +812,35 @@ export const DataProvider = ({ children }) => {
     const isApproved = status === 'VERIFIED' || status === 'APPROVED';
     const isSuspended = status === 'SUSPENDED';
     const isRejected = status === 'REJECTED';
+    const targetTutor = (data.tutors || []).find(t => t.id === tutorId || t._id === tutorId || t.userId === tutorId || (t.email && t.email.toLowerCase() === String(tutorId).toLowerCase()) || (t.phone && t.phone === String(tutorId)));
+
+    if (isSuspended) {
+      const targetPhone = String(targetTutor?.phone || targetTutor?.mobileNumber || '').replace(/\D/g, '').slice(-10);
+      const targetEmail = String(targetTutor?.email || '').toLowerCase().trim();
+      setData(prev => ({
+        ...prev,
+        tutors: (prev.tutors || []).filter(t =>
+          t.id !== tutorId &&
+          t._id !== tutorId &&
+          t.userId !== tutorId &&
+          (!targetPhone || String(t.phone || t.mobileNumber || '').replace(/\D/g, '').slice(-10) !== targetPhone) &&
+          (!targetEmail || String(t.email || '').toLowerCase().trim() !== targetEmail)
+        )
+      }));
+      removeLocalRecordCopies((c) => {
+        const cp = String(c.mobileNumber || c.identifier || '').replace(/\D/g, '').slice(-10);
+        const ce = String(c.email || '').toLowerCase().trim();
+        return (targetPhone && cp === targetPhone) || (targetEmail && ce === targetEmail);
+      });
+      backendApi.suspendTutor(tutorId, 'Suspended & removed via Admin Dashboard')
+        .then(() => refreshBackendData())
+        .catch(err => console.warn('Backend tutor suspension note:', err.message));
+      logActivity('Admin', `Suspended & removed tutor from database: ${tutorId}`);
+      return;
+    }
 
     // If tutor is approved, dispatch automated SMS and Email confirmation to their registered mobile number
     if (isApproved) {
-      const targetTutor = (data.tutors || []).find(t => t.id === tutorId || t._id === tutorId);
       if (targetTutor) {
         sendRegistrationApprovalNotification({
           recipientRole: 'TUTOR',
@@ -873,8 +954,8 @@ export const DataProvider = ({ children }) => {
 
     setData(prev => ({
       ...prev,
-      tutors: [newTutor, ...prev.tutors],
-      subscriptions: [newSub, ...prev.subscriptions]
+      tutors: dedupeByIdentity([newTutor, ...(prev.tutors || [])]),
+      subscriptions: [newSub, ...(prev.subscriptions || []).filter(s => s.userId !== newId)]
     }));
 
     sendNotification({
@@ -3328,19 +3409,25 @@ export const DataProvider = ({ children }) => {
     return true;
   };
 
-  const suspendTutor = (tutorId, reason = 'Administrative suspension') => {
+  const suspendTutor = (tutorId, _reason = 'Administrative suspension') => {
+    const target = (data.tutors || []).find(t => t.id === tutorId || t._id === tutorId);
+    const targetPhone = String(target?.phone || target?.mobileNumber || '').replace(/\D/g, '').slice(-10);
+    const targetEmail = String(target?.email || '').toLowerCase().trim();
     setData(prev => ({
       ...prev,
-      tutors: (prev.tutors || []).map(t => t.id === tutorId ? {
-        ...t,
-        status: 'SUSPENDED',
-        isActive: false,
-        verifiedBadge: false,
-        suspensionReason: reason,
-        suspendedAt: new Date().toISOString()
-      } : t)
+      tutors: (prev.tutors || []).filter(t =>
+        t.id !== tutorId &&
+        t._id !== tutorId &&
+        (!targetPhone || String(t.phone || t.mobileNumber || '').replace(/\D/g, '').slice(-10) !== targetPhone) &&
+        (!targetEmail || String(t.email || '').toLowerCase().trim() !== targetEmail)
+      )
     }));
-    logActivity('Admin', `Suspended tutor: ${tutorId}`);
+    removeLocalRecordCopies((c) => {
+      const cp = String(c.mobileNumber || c.identifier || '').replace(/\D/g, '').slice(-10);
+      const ce = String(c.email || '').toLowerCase().trim();
+      return (targetPhone && cp === targetPhone) || (targetEmail && ce === targetEmail);
+    });
+    logActivity('Admin', `Suspended & permanently removed tutor: ${tutorId}`);
   };
 
   const deactivateTutor = (tutorId) => {

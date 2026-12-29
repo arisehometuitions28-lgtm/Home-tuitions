@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Sparkles, Send, X, ArrowRight, PhoneCall, Bot } from 'lucide-react';
+import { Sparkles, Send, X, ArrowRight, PhoneCall } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { getApiBaseUrl } from '../../services/backendApi';
 
@@ -16,25 +16,99 @@ function buildOfflineFallbackReply(text, language = 'en') {
   if (/(tutor|teach|offline|online)/i.test(lower)) {
     return {
       reply: isTe
-        ? 'Arise Home Tuitions lo Tutor registration 100% Free. Meeru Offline Home Tuition, Online Tuition, leda Both select chesi register avvochu.'
-        : 'Tutor registration is 100% Free! You can choose Offline Home Tuition, Online Tuition, or Both (Offline & Online) on the Tutor Register page.',
+        ? [
+            'Arise AI: Tutor Registration Guide',
+            'Registration Fee: 100% Free',
+            'Teaching Modes: Offline Home Tuition / Online Tuition / Both',
+            'Next Step: Kindha Register as Tutor tap cheyandi'
+          ].join('\n')
+        : [
+            'Arise AI: Tutor Registration Guide',
+            'Registration Fee: 100% Free',
+            'Teaching Modes: Offline Home Tuition, Online Tuition, or Both',
+            'Next Step: Tap Register as Tutor below to apply'
+          ].join('\n'),
       actions: [{ type: 'REGISTER_TUTOR', label: 'Register as Tutor' }]
     };
   }
   if (/(demo|book|fee|city|vizag|visakhapatnam|vijayawada|guntur|tirupati)/i.test(lower)) {
     return {
       reply: isTe
-        ? 'Visakhapatnam & Vizianagaram lo verified 1-on-1 offline home tutors unnaru. Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry kosam Online & Enquiries unnay. Free Demo book cheyandi leda +91 6300522644 ki call cheyandi.'
-        : 'Active 1-on-1 offline home tutors are available in Visakhapatnam & Vizianagaram, with Online Home Tuition & Enquiries across Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry. Call +91 6300522644 or Book a Free Demo!',
+        ? [
+            'Arise AI: Free Demo & Coverage',
+            'Offline Hubs: Visakhapatnam & Vizianagaram (1-on-1 home tutors)',
+            'Online & AP Enquiries: Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry',
+            'Direct Call: +91 6300522644'
+          ].join('\n')
+        : [
+            'Arise AI: Free Demo & Coverage',
+            'Offline Hubs: Visakhapatnam & Vizianagaram (1-on-1 home tutors)',
+            'Online & AP Enquiries: Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry',
+            'Direct Call: +91 6300522644'
+          ].join('\n'),
       actions: [{ type: 'BOOK_DEMO', label: 'Book Free Demo' }, { type: 'CALL', label: 'Call +91 6300522644' }]
     };
   }
   return {
     reply: isTe
-      ? 'Namaste! Free Demo class, Tutor registration (Offline/Online), leda subject doubts gurinchi adagandi. Direct help kosam +91 6300522644 ki call cheyandi.'
-      : 'Ask me about booking a Free Demo, Tutor registration (Offline/Online), AP city coverage, or any Maths/Science concept. Direct help: +91 6300522644.',
+      ? [
+          'Arise AI: Namaste!',
+          'Help Topics: Free Demo, Tutor Offline/Online Mode, AP Cities & Subject Doubts',
+          'Direct Help: +91 6300522644'
+        ].join('\n')
+      : [
+          'Arise AI: Quick Help',
+          'Help Topics: Free Demo Class, Tutor Registration (Offline/Online), AP Cities & Subject Doubts',
+          'Direct Help: +91 6300522644'
+        ].join('\n'),
     actions: [{ type: 'BOOK_DEMO', label: 'Book Free Demo' }]
   };
+}
+
+/**
+ * Renders structured "Label: Value" lines cleanly without raw markdown asterisks.
+ */
+function FormattedAiMessage({ text, isUser, isDark }) {
+  const cleanText = String(text || '').replace(/\*\*/g, '');
+  if (isUser) {
+    return <span>{cleanText}</span>;
+  }
+
+  const lines = cleanText.split('\n').filter((line) => line.trim() !== '');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+      {lines.map((line, idx) => {
+        const colonIdx = line.indexOf(':');
+        if (colonIdx > 0 && colonIdx < 36) {
+          const label = line.slice(0, colonIdx).trim();
+          const value = line.slice(colonIdx + 1).trim();
+          const isHeader = label.toLowerCase() === 'arise ai';
+          return (
+            <div
+              key={idx}
+              style={{
+                fontSize: isHeader ? '0.84rem' : '0.79rem',
+                fontWeight: isHeader ? 800 : 500,
+                paddingBottom: isHeader ? '4px' : 0,
+                borderBottom: isHeader ? '1px solid var(--border-subtle)' : 'none',
+                marginBottom: isHeader ? '2px' : 0
+              }}
+            >
+              <strong style={{ color: isDark ? '#7dd3fc' : '#0369a1', fontWeight: 800 }}>
+                {label}:
+              </strong>{' '}
+              <span>{value}</span>
+            </div>
+          );
+        }
+        return (
+          <div key={idx} style={{ fontSize: '0.79rem' }}>
+            {line}
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export const AriseAIAssistant = ({
@@ -51,7 +125,13 @@ export const AriseAIAssistant = ({
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Hi! I am **Arise AI Assistant**. Ask me about 1-on-1 Home Tuition (Offline / Online), Free Demo booking, Tutor registration, or any school/Inter subject doubt!',
+      text: [
+        'Arise AI: Welcome!',
+        'Service: 1-on-1 Home Tuition (Offline & Online)',
+        'Active Offline Hubs: Visakhapatnam & Vizianagaram',
+        'AP Enquiries & Online: Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry',
+        'Ask Me About: Free Demo, Tutor Offline/Online Modes, Fees & Subject Doubts'
+      ].join('\n'),
       actions: [
         { type: 'BOOK_DEMO', label: 'Book Free Demo' },
         { type: 'REGISTER_TUTOR', label: 'Register as Tutor' }
@@ -60,6 +140,7 @@ export const AriseAIAssistant = ({
   ]);
 
   const scrollRef = useRef(null);
+  const msgCounterRef = useRef(1);
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -71,14 +152,16 @@ export const AriseAIAssistant = ({
     else if (act.type === 'REGISTER_TUTOR') onRegisterTutor?.();
     else if (act.type === 'REGISTER_STUDENT') onRegisterStudent?.();
     else if (act.type === 'WHATSAPP') window.open('https://wa.me/916300522644', '_blank', 'noopener,noreferrer');
-    else if (act.type === 'CALL') window.location.href = 'tel:+916300522644';
+    else if (act.type === 'CALL') window.open('tel:+916300522644', '_self');
   };
 
   const sendMessage = async (textOverride = null) => {
     const query = (textOverride ?? input).trim();
     if (!query || isSending) return;
 
-    const userMsg = { id: `u-${Date.now()}`, role: 'user', text: query };
+    msgCounterRef.current += 1;
+    const userMsgId = `u-${msgCounterRef.current}`;
+    const userMsg = { id: userMsgId, role: 'user', text: query };
     setMessages(prev => [...prev, userMsg]);
     if (!textOverride) setInput('');
     setIsSending(true);
@@ -100,10 +183,11 @@ export const AriseAIAssistant = ({
       });
       const json = await res.json().catch(() => null);
       if (res.ok && json?.success && json?.data?.reply) {
+        msgCounterRef.current += 1;
         setMessages(prev => [
           ...prev,
           {
-            id: `a-${Date.now()}`,
+            id: `a-${msgCounterRef.current}`,
             role: 'assistant',
             text: json.data.reply,
             actions: json.data.actions || []
@@ -114,10 +198,11 @@ export const AriseAIAssistant = ({
       }
     } catch {
       const fb = buildOfflineFallbackReply(query, language);
+      msgCounterRef.current += 1;
       setMessages(prev => [
         ...prev,
         {
-          id: `a-${Date.now()}`,
+          id: `a-${msgCounterRef.current}`,
           role: 'assistant',
           text: fb.reply,
           actions: fb.actions
@@ -131,14 +216,14 @@ export const AriseAIAssistant = ({
   return (
     <div
       role="dialog"
-      aria-label="Arise AI Assistant"
+      aria-label="Arise AI"
       style={{
         width: 'min(360px, calc(100vw - 24px))',
-        height: 'min(490px, calc(100vh - 150px))',
+        height: 'min(480px, calc(100vh - 140px))',
         borderRadius: '18px',
         background: isDark ? '#0F1D38' : '#FFFFFF',
-        border: isDark ? '1.5px solid rgba(99, 102, 241, 0.45)' : '1.5px solid #CBD5E1',
-        boxShadow: '0 20px 50px rgba(15, 23, 42, 0.3)',
+        border: isDark ? '1.5px solid rgba(56, 189, 248, 0.45)' : '1.5px solid #CBD5E1',
+        boxShadow: '0 20px 50px rgba(15, 23, 42, 0.32)',
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden'
@@ -147,7 +232,7 @@ export const AriseAIAssistant = ({
       {/* Header */}
       <div
         style={{
-          padding: '12px 14px',
+          padding: '11px 14px',
           background: 'linear-gradient(135deg, #4f46e5 0%, #0284c7 100%)',
           color: '#FFFFFF',
           display: 'flex',
@@ -156,11 +241,11 @@ export const AriseAIAssistant = ({
           gap: '8px'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
           <div
             style={{
-              width: '32px',
-              height: '32px',
+              width: '34px',
+              height: '34px',
               borderRadius: '10px',
               background: 'rgba(255,255,255,0.2)',
               display: 'flex',
@@ -168,14 +253,23 @@ export const AriseAIAssistant = ({
               justifyContent: 'center'
             }}
           >
-            <Bot size={18} color="#FFFFFF" />
+            {/* Mini Robo Icon */}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <line x1="12" y1="2" x2="12" y2="5" stroke="#fde047" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="12" cy="2" r="1.6" fill="#fde047" />
+              <rect x="4" y="5" width="16" height="14" rx="5" fill="#FFFFFF" />
+              <rect x="6.5" y="8" width="11" height="6" rx="2.5" fill="#0f172a" />
+              <circle cx="9.5" cy="11" r="1.3" fill="#38bdf8" />
+              <circle cx="14.5" cy="11" r="1.3" fill="#38bdf8" />
+              <line x1="9.5" y1="16.2" x2="14.5" y2="16.2" stroke="#0284c7" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
           </div>
           <div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
-              Arise AI Assistant <Sparkles size={13} color="#fde047" />
+            <div style={{ fontSize: '0.92rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              Arise AI <Sparkles size={13} color="#fde047" />
             </div>
-            <div style={{ fontSize: '0.68rem', opacity: 0.9 }}>
-              Instant Tuition & Academic Helper
+            <div style={{ fontSize: '0.67rem', opacity: 0.92 }}>
+              Smart Tuition & Study Robo
             </div>
           </div>
         </div>
@@ -201,7 +295,7 @@ export const AriseAIAssistant = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close AI Assistant"
+            aria-label="Close Arise AI"
             style={{
               background: 'none',
               border: 'none',
@@ -233,7 +327,7 @@ export const AriseAIAssistant = ({
             key={m.id}
             style={{
               alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
-              maxWidth: '88%',
+              maxWidth: '90%',
               padding: '10px 12px',
               borderRadius: m.role === 'user' ? '14px 14px 4px 14px' : '14px 14px 14px 4px',
               background: m.role === 'user'
@@ -243,11 +337,10 @@ export const AriseAIAssistant = ({
               border: m.role === 'user' ? 'none' : '1px solid var(--border-subtle)',
               fontSize: '0.8rem',
               lineHeight: 1.5,
-              whiteSpace: 'pre-line',
               boxShadow: '0 2px 8px rgba(15, 23, 42, 0.06)'
             }}
           >
-            {m.text}
+            <FormattedAiMessage text={m.text} isUser={m.role === 'user'} isDark={isDark} />
             {Array.isArray(m.actions) && m.actions.length > 0 && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
                 {m.actions.map((act, i) => (
@@ -341,7 +434,7 @@ export const AriseAIAssistant = ({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={language === 'te' ? 'Mee question type cheyandi...' : 'Ask Arise AI anything...'}
-          aria-label="Ask Arise AI Assistant"
+          aria-label="Ask Arise AI"
           style={{
             flex: 1,
             padding: '8px 12px',

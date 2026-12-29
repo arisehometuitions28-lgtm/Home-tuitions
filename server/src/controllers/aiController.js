@@ -1,12 +1,14 @@
 const SYSTEM_PROMPT = `You are Arise AI, the helpful academic and admissions assistant for Arise Home Tuitions (https://arisehometuitions.vercel.app/), Andhra Pradesh, India.
 Key facts you must follow strictly:
+- Assistant Name: Arise AI
 - Business Name: Arise Home Tuitions ("Arise. Learn. Achieve.")
 - Active verified 1-on-1 offline home tuition hubs: Visakhapatnam and Vizianagaram districts.
 - Enquiries & Online Home Tuition across Andhra Pradesh: Vijayawada, Guntur, Tirupati, Kakinada, Rajahmundry, Visakhapatnam, Vizianagaram.
 - Tutor registration: 100% Free registration. Tutors can choose Offline Home Tuition, Online Tuition, or Both (Offline & Online).
 - Student / Parent onboarding: Book a Free Demo Class or Register to get matched with a verified tutor (Nursery–Class 12, CBSE, ICSE, AP State Board, Intermediate, EAPCET/NEET/JEE).
 - Verified contact details: Call/WhatsApp +91 6300522644, Coordinator +91 7569202426, Email arisehometuitions28@gmail.com.
-- Never invent tutor counts, student counts, reviews, fake addresses, or fees. Keep replies concise, warm, clear, and helpful. Support English, Telugu, and Hindi naturally.`;
+- Never invent tutor counts, student counts, reviews, fake addresses, or fees.
+- Formatting rule: ALWAYS reply in clean structured "Label: Value" line-by-line format without markdown asterisks (**). Keep replies concise, warm, clear, and helpful in English, Telugu, or Hindi.`;
 
 function buildBuiltInReply(rawMessage = '', { language = 'en', role = 'VISITOR', subject = '' } = {}) {
   const msg = String(rawMessage || '').trim();
@@ -30,8 +32,22 @@ function buildBuiltInReply(rawMessage = '', { language = 'en', role = 'VISITOR',
   // 1. Free Demo / Booking / Finding a Tutor
   if (/(demo|book|find.*tutor|need.*tutor|home tuition|tuition kavali|fees|cost|price)/i.test(lower)) {
     const reply = isTelugu
-      ? `Arise Home Tuitions lo meeru **Free Demo Class** book chesukovachu:\n\n1. **Verified Offline Hubs:** Visakhapatnam & Vizianagaram lo direct 1-on-1 home tuitions.\n2. **Online & AP Coverage:** Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry kosam Online Home Tuition & Enquiries.\n3. **Classes & Boards:** Nursery nunchi Intermediate (CBSE, ICSE, State Board, EAPCET/NEET/JEE).\n\nFee class, subject & location batti coordinator confirm chestharu. Direct help kosam **+91 6300522644** ki call cheyandi leda kindha **Book Free Demo** button click cheyandi.`
-      : `You can book a **Free Demo Class** with Arise Home Tuitions in under a minute:\n\n- **Verified Offline Home Tuition:** Visakhapatnam & Vizianagaram.\n- **Online Tuition & Enquiries across AP:** Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry.\n- **Syllabi Covered:** Nursery to Class 12 (CBSE, ICSE, AP State Board), Intermediate, EAPCET, NEET & JEE.\n\nMonthly fee depends on grade, subject, and sessions per week—our coordinator confirms exact details after understanding your requirements. Tap **Book Free Demo** below or call **+91 6300522644**.`;
+      ? [
+          'Arise AI: Free Demo Class Guide',
+          'Offline Home Tuition: Visakhapatnam & Vizianagaram lo verified 1-on-1 tutors',
+          'Online & AP Coverage: Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry',
+          'Classes & Boards: Nursery - Inter (CBSE, ICSE, State, EAPCET/NEET/JEE)',
+          'Fees Info: Class, subject & weekly hours batti coordinator confirm chestharu',
+          'Next Step: Kindha Book Free Demo click cheyandi leda +91 6300522644 ki call cheyandi'
+        ].join('\n')
+      : [
+          'Arise AI: Free Demo Class Guide',
+          'Offline Hubs: Visakhapatnam & Vizianagaram (verified 1-on-1 home visits)',
+          'Online & AP Enquiries: Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry',
+          'Classes & Boards: Nursery to Class 12, CBSE, ICSE, State Board, Inter, EAPCET/NEET/JEE',
+          'Fee Structure: Confirmed by coordinator based on grade, subjects & timings',
+          'Next Step: Tap Book Free Demo below or call +91 6300522644'
+        ].join('\n');
     return {
       reply,
       actions: actions.length ? actions : [{ type: 'BOOK_DEMO', label: 'Book Free Demo' }, { type: 'CALL', label: 'Call +91 6300522644' }]
@@ -41,8 +57,22 @@ function buildBuiltInReply(rawMessage = '', { language = 'en', role = 'VISITOR',
   // 2. Tutor Registration / Offline & Online modes
   if (/(tutor|teach|teacher|educator|offline|online|register.*tutor|apply|vacancy)/i.test(lower) && !/(student|parent)/i.test(lower)) {
     const reply = isTelugu
-      ? `**Arise Home Tutor Registration 100% Free!**\n\nRegister ayye time lo meeru **Preferred Teaching Mode** select chesukovachu:\n- **Offline Home Tuition** (Student home visit)\n- **Online Tuition** (Live 1-on-1 sessions)\n- **Both Offline & Online**\n\nRegister ayina taruvatha maa Admin Panel (**Nandi Mouli**) ki mee details direct ga vasthayi mariyu verification taruvatha tuitions assign chestharu.`
-      : `**Tutor Registration at Arise Home Tuitions is 100% Free!**\n\nDuring registration, you can choose your preferred mode:\n- **Offline Home Tuition** (1-on-1 at the student's home)\n- **Online Tuition** (Live 1-on-1 online classes)\n- **Both Offline & Online**\n\nOnce submitted, your profile is reviewed directly in our Admin Panel (+91 7569202426 / +91 6300522644) and matched with nearby students.`;
+      ? [
+          'Arise AI: Tutor Registration Guide',
+          'Registration Fee: 100% Free',
+          'Available Modes: Offline Home Tuition / Online Tuition / Both',
+          'Admin Review: Register ayina ventane Admin Panel & Nandi Mouli ki details velthayi',
+          'Direct Help: +91 6300522644 / +91 7569202426',
+          'Next Step: Kindha Register as Tutor tap chesi mee details submit cheyandi'
+        ].join('\n')
+      : [
+          'Arise AI: Tutor Registration Guide',
+          'Registration Fee: 100% Free',
+          'Teaching Modes: Offline Home Tuition, Online Tuition, or Both (Offline & Online)',
+          'Verification: Profile goes directly to Admin Panel (Nandi Mouli) for review',
+          'Direct Help: +91 6300522644 / +91 7569202426',
+          'Next Step: Tap Register as Tutor below to submit your profile'
+        ].join('\n');
     return {
       reply,
       actions: actions.length ? actions : [{ type: 'REGISTER_TUTOR', label: 'Register as Tutor' }]
@@ -52,8 +82,18 @@ function buildBuiltInReply(rawMessage = '', { language = 'en', role = 'VISITOR',
   // 3. Location / Andhra Pradesh Service Coverage
   if (/(vizag|visakhapatnam|vizianagaram|vijayawada|guntur|tirupati|kakinada|rajahmundry|location|area|city|near me|andhra)/i.test(lower)) {
     const reply = isTelugu
-      ? `**Andhra Pradesh Service Coverage:**\n- **Active Offline Home Tutors:** Visakhapatnam & Vizianagaram districts.\n- **Enquiries & Online 1-on-1 Tuition:** Vijayawada, Guntur, Tirupati, Kakinada, Rajahmundry mariyu AP antha.\n\nMee locality / city detail tho **Book Free Demo** submit chesthey maa coordinator immediate ga connect avutharu.`
-      : `**Arise Home Tuitions — Andhra Pradesh Coverage:**\n- **Verified Offline Hubs:** Visakhapatnam & Vizianagaram (1-on-1 doorstep tutors).\n- **Enquiry & Online Home Tuition:** Vijayawada, Guntur, Tirupati, Kakinada, Rajahmundry & across Andhra Pradesh.\n\nSubmit your area in **Book Free Demo** or call **+91 6300522644** and our coordinator will arrange the right tutor.`;
+      ? [
+          'Arise AI: Andhra Pradesh Service Coverage',
+          'Active Offline Tutors: Visakhapatnam & Vizianagaram districts',
+          'Online & Enquiries: Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry',
+          'Next Step: Mee area detail tho Book Free Demo submit cheyandi leda +91 6300522644 ki call cheyandi'
+        ].join('\n')
+      : [
+          'Arise AI: Andhra Pradesh Coverage',
+          'Verified Offline Hubs: Visakhapatnam & Vizianagaram (1-on-1 home tuitions)',
+          'Online Tuition & Enquiries: Vijayawada, Guntur, Tirupati, Kakinada & Rajahmundry',
+          'Next Step: Tap Book Free Demo or call +91 6300522644 for matching'
+        ].join('\n');
     return {
       reply,
       actions: [{ type: 'BOOK_DEMO', label: 'Book Free Demo' }, { type: 'CALL', label: 'Call +91 6300522644' }]
@@ -63,28 +103,53 @@ function buildBuiltInReply(rawMessage = '', { language = 'en', role = 'VISITOR',
   // 4. Contact Details
   if (/(call|phone|contact|whatsapp|email|mail|number|coordinator|address)/i.test(lower)) {
     return {
-      reply: `**Arise Home Tuitions — Verified Direct Contacts:**\n- **Tuition Desk / WhatsApp:** +91 6300522644\n- **Coordinator (Nandi Mouli):** +91 7569202426\n- **Official Email:** arisehometuitions28@gmail.com\n\nTap any quick action below to connect immediately.`,
+      reply: [
+        'Arise AI: Verified Direct Contacts',
+        'Tuition Desk & WhatsApp: +91 6300522644',
+        'Coordinator (Nandi Mouli): +91 7569202426',
+        'Official Email: arisehometuitions28@gmail.com',
+        'Next Step: Tap Call or WhatsApp below to connect instantly'
+      ].join('\n'),
       actions: [{ type: 'CALL', label: 'Call +91 6300522644' }, { type: 'WHATSAPP', label: 'WhatsApp Us' }]
     };
   }
 
-  // 5. Academic Doubt / Study Help (Maths, Physics, Chemistry, Biology, English, Coding, Study Plan)
+  // 5. Academic Doubt / Study Help
   if (/(quadratic|algebra|trigonometry|calculus|equation|formula|math|newton|ohm|physics|chemistry|reaction|acid|redox|biology|cell|python|coding|grammar|study plan|exam|timetable|explain|solve|what is|how to)/i.test(lower)) {
     if (/quadratic/i.test(lower)) {
       return {
-        reply: `**Quadratic Equations Quick Guide ($ax^2 + bx + c = 0$, $a \\neq 0$):**\n1. **Quadratic Formula:** $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$\n2. **Discriminant ($D = b^2 - 4ac$):**\n   - $D > 0$: Two distinct real roots\n   - $D = 0$: Two equal real roots\n   - $D < 0$: No real roots\n3. **Sum & Product of Roots:** $\\alpha + \\beta = -b/a$, $\\alpha\\beta = c/a$.\n\nWant 1-on-1 practice with a verified Maths tutor? Book a Free Demo anytime!`,
+        reply: [
+          'Arise AI: Quadratic Equations Guide',
+          'Standard Form: ax² + bx + c = 0 (where a ≠ 0)',
+          'Quadratic Formula: x = (-b ± √(b² - 4ac)) / 2a',
+          'Discriminant (D = b² - 4ac): D > 0 two real roots | D = 0 equal roots | D < 0 no real roots',
+          'Sum & Product: α + β = -b/a | αβ = c/a',
+          'Next Step: Book a Free Maths Demo for 1-on-1 problem practice'
+        ].join('\n'),
         actions: [{ type: 'BOOK_DEMO', label: 'Book Maths Demo' }]
       };
     }
     if (/ohm|newton|force|velocity|motion|physics/i.test(lower)) {
       return {
-        reply: `**Key Physics Laws:**\n- **Ohm's Law:** $V = I \\times R$ (Voltage = Current × Resistance, unit: Volt, Ampere, Ohm $\\Omega$).\n- **Newton's 2nd Law:** $F = m \\times a$ (Net Force = Mass × Acceleration).\n- **Equations of Motion:** $v = u + at$, $s = ut + \\frac{1}{2}at^2$, $v^2 - u^2 = 2as$.\n\nShare your exact numerical question or chapter if you'd like step-by-step help!`,
+        reply: [
+          'Arise AI: Key Physics Laws',
+          'Ohms Law: V = I × R (Volt = Ampere × Ohm Ω)',
+          'Newtons 2nd Law: F = m × a (Force = Mass × Acceleration)',
+          'Equations of Motion: v = u + at | s = ut + ½at² | v² - u² = 2as',
+          'Next Step: Share your numerical problem or Book a Physics Demo'
+        ].join('\n'),
         actions: [{ type: 'BOOK_DEMO', label: 'Book Physics Demo' }]
       };
     }
     if (/study plan|timetable|exam|revision/i.test(lower)) {
       return {
-        reply: `**Smart Daily Study Plan (Board & Competitive Prep):**\n- **45 min Concept Block:** Read textbook theory + write key formulas in your own words.\n- **45 min Practice Block:** Solve 8–10 mixed numericals/questions without looking at solutions.\n- **20 min Active Recall:** Review weak points & formulas before sleep.\n\nFor structured weekly tests and 1-on-1 accountability, you can book a **Free Demo** with our verified tutors.`,
+        reply: [
+          'Arise AI: Daily Smart Study Plan',
+          'Block 1 (45 min): Concept reading + write key formulas in own words',
+          'Block 2 (45 min): Solve 8-10 mixed questions without looking at solutions',
+          'Block 3 (20 min): Active recall revision of weak points before sleep',
+          'Next Step: Book a Free Demo for weekly tests & 1-on-1 tutor guidance'
+        ].join('\n'),
         actions: [{ type: 'BOOK_DEMO', label: 'Book Free Demo' }]
       };
     }
@@ -92,8 +157,20 @@ function buildBuiltInReply(rawMessage = '', { language = 'en', role = 'VISITOR',
     const topicHint = subject ? ` (${subject})` : '';
     return {
       reply: isTelugu
-        ? `Mee question${topicHint} bagundi! Step-by-step nerchukovadaniki:\n1. Mundu problem lo ichina values & required answer rayandi.\n2. Sambandhita formula / core rule select cheyandi.\n3. Step-by-step substitute chesi units check cheyandi.\n\nMee exact chapter name leda problem ikkada type cheyandi — nenu explain chesthanu, leda 1-on-1 home tutor kosam Free Demo book cheyandi.`
-        : `Great academic question${topicHint}! Here is the best step-by-step way to master it:\n1. **Identify Given & Target:** List known values with SI units and what you need to solve.\n2. **Select the Governing Principle:** Match the topic's core formula or theorem.\n3. **Solve & Verify:** Work line by line and sanity-check your answer.\n\nPaste your exact question or chapter name here for a clear breakdown, or book a **Free 1-on-1 Demo** with a verified subject tutor!`,
+        ? [
+            `Arise AI: Academic Help${topicHint}`,
+            'Step 1: Problem lo ichina values & target unit clear ga rayandi',
+            'Step 2: Sambandhita formula / law apply cheyandi',
+            'Step 3: Step-by-step solve chesi answer verify cheyandi',
+            'Next Step: Exact chapter or question ikkada type cheyandi leda Free Demo book cheyandi'
+          ].join('\n')
+        : [
+            `Arise AI: Academic Help${topicHint}`,
+            'Step 1: List known values with standard SI units and what to find',
+            'Step 2: Match the governing formula or core concept',
+            'Step 3: Substitute carefully and sanity-check the final answer',
+            'Next Step: Paste your exact question here or tap Book Free Demo for 1-on-1 help'
+          ].join('\n'),
       actions: role === 'VISITOR' ? [{ type: 'BOOK_DEMO', label: 'Book Free Demo' }] : []
     };
   }
@@ -101,8 +178,20 @@ function buildBuiltInReply(rawMessage = '', { language = 'en', role = 'VISITOR',
   // 6. General Greeting / Default Helpful Response
   return {
     reply: isTelugu
-      ? `Namaste! Nenu **Arise AI Assistant**.\n\nMeeku nenu ee vishayallo help cheyagalanu:\n- **Free Demo Class** book cheyadam (Visakhapatnam, Vizianagaram & AP Online)\n- **Tutor Registration** (100% Free — Offline / Online / Both modes)\n- **Subject Doubts & Study Tips** (Maths, Science, Coding, Board Exams)\n\nMee question type cheyandi leda kindha options select cheyandi!`
-      : `Welcome to **Arise Home Tuitions AI Assistant**!\n\nI can help you with:\n- Booking a **Free 1-on-1 Demo Class** (Offline in Visakhapatnam & Vizianagaram, or Online across Andhra Pradesh)\n- **100% Free Tutor Registration** (Offline, Online, or Both modes)\n- **Subject Doubts, Formulas & Study Plans** (Maths, Science, Coding, CBSE/ICSE/State/EAPCET/NEET)\n\nAsk me anything or choose a quick option below!`,
+      ? [
+          'Arise AI: Namaste!',
+          'Free Demo Class: Visakhapatnam, Vizianagaram (Offline) & AP (Online)',
+          'Tutor Registration: 100% Free — Offline / Online / Both modes',
+          'Study Help: Maths, Science, Coding & Board Exam doubts',
+          'Next Step: Mee question type cheyandi leda kindha button click cheyandi'
+        ].join('\n')
+      : [
+          'Arise AI: Welcome!',
+          'Free Demo Class: Offline in Visakhapatnam & Vizianagaram, Online across Andhra Pradesh',
+          'Tutor Registration: 100% Free (Offline, Online, or Both modes)',
+          'Study Help: Subject doubts, formulas & daily study plans',
+          'Next Step: Ask any question below or tap a quick button'
+        ].join('\n'),
     actions: actions.length ? actions : [
       { type: 'BOOK_DEMO', label: 'Book Free Demo' },
       { type: 'REGISTER_TUTOR', label: 'Become a Tutor' }

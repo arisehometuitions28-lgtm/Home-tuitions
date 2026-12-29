@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { PhoneCall, X, ArrowRight, GraduationCap, Briefcase, Sparkles } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { PhoneCall, X, ArrowRight, GraduationCap, Briefcase } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { AriseAIAssistant } from './AriseAIAssistant';
 import { useTheme } from '../../context/ThemeContext';
@@ -7,12 +7,54 @@ import { useTheme } from '../../context/ThemeContext';
 const COORDINATOR_PHONE = '7569202426';
 const TUITION_PHONE = '6300522644';
 const ARISE_WHATSAPP_NUMBER = '916300522644';
+const ROBO_POS_KEY = 'arise_ai_robo_position_v1';
 
 /**
- * Floating Right-Side Edge Call & WhatsApp Launcher across the website.
- * - Phone button opens BOTH Coordinator Number (7569202426) & Tuition Number (6300522644).
- * - WhatsApp button builds an instant pre-filled "Hi Arise Home Tuitions..." message
- *   tailored for Student/Parent (Class & Area) or Tutor (Qualification, Experience & Subjects).
+ * Animated SVG Robot Mascot for "Arise AI"
+ */
+const AriseRoboButtonContent = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style={{ animation: 'ariseRoboBob 2.6s ease-in-out infinite' }}>
+      {/* Antenna */}
+      <line x1="20" y1="3" x2="20" y2="8.5" stroke="#fde047" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="20" cy="3" r="2.3" fill="#fde047" style={{ animation: 'ariseRoboPulse 1.6s ease-in-out infinite' }} />
+      {/* Side Ears */}
+      <rect x="3" y="16" width="3.5" height="9" rx="1.7" fill="#38bdf8" />
+      <rect x="33.5" y="16" width="3.5" height="9" rx="1.7" fill="#38bdf8" />
+      {/* Head */}
+      <rect x="6.5" y="8.5" width="27" height="22" rx="8" fill="#FFFFFF" stroke="#c7d2fe" strokeWidth="1.5" />
+      {/* Visor */}
+      <rect x="10" y="13" width="20" height="10" rx="4.5" fill="#0f172a" />
+      {/* Glowing Eyes */}
+      <circle cx="15.5" cy="18" r="2.2" fill="#38bdf8" style={{ animation: 'ariseRoboBlink 4s infinite' }} />
+      <circle cx="24.5" cy="18" r="2.2" fill="#38bdf8" style={{ animation: 'ariseRoboBlink 4s infinite' }} />
+      {/* Smile */}
+      <path d="M16 26.2 Q20 28.4 24 26.2" stroke="#4f46e5" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      {/* Little Neck / Torso */}
+      <rect x="14" y="31.5" width="12" height="4.5" rx="2" fill="#e0e7ff" />
+    </svg>
+    <span
+      style={{
+        marginTop: '-3px',
+        padding: '1px 6px',
+        borderRadius: '999px',
+        background: '#0f172a',
+        color: '#fde047',
+        fontSize: '0.58rem',
+        fontWeight: 900,
+        letterSpacing: '0.03em',
+        border: '1px solid rgba(56, 189, 248, 0.55)',
+        whiteSpace: 'nowrap',
+        boxShadow: '0 2px 6px rgba(15,23,42,0.35)'
+      }}
+    >
+      Arise AI
+    </span>
+  </div>
+);
+
+/**
+ * Floating Right-Side Edge Call, WhatsApp & Movable Arise AI Robo Launcher across the website.
  */
 export const FloatingEdgeConnect = ({ onBookDemo, onRegisterStudent, onRegisterTutor }) => {
   const { isDark } = useTheme();
@@ -23,6 +65,78 @@ export const FloatingEdgeConnect = ({ onBookDemo, onRegisterStudent, onRegisterT
   const [tutorQualification, setTutorQualification] = useState('');
   const [tutorExperience, setTutorExperience] = useState('');
   const [tutorSubjects, setTutorSubjects] = useState('');
+
+  // Movable Arise AI Robo state (x/y viewport coordinates from top-left)
+  const [roboPos, setRoboPos] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ROBO_POS_KEY) || 'null');
+      if (saved && typeof saved.x === 'number' && typeof saved.y === 'number') {
+        return saved;
+      }
+    } catch (_) {}
+    if (typeof window !== 'undefined') {
+      return {
+        x: Math.max(12, window.innerWidth - 78),
+        y: Math.max(80, window.innerHeight - 270)
+      };
+    }
+    return { x: 20, y: 200 };
+  });
+  const [isDraggingRobo, setIsDraggingRobo] = useState(false);
+  const dragRef = useRef({ active: false, startX: 0, startY: 0, originX: 0, originY: 0, moved: false });
+
+  useEffect(() => {
+    const clampToViewport = () => {
+      setRoboPos(prev => ({
+        x: Math.min(Math.max(8, prev.x), Math.max(8, window.innerWidth - 74)),
+        y: Math.min(Math.max(70, prev.y), Math.max(70, window.innerHeight - 96))
+      }));
+    };
+    clampToViewport();
+    window.addEventListener('resize', clampToViewport);
+    return () => window.removeEventListener('resize', clampToViewport);
+  }, []);
+
+  const handleRoboPointerDown = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      originX: roboPos.x,
+      originY: roboPos.y,
+      moved: false
+    };
+    setIsDraggingRobo(true);
+  };
+
+  const handleRoboPointerMove = (e) => {
+    if (!dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.startX;
+    const dy = e.clientY - dragRef.current.startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+      dragRef.current.moved = true;
+    }
+    const nextX = Math.min(Math.max(8, dragRef.current.originX + dx), Math.max(8, window.innerWidth - 74));
+    const nextY = Math.min(Math.max(70, dragRef.current.originY + dy), Math.max(70, window.innerHeight - 96));
+    setRoboPos({ x: nextX, y: nextY });
+  };
+
+  const handleRoboPointerUp = (e) => {
+    if (!dragRef.current.active) return;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+    const wasMoved = dragRef.current.moved;
+    dragRef.current.active = false;
+    setIsDraggingRobo(false);
+    if (wasMoved) {
+      try {
+        localStorage.setItem(ROBO_POS_KEY, JSON.stringify(roboPos));
+      } catch (_) {}
+    } else {
+      setActivePanel(prev => (prev === 'AI' ? null : 'AI'));
+    }
+  };
 
   const buildWhatsAppMessage = () => {
     if (waRole === 'TUTOR') {
@@ -52,31 +166,105 @@ export const FloatingEdgeConnect = ({ onBookDemo, onRegisterStudent, onRegisterT
   };
 
   const waUrl = `https://wa.me/${ARISE_WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+  const isRoboRightSide = typeof window === 'undefined' || roboPos.x > window.innerWidth / 2;
+  const isRoboLowerHalf = typeof window === 'undefined' || roboPos.y > window.innerHeight / 2;
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        right: '14px',
-        bottom: '84px',
-        zIndex: 95,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-end',
-        gap: '10px'
-      }}
-    >
-      {/* Floating Popover Panel */}
-      {activePanel === 'AI' && (
-        <AriseAIAssistant
-          onClose={() => setActivePanel(null)}
-          onBookDemo={() => { setActivePanel(null); onBookDemo?.(); }}
-          onRegisterStudent={() => { setActivePanel(null); onRegisterStudent?.(); }}
-          onRegisterTutor={() => { setActivePanel(null); onRegisterTutor?.(); }}
-        />
-      )}
+    <>
+      <style>{`
+        @keyframes ariseRoboBob {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-3px); }
+        }
+        @keyframes ariseRoboPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.65; transform: scale(1.22); }
+        }
+        @keyframes ariseRoboBlink {
+          0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+          48%, 98% { transform: scaleY(0.15); }
+        }
+      `}</style>
 
-      {activePanel === 'CALL' && (
+      {/* Independent Movable "Arise AI" Robo Mascot (Draggable anywhere on screen) */}
+      <div
+        style={{
+          position: 'fixed',
+          left: `${roboPos.x}px`,
+          top: `${roboPos.y}px`,
+          zIndex: 98,
+          touchAction: 'none',
+          userSelect: 'none'
+        }}
+      >
+        <button
+          type="button"
+          onPointerDown={handleRoboPointerDown}
+          onPointerMove={handleRoboPointerMove}
+          onPointerUp={handleRoboPointerUp}
+          onPointerCancel={handleRoboPointerUp}
+          aria-label="Arise AI Movable Robo — Click to chat or drag to move"
+          title="Drag to move Arise AI anywhere • Click to chat"
+          style={{
+            width: '62px',
+            height: '62px',
+            borderRadius: '20px',
+            border: '2px solid #FFFFFF',
+            background: 'linear-gradient(135deg, #4f46e5 0%, #0284c7 100%)',
+            color: '#FFFFFF',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: isDraggingRobo ? 'grabbing' : 'grab',
+            boxShadow: isDraggingRobo
+              ? '0 14px 32px rgba(79, 70, 229, 0.65)'
+              : '0 8px 24px rgba(79, 70, 229, 0.48)',
+            transition: isDraggingRobo ? 'none' : 'box-shadow 0.2s ease',
+            touchAction: 'none',
+            padding: 0
+          }}
+        >
+          <AriseRoboButtonContent />
+        </button>
+
+        {activePanel === 'AI' && (
+          <div
+            style={{
+              position: 'fixed',
+              zIndex: 99,
+              ...(isRoboRightSide
+                ? { right: `${Math.max(12, window.innerWidth - roboPos.x - 62)}px` }
+                : { left: `${Math.max(12, roboPos.x)}px` }),
+              ...(isRoboLowerHalf
+                ? { bottom: `${Math.min(window.innerHeight - 100, Math.max(88, window.innerHeight - roboPos.y + 8))}px` }
+                : { top: `${Math.min(window.innerHeight - 160, roboPos.y + 70)}px` })
+            }}
+          >
+            <AriseAIAssistant
+              onClose={() => setActivePanel(null)}
+              onBookDemo={() => { setActivePanel(null); onBookDemo?.(); }}
+              onRegisterStudent={() => { setActivePanel(null); onRegisterStudent?.(); }}
+              onRegisterTutor={() => { setActivePanel(null); onRegisterTutor?.(); }}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Fixed Right-Edge Call & WhatsApp Quick Connect */}
+      <div
+        style={{
+          position: 'fixed',
+          right: '14px',
+          bottom: '84px',
+          zIndex: 95,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-end',
+          gap: '10px'
+        }}
+      >
+        {/* Floating Call / WhatsApp Popover Panels */}
+        {activePanel === 'CALL' && (
         <div
           role="dialog"
           aria-label="Direct Call Numbers"
@@ -416,32 +604,7 @@ export const FloatingEdgeConnect = ({ onBookDemo, onRegisterStudent, onRegisterT
         </div>
       )}
 
-      {/* Right-Edge Stacked Floating Arise AI, WhatsApp & Call Symbols */}
-      <button
-        type="button"
-        onClick={() => setActivePanel(prev => (prev === 'AI' ? null : 'AI'))}
-        aria-label="Open Arise AI Assistant"
-        title="Ask Arise AI Assistant"
-        style={{
-          width: '50px',
-          height: '50px',
-          borderRadius: '50%',
-          border: '2px solid #FFFFFF',
-          background: 'linear-gradient(135deg, #4f46e5 0%, #0284c7 100%)',
-          color: '#FFFFFF',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          boxShadow: '0 8px 22px rgba(79, 70, 229, 0.45)',
-          gap: '1px'
-        }}
-      >
-        <Sparkles size={18} color="#fde047" />
-        <span style={{ fontSize: '0.58rem', fontWeight: 900, letterSpacing: '0.03em', lineHeight: 1 }}>AI</span>
-      </button>
-
+      {/* Right-Edge Stacked Floating WhatsApp & Call Symbols */}
       <button
         type="button"
         onClick={() => setActivePanel(prev => (prev === 'WHATSAPP' ? null : 'WHATSAPP'))}
@@ -486,5 +649,6 @@ export const FloatingEdgeConnect = ({ onBookDemo, onRegisterStudent, onRegisterT
         <PhoneCall size={22} color="#FFFFFF" />
       </button>
     </div>
+    </>
   );
 };
