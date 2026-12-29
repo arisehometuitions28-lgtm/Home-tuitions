@@ -39,11 +39,10 @@ export async function findMatchingTutors(enquiryIdentifier) {
     throw error;
   }
 
-  // Only approved tutors are eligible
+  // Allow any registered tutor except suspended or rejected tutors
   const eligibleTutors = await prisma.tutorProfile.findMany({
     where: {
-      verificationStatus: 'APPROVED',
-      isActive: true
+      verificationStatus: { notIn: ['SUSPENDED', 'REJECTED'] }
     },
     include: {
       user: {
@@ -144,7 +143,7 @@ export async function assignTutorToEnquiry({
     throw error;
   }
 
-  // 2. Lookup tutor and enforce STRICT APPROVAL requirement
+  // 2. Lookup tutor (only block suspended or rejected tutors; allow direct assignment without prior approval)
   const tutor = await prisma.tutorProfile.findUnique({
     where: { id: tutorId },
     include: { user: true }
@@ -156,9 +155,9 @@ export async function assignTutorToEnquiry({
     throw error;
   }
 
-  if (tutor.verificationStatus !== 'APPROVED') {
+  if (tutor.verificationStatus === 'SUSPENDED' || tutor.verificationStatus === 'REJECTED') {
     const error = new Error(
-      `Security & Quality Violation: Tutor must be approved and active to be assigned to home tuitions. Current status of tutor ${tutor.fullName} is "${tutor.verificationStatus}".`
+      `Tutor ${tutor.fullName} is ${tutor.verificationStatus.toLowerCase()} and cannot be assigned.`
     );
     error.statusCode = 400;
     throw error;
@@ -178,7 +177,7 @@ export async function assignTutorToEnquiry({
     throw error;
   }
 
-  // 3. Create assignment in PostgreSQL
+  // 3. Create direct ACTIVE assignment in PostgreSQL (no tutor approval or response step required)
   const assignmentNumber = generateAssignmentId();
   const linkedRequest = enquiry.tuitionRequests[0] || null;
 
@@ -190,8 +189,9 @@ export async function assignTutorToEnquiry({
       studentId: linkedRequest?.studentId || null,
       tutorId: tutor.id,
       assignedBy: adminUser?.email || adminUser?.id || 'Sole Administrator',
-      status: 'PROPOSED',
-      coordinatorNotes: coordinatorNotes || `Assigned by coordinator to ${tutor.fullName}.`,
+      status: 'ACTIVE',
+      startDate: new Date(),
+      coordinatorNotes: coordinatorNotes || `Directly assigned to ${tutor.fullName} by coordinator.`,
       monthlyFee: monthlyFee ? Number(monthlyFee) : (tutor.feePerMonth || null)
     },
     include: {
@@ -209,12 +209,12 @@ export async function assignTutorToEnquiry({
     }
   });
 
-  // 5. Update linked tuition request status
+  // 5. Update linked tuition request status to active
   if (linkedRequest) {
     await prisma.tuitionRequest.update({
       where: { id: linkedRequest.id },
       data: {
-        status: 'assigned'
+        status: 'active'
       }
     });
   }

@@ -128,16 +128,23 @@ export const AdminCoordinationView = () => {
     fetchCoordinationHistory();
   }, []);
 
-  // Coordination-eligible requests (Accepted, Awaiting Coordination, Awaiting Response, Confirmed)
+  // Coordination-eligible requests (includes new, accepted, active, and directly coordinated requests)
   const coordinatingRequests = useMemo(() => {
     return tuitionRequests.filter((r) => {
       const st = (r.status || '').toUpperCase();
       return (
+        st === 'NEW' ||
+        st === 'NEW_REQUEST' ||
+        st === 'OPEN' ||
+        st === 'UNDER_REVIEW' ||
+        st === 'UNDER REVIEW' ||
         st === 'ACCEPTED' ||
         st === 'AWAITING_TUTOR_COORDINATION' ||
         st === 'AWAITING_COORDINATION' ||
         st === 'AWAITING_TUTOR_RESPONSE' ||
         st === 'ASSIGNMENT_CONFIRMED' ||
+        st === 'TUITION_ACTIVE' ||
+        st === 'ACTIVE' ||
         st === 'MATCHING' ||
         st === 'TUTOR SELECTED'
       );
@@ -226,15 +233,6 @@ export const AdminCoordinationView = () => {
   const handleConfirmAssignmentDispatch = async () => {
     if (!activeRequest || !targetTutorToAssign) return;
 
-    const isAlreadyApproved =
-      targetTutorToAssign.status === 'APPROVED' ||
-      targetTutorToAssign.verificationStatus === 'APPROVED' ||
-      targetTutorToAssign.verificationStatus === 'VERIFIED';
-
-    if (!isAlreadyApproved && updateTutorVerification) {
-      updateTutorVerification(targetTutorToAssign.id, 'VERIFIED');
-    }
-
     if (assignTutorToRequest) {
       const res = assignTutorToRequest(activeRequest.id, targetTutorToAssign.id, coordinationNotes);
       if (res && res.error) {
@@ -254,7 +252,7 @@ export const AdminCoordinationView = () => {
       console.warn('Backend tutor assignment dispatch note:', err.message);
     }
 
-    toast.success(`Tuition #${activeRequest.id} assigned to ${targetTutorToAssign.fullName}. Notification dispatched.`);
+    toast.success(`Tuition #${activeRequest.id} directly assigned & activated with ${targetTutorToAssign.fullName}!`);
     setIsAssignModalOpen(false);
     setTargetTutorToAssign(null);
     setCoordinationNotes('');
@@ -317,7 +315,7 @@ export const AdminCoordinationView = () => {
               Direct Student ↔ Tutor Coordination
             </h2>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0 }}>
-              Pair any registered Student ({activeRegisteredStudents.length}) with any registered Tutor ({activeRegisteredTutors.length}) directly — automatically approves pending profiles and dispatches notifications.
+              Assign any registered Student ({activeRegisteredStudents.length}) directly to any registered Tutor ({activeRegisteredTutors.length}) — no prior tutor approval or tutor response needed.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '8px', fontSize: '0.76rem', fontWeight: 700 }}>

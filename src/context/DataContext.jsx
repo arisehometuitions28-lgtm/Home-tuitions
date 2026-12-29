@@ -1332,19 +1332,15 @@ export const DataProvider = ({ children }) => {
 
   // Step 5: Administrator assigns an approved, active tutor
   const assignTutorToRequest = (requestId, tutorId, notes = '') => {
-    const tutor = (data.tutors || []).find(t => t.id === tutorId);
+    const tutor = (data.tutors || []).find(t => t.id === tutorId || t._id === tutorId);
     if (!tutor) {
       return { success: false, error: 'Tutor not found.' };
     }
-    const isApprovedAndActive = (tutor.status === 'APPROVED' || tutor.verificationStatus === 'VERIFIED') &&
-      tutor.status !== 'SUSPENDED' &&
-      tutor.status !== 'REJECTED' &&
-      tutor.isActive !== false;
-
-    if (!isApprovedAndActive) {
+    const isBlocked = tutor.status === 'SUSPENDED' || tutor.verificationStatus === 'SUSPENDED' || tutor.status === 'REJECTED' || tutor.verificationStatus === 'REJECTED';
+    if (isBlocked) {
       return {
         success: false,
-        error: `Cannot assign tutor ${tutor.fullName}. Only administrator-approved and active tutors can be assigned.`
+        error: `Cannot assign tutor ${tutor.fullName} because the account is suspended or rejected.`
       };
     }
 
@@ -1357,28 +1353,51 @@ export const DataProvider = ({ children }) => {
         if (r.id !== requestId) return r;
         updatedRequest = {
           ...r,
-          status: 'AWAITING_TUTOR_RESPONSE',
-          coordinationStatus: 'ASSIGNED_PENDING_RESPONSE',
+          status: 'TUITION_ACTIVE',
+          coordinationStatus: 'ACTIVE',
           assignedTutorId: tutorId,
           assignedTutorName: tutor.fullName,
           matchedTutorId: tutorId,
           matchedTutorName: tutor.fullName,
           coordinationNotes: notes || r.coordinationNotes || '',
           assignedAt: new Date().toISOString(),
+          tutorConfirmedAt: new Date().toISOString(),
           statusHistory: [
             ...(r.statusHistory || []),
             {
-              status: 'AWAITING_TUTOR_RESPONSE',
+              status: 'TUITION_ACTIVE',
               timestamp: new Date().toISOString(),
               actor: 'Administrator',
               notes: notes
-                ? `Assigned to ${tutor.fullName} (${tutorId}): ${notes}`
-                : `Assigned to ${tutor.fullName} (${tutorId}). Awaiting educator acceptance.`
+                ? `Directly assigned & activated with ${tutor.fullName} (${tutorId}): ${notes}`
+                : `Directly assigned & activated with ${tutor.fullName} (${tutorId}). No tutor response required.`
             }
           ]
         };
         return updatedRequest;
       });
+
+      const existingTuition = (prev.tuitions || []).find(t => t.requestId === requestId);
+      const activeTuitionEntry = !existingTuition && updatedRequest ? {
+        id: `TUI-ARR-${Date.now().toString().slice(-4)}`,
+        requestId,
+        studentId: updatedRequest.studentId || `STU-${Date.now().toString().slice(-4)}`,
+        studentName: updatedRequest.studentName || 'Student',
+        tutorId,
+        tutorName: tutor.fullName,
+        subject: updatedRequest.subject || 'Home Tuition',
+        classGrade: updatedRequest.classGrade || 'General',
+        board: updatedRequest.board || 'State Board',
+        mode: 'Offline Home Tuition',
+        areaLocality: updatedRequest.areaLocality || 'Visakhapatnam',
+        monthlyFee: typeof updatedRequest.expectedMonthlyBudget === 'number' ? updatedRequest.expectedMonthlyBudget : 5000,
+        schedule: updatedRequest.preferredDays?.join(', ') || updatedRequest.preferredTime || 'Flexible Evening',
+        status: 'ACTIVE',
+        progressPercent: 0,
+        completedClassesCount: 0,
+        totalClassesCount: 20,
+        startDate: new Date().toISOString().split('T')[0]
+      } : null;
 
       // 1. Direct inbox message from Coordinator Desk to Student
       const studentId = updatedRequest?.studentId || 'STUDENT';
@@ -1395,14 +1414,14 @@ export const DataProvider = ({ children }) => {
         recipientId: studentId,
         recipientName: studentName,
         recipientRole: 'STUDENT',
-        text: `Hello ${studentName}! Platform Administrator Nandi Mouli has assigned verified educator ${tutor.fullName} (${tutor.qualification}) for your ${subject} home tuition in ${locality}. The educator will contact you shortly to schedule your free doorstep demo session. Coordinator Hotline: +91 7569202426.`,
+        text: `Hello ${studentName}! Platform Administrator has directly assigned ${tutor.fullName} (${tutor.qualification || 'Educator'}) for your ${subject} home tuition in ${locality}. Your tuition is now active! Coordinator Hotline: +91 6300522644.`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         read: false
       };
 
       // 2. Direct greeting from Assigned Tutor to Student
       tutorGreetingMessage = {
-        id: `MSG-TUTOR-${Date.now()}`,
+        id: `MSG-TUTOR-${Date.now() + 1}`,
         threadKey: `${studentId}__${tutor.id}`,
         senderId: tutor.id,
         senderName: tutor.fullName,
@@ -1410,7 +1429,7 @@ export const DataProvider = ({ children }) => {
         recipientId: studentId,
         recipientName: studentName,
         recipientRole: 'STUDENT',
-        text: `Hello ${studentName}! I am ${tutor.fullName}. I have been assigned by Arise Home Tuitions as your home mentor for ${subject} in ${locality}. I look forward to conducting our trial demo class!`,
+        text: `Hello ${studentName}! I am ${tutor.fullName}. I have been assigned by Arise Home Tuitions as your home mentor for ${subject} in ${locality}.`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         read: false
       };
@@ -1418,6 +1437,7 @@ export const DataProvider = ({ children }) => {
       return {
         ...prev,
         tuitionRequests: requests,
+        tuitions: activeTuitionEntry ? [activeTuitionEntry, ...(prev.tuitions || [])] : (prev.tuitions || []),
         messages: [coordinatorMessage, tutorGreetingMessage, ...(prev.messages || [])]
       };
     });
@@ -1450,17 +1470,17 @@ export const DataProvider = ({ children }) => {
         actionLabel: "View Assigned Tutor"
       });
 
-      // 5. Send in-app notification to Tutor
+      // 5. Send in-app notification to Tutor (direct active assignment, no confirmation required)
       sendNotification({
         targetRole: "TUTOR",
         targetUserId: tutorId,
-        title: "New Tuition Assignment Offer",
-        message: `Admin assigned you home tuition #${requestId} for ${updatedRequest.subject} (${updatedRequest.classGrade || 'Class'}) in ${updatedRequest.areaLocality}. Please review details and confirm or decline.`,
-        type: "ASSIGNMENT_OFFER",
-        priority: "URGENT",
+        title: "Tuition Directly Assigned & Active",
+        message: `Admin directly assigned you home tuition #${requestId} for ${updatedRequest.subject} (${updatedRequest.classGrade || 'Class'}) in ${updatedRequest.areaLocality}. Tuition is now active.`,
+        type: "TUITION_ACTIVE",
+        priority: "HIGH",
         relatedTuitionId: requestId,
-        actionType: "VIEW_ASSIGNMENT",
-        actionLabel: "Respond to Assignment"
+        actionType: "VIEW_TUITIONS",
+        actionLabel: "View Active Tuition"
       });
 
       logActivity("Administrator", `Assigned Tutor ${tutor.fullName}`, `Request #${requestId} (${updatedRequest.subject})`);
@@ -1675,7 +1695,7 @@ export const DataProvider = ({ children }) => {
     return { success: true, request: updatedRequest, tuition: newTuitionRecord };
   };
 
-  // Direct Student <-> Tutor Coordination (creates request + approves both + assigns + syncs to PostgreSQL)
+  // Direct Student <-> Tutor Coordination (no tutor approval or tutor response wait — goes active immediately)
   const coordinateStudentAndTutor = async (studentId, tutorId, options = {}) => {
     const student = (data.students || []).find(s => s.id === studentId || s._id === studentId || s.userId === studentId);
     const tutor = (data.tutors || []).find(t => t.id === tutorId || t._id === tutorId || t.userId === tutorId);
@@ -1695,11 +1715,7 @@ export const DataProvider = ({ children }) => {
     const areaStr = student.areaLocality || student.tuitionLocality || student.city || 'Visakhapatnam';
     const scheduleStr = options.schedule || student.preferredTime || (Array.isArray(student.preferredDays) ? student.preferredDays.join(', ') : 'Flexible Evening');
     const feeVal = options.monthlyFee || tutor.feePerMonth || student.budgetVal || 5000;
-    const notesStr = options.notes || `Coordinated ${studentName} (${gradeStr}) with ${tutorName} (${tutor.qualification || 'Educator'}) by Administrator.`;
-
-    // Ensure both Student and Tutor are verified/approved locally first
-    updateStudentStatus(student.id, 'APPROVED');
-    updateTutorVerification(tutor.id, 'VERIFIED');
+    const notesStr = options.notes || `Directly coordinated ${studentName} (${gradeStr}) with ${tutorName} (${tutor.qualification || 'Educator'}) by Administrator.`;
 
     const coordId = `COORD-${Date.now().toString().slice(-6)}`;
     const newRequest = {
@@ -1723,23 +1739,45 @@ export const DataProvider = ({ children }) => {
       preferredTime: scheduleStr,
       expectedMonthlyBudget: `₹${feeVal}/month`,
       mode: 'Offline Home Tuition',
-      status: 'AWAITING_TUTOR_RESPONSE',
-      coordinationStatus: 'ASSIGNED_PENDING_RESPONSE',
+      status: 'TUITION_ACTIVE',
+      coordinationStatus: 'ACTIVE',
       assignedTutorId: tutor.id,
       assignedTutorName: tutorName,
       matchedTutorId: tutor.id,
       matchedTutorName: tutorName,
       coordinationNotes: notesStr,
       assignedAt: new Date().toISOString(),
+      tutorConfirmedAt: new Date().toISOString(),
       createdAt: new Date().toISOString(),
       statusHistory: [
         {
-          status: 'AWAITING_TUTOR_RESPONSE',
+          status: 'TUITION_ACTIVE',
           timestamp: new Date().toISOString(),
           actor: 'Administrator',
           notes: notesStr
         }
       ]
+    };
+
+    const newActiveTuition = {
+      id: `TUI-ARR-${Date.now().toString().slice(-4)}`,
+      requestId: coordId,
+      studentId: student.id,
+      studentName,
+      tutorId: tutor.id,
+      tutorName,
+      subject: subjectStr,
+      classGrade: gradeStr,
+      board: student.board || 'CBSE',
+      mode: 'Offline Home Tuition',
+      areaLocality: areaStr,
+      monthlyFee: Number(feeVal) || 5000,
+      schedule: scheduleStr,
+      status: 'ACTIVE',
+      progressPercent: 0,
+      completedClassesCount: 0,
+      totalClassesCount: 20,
+      startDate: new Date().toISOString().split('T')[0]
     };
 
     const coordinatorMessage = {
@@ -1751,7 +1789,7 @@ export const DataProvider = ({ children }) => {
       recipientId: student.id,
       recipientName: studentName,
       recipientRole: 'STUDENT',
-      text: `Hello ${studentName}! Platform Administrator has coordinated verified educator ${tutorName} (${tutor.qualification || 'Educator'}) for your ${subjectStr} home tuition in ${areaStr}. Schedule: ${scheduleStr}. Coordinator Hotline: +91 6300522644.`,
+      text: `Hello ${studentName}! Platform Administrator has directly assigned ${tutorName} (${tutor.qualification || 'Educator'}) for your ${subjectStr} home tuition in ${areaStr}. Schedule: ${scheduleStr}. Coordinator Hotline: +91 6300522644.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       read: false
     };
@@ -1773,6 +1811,7 @@ export const DataProvider = ({ children }) => {
     setData(prev => ({
       ...prev,
       tuitionRequests: [newRequest, ...(prev.tuitionRequests || [])],
+      tuitions: [newActiveTuition, ...(prev.tuitions || [])],
       messages: [coordinatorMessage, tutorGreetingMessage, ...(prev.messages || [])]
     }));
 
@@ -1780,7 +1819,7 @@ export const DataProvider = ({ children }) => {
       targetRole: 'STUDENT',
       targetUserId: student.id,
       title: `Educator Assigned: ${tutorName}`,
-      message: `Coordinator assigned ${tutorName} (${tutor.qualification || 'Educator'}) for your ${subjectStr} home tuition in ${areaStr}.`,
+      message: `Coordinator directly assigned ${tutorName} (${tutor.qualification || 'Educator'}) for your ${subjectStr} home tuition in ${areaStr}. Tuition is now active.`,
       type: 'TUTOR_ASSIGNED',
       priority: 'HIGH',
       relatedTuitionId: coordId
@@ -1789,22 +1828,18 @@ export const DataProvider = ({ children }) => {
     sendNotification({
       targetRole: 'TUTOR',
       targetUserId: tutor.id,
-      title: 'New Student Coordination Assigned',
-      message: `Coordinator matched you with student ${studentName} (${gradeStr}, ${subjectStr}) in ${areaStr}. Contact: ${student.phone || 'Admin Desk'}.`,
-      type: 'ASSIGNMENT_OFFER',
-      priority: 'URGENT',
+      title: 'Direct Student Assignment Active',
+      message: `Coordinator assigned you to student ${studentName} (${gradeStr}, ${subjectStr}) in ${areaStr}. Contact: ${student.phone || 'Admin Desk'}.`,
+      type: 'TUITION_ACTIVE',
+      priority: 'HIGH',
       relatedTuitionId: coordId
     });
 
-    logActivity('Administrator', `Coordinated ${studentName} ↔ ${tutorName}`, `${coordId} (${subjectStr}, ${areaStr})`);
+    logActivity('Administrator', `Directly coordinated ${studentName} ↔ ${tutorName}`, `${coordId} (${subjectStr}, ${areaStr})`);
 
-    // Sync to backend PostgreSQL asynchronously
+    // Sync to backend PostgreSQL asynchronously (direct assignment works without tutor approval)
     (async () => {
       try {
-        await Promise.all([
-          backendApi.verifyStudent(student.id, 'APPROVED', notesStr).catch(() => null),
-          backendApi.approveTutor(tutor.id, notesStr).catch(() => null)
-        ]);
         const enqRes = await backendApi.submitEnquiry({
           studentName,
           parentName: student.parentName || '',
@@ -1831,7 +1866,7 @@ export const DataProvider = ({ children }) => {
       }
     })();
 
-    return { success: true, request: newRequest };
+    return { success: true, request: newRequest, tuition: newActiveTuition };
   };
 
   // Step 7: Complete or Cancel Tuition Request

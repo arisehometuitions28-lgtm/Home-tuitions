@@ -84,14 +84,15 @@ export const AdminMatchingView = () => {
     }
   }, [activeEnquiry]);
 
-  // Approved, active tutors only (Strict Offline Eligibility)
+  // All eligible registered tutors (no prior approval gate required; excludes only suspended/rejected)
   const approvedActiveTutors = useMemo(() => {
-    return tutors.filter(t => {
-      const isApproved = (t.status === 'APPROVED' || t.verificationStatus === 'VERIFIED') &&
+    return tutors.filter((t) => {
+      return (
         t.status !== 'SUSPENDED' &&
+        t.verificationStatus !== 'SUSPENDED' &&
         t.status !== 'REJECTED' &&
-        t.isActive !== false;
-      return isApproved;
+        t.verificationStatus !== 'REJECTED'
+      );
     });
   }, [tutors]);
 
@@ -369,7 +370,7 @@ export const AdminMatchingView = () => {
                           disabled={isAssigning}
                           style={{ gap: '6px' }}
                         >
-                          <Send size={13} /> Assign Approved Tutor
+                          <Send size={13} /> Direct Assign Tutor
                         </button>
                       </div>
                     </div>

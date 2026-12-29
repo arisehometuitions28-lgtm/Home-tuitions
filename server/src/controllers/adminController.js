@@ -1457,10 +1457,10 @@ export async function assignTutorToRequestDirect(req, res, next) {
       return res.status(404).json({ success: false, message: 'Tutor not found' });
     }
 
-    if (tutor.verificationStatus !== 'APPROVED') {
+    if (tutor.verificationStatus === 'SUSPENDED' || tutor.verificationStatus === 'REJECTED') {
       return res.status(400).json({
         success: false,
-        message: `Security Policy Violation: Only approved tutors can be assigned to home tuitions. Tutor status is currently: ${tutor.verificationStatus}`
+        message: `Tutor ${tutor.fullName} is ${tutor.verificationStatus.toLowerCase()} and cannot be assigned.`
       });
     }
 
@@ -1473,7 +1473,8 @@ export async function assignTutorToRequestDirect(req, res, next) {
         studentId: request.studentId || null,
         tutorId: tutor.id,
         assignedBy: req.user?.email || 'admin@arisehometuitions.com',
-        status: 'PROPOSED',
+        status: 'ACTIVE',
+        startDate: new Date(),
         coordinatorNotes: notes || `Directly assigned to request ${request.requestNumber}`,
         monthlyFee: monthlyFee ? Number(monthlyFee) : (tutor.feePerMonth || null)
       },
@@ -1486,7 +1487,7 @@ export async function assignTutorToRequestDirect(req, res, next) {
 
     await prisma.tuitionRequest.update({
       where: { id: request.id },
-      data: { status: 'assigned' }
+      data: { status: 'active' }
     });
 
     if (request.enquiryId) {
