@@ -118,6 +118,7 @@ export const AdminLayout = ({
     rejectTuitionRequest,
     requestMoreInfoForTuition,
     moveToTutorCoordination,
+    confirmAssignmentAndClearActive,
     sendNotification
   } = useData() || {};
 
@@ -326,10 +327,10 @@ export const AdminLayout = ({
       csvData = "ID,Name,Qualification,University,Experience,Rating,Fee,Status\n" +
         (tutors || []).map(t => `"${t?.id || ''}","${t?.fullName || t?.name || ''}","${t?.qualification || ''}","${t?.university || ''}","${t?.experienceYears || ''}","${t?.rating || ''}","${t?.feePerMonth || ''}","${t?.verificationStatus || t?.status || ''}"`).join("\n");
     } else if (reportType === 'TUITIONS') {
-      csvData = "ID,Student,Tutor,Subject,Class,Date,Time,MonthlyFee,PlatformFee,FirstMonth50Pct,ClassesCompleted,Status\n" +
+      csvData = "ID,Student,Tutor,Subject,Class,Date,Time,MonthlyFee,PlatformFee,FirstMonth50Pct,Status\n" +
         (tuitions || []).map(t => {
           const fee = Number(t?.monthlyFeeVal || t?.monthlyFee || 5000) || 5000;
-          return `"${t?.id || ''}","${t?.studentName || ''}","${t?.tutorName || ''}","${t?.subject || ''}","${t?.classGrade || ''}","${t?.startDate || ''}","${t?.startTime || ''}","₹${fee}","₹0","₹${Math.round(fee * 0.5)}","${t?.completedClassesCount || 0}","${t?.status || ''}"`;
+          return `"${t?.id || ''}","${t?.studentName || ''}","${t?.tutorName || ''}","${t?.subject || ''}","${t?.classGrade || ''}","${t?.startDate || ''}","${t?.startTime || ''}","₹${fee}","₹0","₹${Math.round(fee * 0.5)}","${t?.status || ''}"`;
         }).join("\n");
     } else {
       csvData = "TransactionID,TuitionID,Student,Tutor,Amount,Date,Method,Status\n" +
@@ -1248,54 +1249,73 @@ export const AdminLayout = ({
                       <th>Date &amp; Time</th>
                       <th>Monthly Fee</th>
                       <th>1st Month (50%) / Platform Fee</th>
-                      <th>Classes Done</th>
                       <th>Schedule</th>
                       <th>Status</th>
                       <th style={{ textAlign: 'right' }}>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {tuitions.map(tuition => {
-                      const monthlyFeeNum = Number(tuition.monthlyFeeVal || tuition.monthlyFee || 5000) || 5000;
-                      const firstMonthAmt = tuition.firstMonthCommission ?? Math.round(monthlyFeeNum * 0.5);
-                      return (
-                        <tr key={tuition.id}>
-                          <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--primary)' }}>{tuition.id}</td>
-                          <td>
-                            <strong>{tuition.studentName}</strong>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{tuition.parentName || tuition.areaLocality || ''}</div>
-                          </td>
-                          <td>
-                            <strong>{tuition.tutorName}</strong>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--primary)' }}>ID: {tuition.tutorId}</div>
-                          </td>
-                          <td>
-                            <strong>{tuition.subject}</strong>
-                            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{tuition.classGrade} ({tuition.board})</div>
-                          </td>
-                          <td style={{ whiteSpace: 'nowrap' }}>
-                            <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{tuition.startDate || '17/11/2026'}</div>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{tuition.startTime || '10:30 AM'}</div>
-                          </td>
-                          <td style={{ color: '#10b981', fontWeight: 800 }}>₹{monthlyFeeNum.toLocaleString('en-IN')}/mo</td>
-                          <td>
-                            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)' }}>1st Month (50%): ₹{firstMonthAmt.toLocaleString('en-IN')}</div>
-                            <div style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 600 }}>Platform Fee: ₹0</div>
-                          </td>
-                          <td>{tuition.completedClassesCount || 0} / {tuition.totalPlannedClasses || tuition.totalClassesCount || 20}</td>
-                          <td style={{ fontSize: '0.78rem' }}>{tuition.schedule}</td>
-                          <td><Badge status={tuition.status} /></td>
-                          <td style={{ textAlign: 'right' }}>
-                            <button
-                              className="btn btn-secondary btn-sm"
-                              onClick={() => setSelectedTuition(tuition)}
-                            >
-                              <Eye size={13} /> Details
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
+                    {(tuitions || []).filter(t => (t?.status || '').toUpperCase() === 'ACTIVE').length === 0 ? (
+                      <tr>
+                        <td colSpan="10" style={{ textAlign: 'center', padding: '44px 16px', color: 'var(--text-muted)' }}>
+                          <strong>Active Tuitions: 0</strong> — No active tuitions currently pending confirmation.
+                        </td>
+                      </tr>
+                    ) : (
+                      (tuitions || []).filter(t => (t?.status || '').toUpperCase() === 'ACTIVE').map(tuition => {
+                        const monthlyFeeNum = Number(tuition.monthlyFeeVal || tuition.monthlyFee || 5000) || 5000;
+                        const firstMonthAmt = tuition.firstMonthCommission ?? Math.round(monthlyFeeNum * 0.5);
+                        return (
+                          <tr key={tuition.id}>
+                            <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--primary)' }}>{tuition.id}</td>
+                            <td>
+                              <strong>{tuition.studentName}</strong>
+                              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{tuition.parentName || tuition.areaLocality || ''}</div>
+                            </td>
+                            <td>
+                              <strong>{tuition.tutorName}</strong>
+                              <div style={{ fontSize: '0.72rem', color: 'var(--primary)' }}>ID: {tuition.tutorId}</div>
+                            </td>
+                            <td>
+                              <strong>{tuition.subject}</strong>
+                              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{tuition.classGrade} ({tuition.board})</div>
+                            </td>
+                            <td style={{ whiteSpace: 'nowrap' }}>
+                              <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{tuition.startDate || '17/11/2026'}</div>
+                              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{tuition.startTime || '10:30 AM'}</div>
+                            </td>
+                            <td style={{ color: '#10b981', fontWeight: 800 }}>₹{monthlyFeeNum.toLocaleString('en-IN')}/mo</td>
+                            <td>
+                              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)' }}>1st Month (50%): ₹{firstMonthAmt.toLocaleString('en-IN')}</div>
+                              <div style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 600 }}>Platform Fee: ₹0</div>
+                            </td>
+                            <td style={{ fontSize: '0.78rem' }}>{tuition.schedule}</td>
+                            <td><Badge status={tuition.status} /></td>
+                            <td style={{ textAlign: 'right' }}>
+                              <div style={{ display: 'inline-flex', gap: '6px' }}>
+                                <button
+                                  className="btn btn-success btn-sm"
+                                  onClick={() => {
+                                    if (confirmAssignmentAndClearActive) {
+                                      confirmAssignmentAndClearActive(tuition.id);
+                                      toast.success(`Assignment confirmed for ${tuition.studentName} ↔ ${tuition.tutorName}! Active Tuitions updated to 0.`);
+                                    }
+                                  }}
+                                >
+                                  <CheckCircle size={13} /> Confirm Assignment
+                                </button>
+                                <button
+                                  className="btn btn-secondary btn-sm"
+                                  onClick={() => setSelectedTuition(tuition)}
+                                >
+                                  <Eye size={13} /> Details
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
                   </tbody>
                 </table>
               </div>

@@ -96,8 +96,7 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
     return s === 'ASSIGNMENT_CONFIRMED' || s === 'CONFIRMED' || s === 'TUTOR SELECTED';
   }).length;
 
-  const activeTuitionArrangements = (tuitions || []).filter(t => t?.status === 'ACTIVE').length +
-    (tuitionRequests || []).filter(r => (r?.status || '').toUpperCase() === 'TUITION_ACTIVE').length;
+  const activeTuitionArrangements = (tuitions || []).filter(t => t?.status === 'ACTIVE').length;
 
   const completedOrClosedRequests = (tuitionRequests || []).filter(r => {
     const s = (r?.status || '').toUpperCase();

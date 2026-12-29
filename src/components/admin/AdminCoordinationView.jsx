@@ -33,6 +33,7 @@ export const AdminCoordinationView = () => {
     tutors = [],
     assignTutorToRequest,
     coordinateStudentAndTutor,
+    confirmAssignmentAndClearActive,
     updateTutorVerification,
     tutorRespondToAssignment,
     activateTuitionFromRequest,
@@ -267,7 +268,9 @@ export const AdminCoordinationView = () => {
       return;
     }
 
-    if (tutorRespondToAssignment) {
+    if (confirm && confirmAssignmentAndClearActive) {
+      confirmAssignmentAndClearActive(activeRequest.id);
+    } else if (tutorRespondToAssignment) {
       tutorRespondToAssignment(
         activeRequest.id,
         tutorId,
@@ -275,7 +278,7 @@ export const AdminCoordinationView = () => {
         confirm ? 'Assignment manually confirmed by Administrator.' : 'Administrator reset assignment.'
       );
     }
-    toast.success(confirm ? 'Assignment confirmed! Ready to activate.' : 'Assignment declined and reset.');
+    toast.success(confirm ? 'Assignment confirmed! Active Tuitions updated.' : 'Assignment declined and reset.');
   };
 
   const handleActivateTuition = () => {

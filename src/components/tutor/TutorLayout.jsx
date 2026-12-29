@@ -349,10 +349,6 @@ export const TutorLayout = ({ isSidebarOpen, onCloseSidebar, onOpenNotifications
                           <span style={{ color: 'var(--text-muted)' }}>Monthly Fee:</span>
                           <strong style={{ color: '#10b981' }}>₹{(Number(prog.monthlyFeeVal || prog.monthlyFee || 5000) || 5000).toLocaleString('en-IN')}/mo</strong>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '6px' }}>
-                          <span style={{ color: 'var(--text-muted)' }}>Classes Conducted:</span>
-                          <strong>{prog.completedClassesCount || 0} / {prog.totalPlannedClasses || prog.totalClassesCount || 20}</strong>
-                        </div>
                       </div>
 
                       <div style={{ marginTop: '20px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>

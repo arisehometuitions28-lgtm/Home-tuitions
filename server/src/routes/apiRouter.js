@@ -9,7 +9,7 @@ import publicRoutes from './publicRoutes.js';
 import enquiryRoutes from './enquiryRoutes.js';
 import adminRoutes from './adminRoutes.js';
 import aiRoutes from './aiRoutes.js';
-import { sendTelegramNotification } from '../services/telegramService.js';
+import { sendTelegramNotification, sendFirstMonthCompletionAlert } from '../services/telegramService.js';
 
 const apiRouter = Router();
 
@@ -69,6 +69,16 @@ apiRouter.post('/telegram-enquiry', async (req, res) => {
   try {
     const result = await sendTelegramNotification(req.body);
     res.status(200).json({ success: true, data: result });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Direct 1st Month Completion Telegram Alert Endpoint
+apiRouter.post('/telegram-first-month', async (req, res) => {
+  try {
+    const result = await sendFirstMonthCompletionAlert(req.body || {});
+    res.status(result.success ? 200 : 500).json({ success: result.success, data: result });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }

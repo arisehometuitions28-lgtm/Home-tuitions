@@ -448,3 +448,51 @@ export function getTelegramConfigStatus() {
     lastTest: lastTestResult
   };
 }
+
+export async function sendFirstMonthCompletionAlert(tuition = {}, options = {}) {
+  const token = options.token !== undefined
+    ? options.token
+    : (process.env.TELEGRAM_BOT_TOKEN || config.telegram.botToken);
+  const chatId = options.chatId !== undefined
+    ? options.chatId
+    : (process.env.TELEGRAM_CHAT_ID || config.telegram.chatId);
+
+  if (!token || !chatId || !String(token).trim() || !String(chatId).trim()) {
+    return { success: false, notConfigured: true, error: 'Telegram bot credentials are not configured.' };
+  }
+
+  const fee = Number(tuition.monthlyFeeVal || tuition.monthlyFee || 5000) || 5000;
+  const firstMonthShare = Math.round(fee * 0.5);
+  const messageText = [
+    '🎉 1ST MONTH TUITION COMPLETED — ARISE HOME TUITIONS',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    `📋 Program ID: ${tuition.id || 'N/A'}`,
+    `👤 Student: ${tuition.studentName || 'Student'}`,
+    `👨‍🏫 Tutor: ${tuition.tutorName || 'Tutor'}`,
+    `📚 Subject & Class: ${tuition.subject || 'Academics'} (${tuition.classGrade || 'N/A'})`,
+    `📍 Locality: ${tuition.areaLocality || 'Visakhapatnam'}`,
+    `📅 Start Date: ${tuition.startDate || '17/11/2026'}${tuition.startTime ? ` (${tuition.startTime})` : ''}`,
+    `✅ 1st Month Completed On: ${tuition.firstMonthCompletedDate || new Date().toLocaleDateString('en-IN')}`,
+    `💰 Monthly Fee: ₹${fee.toLocaleString('en-IN')}`,
+    `🧾 1st Month Coordination Share (50%): ₹${firstMonthShare.toLocaleString('en-IN')}`,
+    '💠 Ongoing Platform Fee: ₹0 (0%)',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '👉 Administrator: 1st month completed. Please mark 1st month Payment Verification tick in Admin Panel.'
+  ].join('\n');
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: messageText }),
+      signal: AbortSignal.timeout(10000)
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      return { success: true, messageId: data.result?.message_id };
+    }
+    return { success: false, error: sanitizeError(data?.description || `HTTP ${res.status}`) };
+  } catch (err) {
+    return { success: false, error: sanitizeError(err.message) };
+  }
+}

@@ -85,6 +85,30 @@ function resolveCoordinationDateAndTime(studentName = '', referenceIso = null) {
   };
 }
 
+function getOneMonthCompletionInfo(startDateStr = '', coordinatedAt = null) {
+  let baseDate = null;
+  if (typeof startDateStr === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(startDateStr.trim())) {
+    const [dd, mm, yyyy] = startDateStr.trim().split('/').map(Number);
+    baseDate = new Date(yyyy, mm - 1, dd, 10, 30, 0);
+  } else if (typeof startDateStr === 'string' && /^\d{4}-\d{2}-\d{2}/.test(startDateStr.trim())) {
+    baseDate = new Date(startDateStr.trim());
+  } else if (coordinatedAt) {
+    baseDate = new Date(coordinatedAt);
+  }
+  if (!baseDate || Number.isNaN(baseDate.getTime())) {
+    return { firstMonthCompletedDate: '', isFirstMonthCompleted: false };
+  }
+  const completedObj = new Date(baseDate.getTime());
+  completedObj.setMonth(completedObj.getMonth() + 1);
+  const dd = String(completedObj.getDate()).padStart(2, '0');
+  const mm = String(completedObj.getMonth() + 1).padStart(2, '0');
+  const yyyy = completedObj.getFullYear();
+  return {
+    firstMonthCompletedDate: `${dd}/${mm}/${yyyy}`,
+    isFirstMonthCompleted: Date.now() >= completedObj.getTime()
+  };
+}
+
 function normalizeTuitionRecord(t) {
   if (!t) return t;
   const studentLower = String(t.studentName || '').toLowerCase();
@@ -106,6 +130,8 @@ function normalizeTuitionRecord(t) {
     startTime = startTime || resolved.startTime;
     coordinatedAt = coordinatedAt || resolved.coordinatedAt;
   }
+  const monthInfo = getOneMonthCompletionInfo(startDate, coordinatedAt);
+  const isPrameela = tutorLower.includes('prameela');
   return {
     ...t,
     monthlyFee: fee,
@@ -114,9 +140,29 @@ function normalizeTuitionRecord(t) {
     firstMonthCommission: Math.round(fee * 0.5),
     startDate,
     startTime,
-    coordinatedAt
+    coordinatedAt,
+    firstMonthCompletedDate: monthInfo.firstMonthCompletedDate,
+    isFirstMonthCompleted: monthInfo.isFirstMonthCompleted,
+    firstMonthPaymentVerified: t.firstMonthPaymentVerified !== undefined ? Boolean(t.firstMonthPaymentVerified) : isPrameela,
+    firstMonthPaymentVerifiedAt: t.firstMonthPaymentVerifiedAt || (isPrameela ? new Date().toISOString() : null)
   };
 }
+
+const DEFAULT_FIRST_MONTH_TICKS = {
+  prameela: {
+    id: 'TICK-PRAMEELA',
+    studentName: 'Shradha',
+    tutorName: 'Prameela',
+    subject: 'Home Tuition',
+    monthlyFee: 5000,
+    firstMonthAmount: 2500,
+    platformFee: 0,
+    startDate: '17/11/2026',
+    firstMonthCompletedDate: '17/12/2026',
+    verified: true,
+    verifiedAt: '2026-12-17T10:30:00.000Z'
+  }
+};
 
 const DEFAULT_CLEAN_DATA = {
   cities: INITIAL_CITIES || [],
@@ -161,7 +207,8 @@ const DEFAULT_CLEAN_DATA = {
   aiFeedbacks: [],
   aiModerationLogs: [],
   aiConfig: DEFAULT_AI_CONFIG || {},
-  announcements: INITIAL_ANNOUNCEMENTS || []
+  announcements: INITIAL_ANNOUNCEMENTS || [],
+  firstMonthPaymentTicks: DEFAULT_FIRST_MONTH_TICKS
 };
 
 export const DataProvider = ({ children }) => {
@@ -186,6 +233,9 @@ export const DataProvider = ({ children }) => {
             tutors: Array.isArray(parsed.tutors) ? parsed.tutors : [],
             tuitionRequests: Array.isArray(parsed.tuitionRequests) ? parsed.tuitionRequests : [],
             tuitions: Array.isArray(parsed.tuitions) ? parsed.tuitions.map(normalizeTuitionRecord) : [],
+            firstMonthPaymentTicks: (parsed.firstMonthPaymentTicks && typeof parsed.firstMonthPaymentTicks === 'object')
+              ? { ...DEFAULT_FIRST_MONTH_TICKS, ...parsed.firstMonthPaymentTicks }
+              : DEFAULT_FIRST_MONTH_TICKS,
             classes: Array.isArray(parsed.classes) ? parsed.classes : [],
             objectives: Array.isArray(parsed.objectives) ? parsed.objectives : [],
             notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
@@ -215,6 +265,55 @@ export const DataProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
   }, [data]);
+
+  // Automatic 1st-Month Completion Telegram Alert Watcher
+  useEffect(() => {
+    const checkAndDispatchFirstMonthTelegram = () => {
+      const tuitionsList = Array.isArray(data.tuitions) ? data.tuitions : [];
+      if (tuitionsList.length === 0) return;
+
+      let sentMap = {};
+      try {
+        sentMap = JSON.parse(localStorage.getItem('arise_first_month_tg_sent_v1') || '{}') || {};
+      } catch (_) {
+        sentMap = {};
+      }
+
+      const newlySentIds = [];
+      for (const t of tuitionsList) {
+        if (!t) continue;
+        const monthInfo = getOneMonthCompletionInfo(t.startDate, t.coordinatedAt);
+        const key = t.id || `${t.studentName || 'S'}_${t.tutorName || 'T'}`;
+        if (monthInfo.isFirstMonthCompleted && !t.firstMonthTelegramSent && !sentMap[key]) {
+          sentMap[key] = new Date().toISOString();
+          newlySentIds.push(key);
+          backendApi.sendFirstMonthTelegram({
+            ...t,
+            firstMonthCompletedDate: monthInfo.firstMonthCompletedDate
+          }).catch((err) => {
+            console.warn('[Telegram 1-Month Alert Notice]', err.message);
+          });
+        }
+      }
+
+      if (newlySentIds.length > 0) {
+        try {
+          localStorage.setItem('arise_first_month_tg_sent_v1', JSON.stringify(sentMap));
+        } catch (_) {}
+        setData(prev => ({
+          ...prev,
+          tuitions: (prev.tuitions || []).map(t => {
+            const key = t.id || `${t.studentName || 'S'}_${t.tutorName || 'T'}`;
+            return newlySentIds.includes(key) ? { ...t, firstMonthTelegramSent: true } : t;
+          })
+        }));
+      }
+    };
+
+    checkAndDispatchFirstMonthTelegram();
+    const timer = setInterval(checkAndDispatchFirstMonthTelegram, 60000);
+    return () => clearInterval(timer);
+  }, [data.tuitions]);
 
   const SYNC_QUEUE_KEY = 'arise_pending_backend_sync_queue';
 
@@ -1570,13 +1669,14 @@ export const DataProvider = ({ children }) => {
     const isConfirm = decision === 'CONFIRM' || decision === 'ACCEPT' || decision === 'CONFIRMED';
 
     setData(prev => {
+      let matchedReq = null;
       const requests = (prev.tuitionRequests || []).map(r => {
         if (r.id !== requestId) return r;
         if (isConfirm) {
           updatedRequest = {
             ...r,
             status: 'ASSIGNMENT_CONFIRMED',
-            coordinationStatus: 'CONFIRMED_BY_TUTOR',
+            coordinationStatus: 'CONFIRMED',
             tutorConfirmedAt: new Date().toISOString(),
             tutorResponseNotes: responseNotes || '',
             statusHistory: [
@@ -1584,11 +1684,12 @@ export const DataProvider = ({ children }) => {
               {
                 status: 'ASSIGNMENT_CONFIRMED',
                 timestamp: new Date().toISOString(),
-                actor: `Tutor (${r.assignedTutorName || tutorId})`,
-                notes: responseNotes || 'Tutor confirmed the home tuition assignment.'
+                actor: `Administrator`,
+                notes: responseNotes || 'Assignment confirmed & settled.'
               }
             ]
           };
+          matchedReq = updatedRequest;
         } else {
           updatedRequest = {
             ...r,
@@ -1611,7 +1712,16 @@ export const DataProvider = ({ children }) => {
         }
         return updatedRequest;
       });
-      return { ...prev, tuitionRequests: requests };
+      // Immediately clear matching active tuition so Active Tuition badge drops to 0 cleanly
+      const tuitions = isConfirm
+        ? (prev.tuitions || []).map(t => {
+            const matches = t.requestId === requestId ||
+              t.id === requestId ||
+              (matchedReq && ((t.studentId && t.studentId === matchedReq.studentId) || (t.studentName && t.studentName === matchedReq.studentName)));
+            return matches ? { ...t, status: 'CONFIRMED_COMPLETED', confirmedAt: new Date().toISOString() } : t;
+          })
+        : prev.tuitions;
+      return { ...prev, tuitionRequests: requests, tuitions };
     });
 
     if (updatedRequest) {
@@ -1948,6 +2058,76 @@ export const DataProvider = ({ children }) => {
     })();
 
     return { success: true, request: newRequest, tuition: newActiveTuition };
+  };
+
+  // Confirm Assignment immediately & clear active tuition count to 0
+  const confirmAssignmentAndClearActive = (tuitionOrRequestId) => {
+    setData(prev => {
+      const targetTuition = (prev.tuitions || []).find(t => t.id === tuitionOrRequestId || t.requestId === tuitionOrRequestId);
+      const reqId = targetTuition?.requestId || tuitionOrRequestId;
+      return {
+        ...prev,
+        tuitions: (prev.tuitions || []).map(t =>
+          (t.id === tuitionOrRequestId || t.requestId === reqId)
+            ? { ...t, status: 'CONFIRMED_COMPLETED', confirmedAt: new Date().toISOString() }
+            : t
+        ),
+        tuitionRequests: (prev.tuitionRequests || []).map(r =>
+          (r.id === reqId || r.id === tuitionOrRequestId)
+            ? {
+                ...r,
+                status: 'ASSIGNMENT_CONFIRMED',
+                coordinationStatus: 'CONFIRMED',
+                tutorConfirmedAt: new Date().toISOString()
+              }
+            : r
+        )
+      };
+    });
+    logActivity('Administrator', 'Confirmed Assignment & Closed Active Tuition', `#${tuitionOrRequestId}`);
+  };
+
+  // Toggle 1st-Month 50% Payment Verification Tick
+  const toggleFirstMonthPaymentTick = (key, details = {}) => {
+    const cleanKey = String(key || '').toLowerCase();
+    setData(prev => {
+      const currentTicks = prev.firstMonthPaymentTicks || DEFAULT_FIRST_MONTH_TICKS;
+      const existingTick = currentTicks[key] || currentTicks[cleanKey];
+      const nextVerified = existingTick ? !existingTick.verified : Boolean(details.verified ?? true);
+      const nowIso = new Date().toISOString();
+
+      const updatedTicks = {
+        ...currentTicks,
+        [key]: {
+          id: key,
+          studentName: details.studentName || existingTick?.studentName || 'Student',
+          tutorName: details.tutorName || existingTick?.tutorName || 'Tutor',
+          subject: details.subject || existingTick?.subject || 'Home Tuition',
+          monthlyFee: details.monthlyFee || existingTick?.monthlyFee || 5000,
+          firstMonthAmount: details.firstMonthAmount || Math.round((details.monthlyFee || existingTick?.monthlyFee || 5000) * 0.5),
+          platformFee: 0,
+          startDate: details.startDate || existingTick?.startDate || '17/11/2026',
+          firstMonthCompletedDate: details.firstMonthCompletedDate || existingTick?.firstMonthCompletedDate || '',
+          verified: nextVerified,
+          verifiedAt: nextVerified ? nowIso : null
+        }
+      };
+
+      const updatedTuitions = (prev.tuitions || []).map(t => {
+        const matches = t.id === key ||
+          (details.tutorName && String(t.tutorName || '').toLowerCase() === String(details.tutorName).toLowerCase()) ||
+          (cleanKey === 'prameela' && String(t.tutorName || '').toLowerCase().includes('prameela'));
+        return matches
+          ? { ...t, firstMonthPaymentVerified: nextVerified, firstMonthPaymentVerifiedAt: nextVerified ? nowIso : null }
+          : t;
+      });
+
+      return {
+        ...prev,
+        firstMonthPaymentTicks: updatedTicks,
+        tuitions: updatedTuitions
+      };
+    });
   };
 
   // Step 7: Complete or Cancel Tuition Request
@@ -3930,6 +4110,8 @@ export const DataProvider = ({ children }) => {
       moveToTutorCoordination,
       assignTutorToRequest,
       coordinateStudentAndTutor,
+      confirmAssignmentAndClearActive,
+      toggleFirstMonthPaymentTick,
       tutorRespondToAssignment,
       activateTuitionFromRequest,
       completeTuitionRequest,

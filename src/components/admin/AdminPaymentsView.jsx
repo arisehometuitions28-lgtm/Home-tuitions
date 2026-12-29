@@ -22,7 +22,12 @@ import { useData } from '../../context/DataContext';
 
 export const AdminPaymentsView = () => {
   const toast = useToast();
-  const { payments: contextPayments = [] } = useData() || {};
+  const {
+    payments: contextPayments = [],
+    tuitions: contextTuitions = [],
+    firstMonthPaymentTicks = {},
+    toggleFirstMonthPaymentTick
+  } = useData() || {};
   const [payments, setPayments] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -119,6 +124,40 @@ export const AdminPaymentsView = () => {
 
   const pendingCount = payments.filter(p => p.status === 'PENDING').length;
 
+  // Build 1st Month (50%) Verification Checklist combining saved ticks + tuitions
+  const firstMonthChecklist = React.useMemo(() => {
+    const map = new Map();
+    Object.entries(firstMonthPaymentTicks || {}).forEach(([key, entry]) => {
+      if (!entry) return;
+      map.set(key.toLowerCase(), { ...entry, tickKey: key });
+    });
+    (contextTuitions || []).forEach(t => {
+      if (!t) return;
+      const tutorLower = String(t.tutorName || '').toLowerCase();
+      const key = tutorLower.includes('prameela') ? 'prameela' : (t.id || tutorLower || 'tuition');
+      const existing = map.get(key.toLowerCase()) || {};
+      const fee = Number(t.monthlyFeeVal || t.monthlyFee || existing.monthlyFee || 5000) || 5000;
+      const isVerified = existing.verified !== undefined
+        ? existing.verified
+        : (t.firstMonthPaymentVerified !== undefined ? Boolean(t.firstMonthPaymentVerified) : tutorLower.includes('prameela'));
+      map.set(key.toLowerCase(), {
+        tickKey: existing.tickKey || key,
+        id: t.id || existing.id || key,
+        studentName: t.studentName || existing.studentName || 'Student',
+        tutorName: t.tutorName || existing.tutorName || 'Tutor',
+        subject: t.subject || existing.subject || 'Home Tuition',
+        monthlyFee: fee,
+        firstMonthAmount: Math.round(fee * 0.5),
+        platformFee: 0,
+        startDate: t.startDate || existing.startDate || '17/11/2026',
+        firstMonthCompletedDate: t.firstMonthCompletedDate || existing.firstMonthCompletedDate || '',
+        verified: isVerified,
+        verifiedAt: existing.verifiedAt || t.firstMonthPaymentVerifiedAt || null
+      });
+    });
+    return Array.from(map.values());
+  }, [firstMonthPaymentTicks, contextTuitions]);
+
   return (
     <div>
       {/* Header */}
@@ -129,7 +168,7 @@ export const AdminPaymentsView = () => {
             Tutor Payment Verification Requests
           </h1>
           <p className="dashboard-subtitle">
-            Review offline home-tuition payment records, verify bank transaction references, approve fee receipts, and track payment history.
+            Review offline home-tuition payment records, tick 1st-month (50%) fee receipts (Platform Fee: ₹0), and track verification history.
           </p>
         </div>
 
@@ -142,6 +181,77 @@ export const AdminPaymentsView = () => {
           <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
           {isLoading ? 'Syncing...' : 'Refresh Payments'}
         </button>
+      </div>
+
+      {/* 1st Month (50%) Verification Tick Checklist */}
+      <div className="glass-panel" style={{ padding: '20px', marginBottom: '20px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
+          <div>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <CheckCircle2 size={18} color="#10b981" />
+              1st Month (50%) Payment Verification Tick Mark
+            </h3>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '2px 0 0' }}>
+              Click the tick box once 1st month payment (50%) is received. Ongoing Platform Fee: ₹0.
+            </p>
+          </div>
+          <span className="badge badge-success" style={{ fontSize: '0.75rem' }}>
+            {firstMonthChecklist.filter(item => item.verified).length} / {firstMonthChecklist.length} Verified
+          </span>
+        </div>
+
+        <div style={{ overflowX: 'auto' }}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Tutor &amp; Student</th>
+                <th>Start Date</th>
+                <th>1st Month Completed</th>
+                <th>Monthly Fee</th>
+                <th>1st Month (50%)</th>
+                <th>Platform Fee</th>
+                <th style={{ textAlign: 'right' }}>1st Month Tick</th>
+              </tr>
+            </thead>
+            <tbody>
+              {firstMonthChecklist.map((item) => (
+                <tr key={item.tickKey}>
+                  <td>
+                    <strong style={{ color: 'var(--text-main)' }}>{item.tutorName}</strong>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      Student: {item.studentName} • {item.subject}
+                    </div>
+                  </td>
+                  <td style={{ fontSize: '0.82rem', fontWeight: 600 }}>{item.startDate || '17/11/2026'}</td>
+                  <td style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>{item.firstMonthCompletedDate || '—'}</td>
+                  <td style={{ fontWeight: 700 }}>₹{(item.monthlyFee || 5000).toLocaleString('en-IN')}</td>
+                  <td style={{ fontWeight: 800, color: 'var(--primary)' }}>₹{(item.firstMonthAmount || 2500).toLocaleString('en-IN')}</td>
+                  <td style={{ color: '#10b981', fontWeight: 700 }}>₹0</td>
+                  <td style={{ textAlign: 'right' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (toggleFirstMonthPaymentTick) {
+                          toggleFirstMonthPaymentTick(item.tickKey, item);
+                          toast.success(
+                            item.verified
+                              ? `Unchecked 1st-month tick for ${item.tutorName}`
+                              : `✓ 1st-month payment ticked & verified for ${item.tutorName}!`
+                          );
+                        }
+                      }}
+                      className={`btn btn-sm ${item.verified ? 'btn-success' : 'btn-secondary'}`}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 800 }}
+                    >
+                      <CheckCircle2 size={14} />
+                      {item.verified ? '✓ Paid (Ticked)' : 'Mark Tick'}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Error Banner */}

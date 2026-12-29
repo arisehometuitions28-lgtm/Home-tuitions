@@ -575,6 +575,14 @@ class BackendApiService {
   async removePresentUpdate() {
     return this.request('/admin/announcements/remove-present', { method: 'POST' });
   }
+
+  async sendFirstMonthTelegram(tuitionPayload) {
+    return this.request('/telegram-first-month', {
+      method: 'POST',
+      forceNetwork: true,
+      body: JSON.stringify(tuitionPayload)
+    });
+  }
 }
 
 export const backendApi = new BackendApiService();
