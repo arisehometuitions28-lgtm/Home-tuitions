@@ -32,20 +32,21 @@ export const INVOICE_STATUSES = {
  * Calculates complete fee breakdown with promo coupon discounts and GST
  */
 export function calculateCompleteFeeBreakdown({
-  tuitionMonthlyFeeRupees = 6000,
+  tuitionMonthlyFeeRupees = 5000,
   couponCode = '',
-  commissionPercent = 15
+  commissionPercent = 0
 }) {
   const baseFeePaise = toPaise(tuitionMonthlyFeeRupees);
   
   // 1. Promo Discount
   const { discountPaise, appliedCoupon, finalPaise: discountedBasePaise } = applyDiscount(baseFeePaise, couponCode);
 
-  // 2. Platform Commission
-  const commRule = { ...DEFAULT_COMMISSION_RULE, percentage: Number(commissionPercent) || 15 };
+  // 2. Platform Fee (₹0 / 0%) & First-Month 50% Commission
+  const pct = Number(commissionPercent ?? 0);
+  const commRule = { ...DEFAULT_COMMISSION_RULE, percentage: Number.isNaN(pct) ? 0 : pct };
   const commBreakdown = calculateCommission(discountedBasePaise, commRule);
 
-  // 3. GST Tax on Platform Commission
+  // 3. GST Tax on Platform Commission (0 when platform fee is 0)
   const taxBreakdown = calculateTax({
     taxableAmountPaise: commBreakdown.commissionPaise,
     stateOfSupply: 'Andhra Pradesh'
@@ -61,6 +62,8 @@ export function calculateCompleteFeeBreakdown({
     discountedBasePaise,
     commissionPercent: commBreakdown.effectivePercentage,
     platformFeePaise: commBreakdown.commissionPaise,
+    firstMonthCommissionPaise: commBreakdown.firstMonthCommissionPaise,
+    firstMonthPercent: 50,
     gstPaise: taxBreakdown.totalTaxPaise,
     cgstPaise: taxBreakdown.cgstPaise,
     sgstPaise: taxBreakdown.sgstPaise,
@@ -71,6 +74,7 @@ export function calculateCompleteFeeBreakdown({
     baseFeeRupees: toRupees(baseFeePaise),
     discountRupees: toRupees(discountPaise),
     platformFeeRupees: toRupees(commBreakdown.commissionPaise),
+    firstMonthCommissionRupees: toRupees(commBreakdown.firstMonthCommissionPaise),
     gstRupees: toRupees(taxBreakdown.totalTaxPaise),
     totalStudentPayableRupees: toRupees(totalStudentPayablePaise),
     tutorNetEarningsRupees: toRupees(commBreakdown.tutorNetEarningsPaise),
@@ -86,7 +90,7 @@ export function calculateCompleteFeeBreakdown({
 /**
  * Backward compatibility wrapper for Phase 4 functions
  */
-export function calculateFeeBreakdown(tuitionMonthlyFee = 6000, commissionPercent = 15) {
+export function calculateFeeBreakdown(tuitionMonthlyFee = 5000, commissionPercent = 0) {
   const result = calculateCompleteFeeBreakdown({
     tuitionMonthlyFeeRupees: tuitionMonthlyFee,
     commissionPercent
@@ -95,6 +99,8 @@ export function calculateFeeBreakdown(tuitionMonthlyFee = 6000, commissionPercen
     baseFee: result.baseFeeRupees,
     commissionPercent: result.commissionPercent,
     platformFee: result.platformFeeRupees,
+    firstMonthCommission: result.firstMonthCommissionRupees,
+    firstMonthPercent: 50,
     gstOnPlatformFee: result.gstRupees,
     totalStudentPayable: result.totalStudentPayableRupees,
     tutorNetEarnings: result.tutorNetEarningsRupees
@@ -110,11 +116,11 @@ export function generateInvoice({
   tutor,
   periodMonth = 'April 2026',
   couponCode = '',
-  commissionPercent = 15,
+  commissionPercent = 0,
   status = INVOICE_STATUSES.ISSUED
 }) {
   const breakdown = calculateCompleteFeeBreakdown({
-    tuitionMonthlyFeeRupees: tuition?.monthlyFee || tuition?.feePerMonth || 6000,
+    tuitionMonthlyFeeRupees: tuition?.monthlyFee || tuition?.feePerMonth || 5000,
     couponCode,
     commissionPercent
   });
@@ -366,8 +372,8 @@ export function computeTutorEarnings(tutorId, tuitions = [], payments = [], tran
   let paidEarnings = 0;
 
   tutorPayments.forEach(p => {
-    const amt = p.amount || 6000;
-    const net = Math.round(amt * 0.85);
+    const amt = p.amount || 5000;
+    const net = Math.round(amt);
     if (p.status === 'SUCCEEDED' || p.status === 'PAID') {
       paidEarnings += net;
       totalEarnings += net;
@@ -375,8 +381,9 @@ export function computeTutorEarnings(tutorId, tuitions = [], payments = [], tran
   });
 
   if (totalEarnings === 0 && tutorTuitions.length > 0) {
-    totalEarnings = 10200;
-    paidEarnings = 5100;
+    const base = Number(tutorTuitions[0]?.monthlyFeeVal || tutorTuitions[0]?.monthlyFee || 5000) || 5000;
+    totalEarnings = base;
+    paidEarnings = Math.round(base * 0.5);
   }
 
   return {
@@ -384,6 +391,6 @@ export function computeTutorEarnings(tutorId, tuitions = [], payments = [], tran
     paidEarnings,
     availableBalance: totalEarnings - paidEarnings,
     pendingEarnings: totalEarnings - paidEarnings,
-    thisMonth: 5100
+    thisMonth: totalEarnings
   };
 }

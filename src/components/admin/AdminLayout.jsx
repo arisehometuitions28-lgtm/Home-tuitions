@@ -194,7 +194,7 @@ export const AdminLayout = ({
   const [settingsForm, setSettingsForm] = useState(() => ({
     platformName: 'Arise Home Tuitions',
     tagline: 'Arise. Learn. Achieve.',
-    commissionRate: platformSettings?.commissionRate || 15,
+    commissionRate: platformSettings?.commissionRate ?? platformSettings?.commissionPercent ?? 0,
     matchThreshold: platformSettings?.minMatchingThreshold || 75,
     autoApproveTutors: false,
     requireGuardianPhone: true,
@@ -326,8 +326,11 @@ export const AdminLayout = ({
       csvData = "ID,Name,Qualification,University,Experience,Rating,Fee,Status\n" +
         (tutors || []).map(t => `"${t?.id || ''}","${t?.fullName || t?.name || ''}","${t?.qualification || ''}","${t?.university || ''}","${t?.experienceYears || ''}","${t?.rating || ''}","${t?.feePerMonth || ''}","${t?.verificationStatus || t?.status || ''}"`).join("\n");
     } else if (reportType === 'TUITIONS') {
-      csvData = "ID,Student,Tutor,Subject,Class,MonthlyFee,ProgressPct,ClassesCompleted,Status\n" +
-        (tuitions || []).map(t => `"${t?.id || ''}","${t?.studentName || ''}","${t?.tutorName || ''}","${t?.subject || ''}","${t?.classGrade || ''}","${t?.monthlyFee || ''}","${t?.progressPercent || 0}%","${t?.completedClassesCount || 0}","${t?.status || ''}"`).join("\n");
+      csvData = "ID,Student,Tutor,Subject,Class,Date,Time,MonthlyFee,PlatformFee,FirstMonth50Pct,ClassesCompleted,Status\n" +
+        (tuitions || []).map(t => {
+          const fee = Number(t?.monthlyFeeVal || t?.monthlyFee || 5000) || 5000;
+          return `"${t?.id || ''}","${t?.studentName || ''}","${t?.tutorName || ''}","${t?.subject || ''}","${t?.classGrade || ''}","${t?.startDate || ''}","${t?.startTime || ''}","₹${fee}","₹0","₹${Math.round(fee * 0.5)}","${t?.completedClassesCount || 0}","${t?.status || ''}"`;
+        }).join("\n");
     } else {
       csvData = "TransactionID,TuitionID,Student,Tutor,Amount,Date,Method,Status\n" +
         (payments || []).map(p => `"${p?.id || ''}","${p?.tuitionId || ''}","${p?.studentName || ''}","${p?.tutorName || ''}","${p?.amount || ''}","${p?.date || ''}","${p?.method || ''}","${p?.status || ''}"`).join("\n");
@@ -1230,7 +1233,7 @@ export const AdminLayout = ({
               <div className="dashboard-header">
                 <div>
                   <h1 style={{ fontSize: '1.6rem', fontWeight: 800 }}>Active Tuition Programs</h1>
-                  <p className="dashboard-subtitle">Real-time monitoring of connected tuition programs, milestone progress, and attendance rates.</p>
+                  <p className="dashboard-subtitle">Active tuition details with coordination date &amp; time, ₹0 platform fee, and direct 50% first-month policy.</p>
                 </div>
               </div>
 
@@ -1241,9 +1244,10 @@ export const AdminLayout = ({
                       <th>Program ID</th>
                       <th>Student</th>
                       <th>Tutor</th>
-                      <th>Subject & Grade</th>
+                      <th>Subject &amp; Grade</th>
+                      <th>Date &amp; Time</th>
                       <th>Monthly Fee</th>
-                      <th>Progress %</th>
+                      <th>1st Month (50%) / Platform Fee</th>
                       <th>Classes Done</th>
                       <th>Schedule</th>
                       <th>Status</th>
@@ -1251,43 +1255,47 @@ export const AdminLayout = ({
                     </tr>
                   </thead>
                   <tbody>
-                    {tuitions.map(tuition => (
-                      <tr key={tuition.id}>
-                        <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--primary)' }}>{tuition.id}</td>
-                        <td>
-                          <strong>{tuition.studentName}</strong>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{tuition.parentName}</div>
-                        </td>
-                        <td>
-                          <strong>{tuition.tutorName}</strong>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--primary)' }}>ID: {tuition.tutorId}</div>
-                        </td>
-                        <td>
-                          <strong>{tuition.subject}</strong>
-                          <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{tuition.classGrade} ({tuition.board})</div>
-                        </td>
-                        <td style={{ color: '#10b981', fontWeight: 700 }}>{tuition.monthlyFee}</td>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <div className="progress-bar-bg" style={{ width: '80px', height: '6px' }}>
-                              <div className="progress-bar-fill" style={{ width: `${tuition.progressPercent}%` }} />
-                            </div>
-                            <span style={{ fontSize: '0.76rem', fontWeight: 700 }}>{tuition.progressPercent}%</span>
-                          </div>
-                        </td>
-                        <td>{tuition.completedClassesCount} / {tuition.totalPlannedClasses || 36}</td>
-                        <td style={{ fontSize: '0.78rem' }}>{tuition.schedule}</td>
-                        <td><Badge status={tuition.status} /></td>
-                        <td style={{ textAlign: 'right' }}>
-                          <button
-                            className="btn btn-secondary btn-sm"
-                            onClick={() => setSelectedTuition(tuition)}
-                          >
-                            <Eye size={13} /> Details
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
+                    {tuitions.map(tuition => {
+                      const monthlyFeeNum = Number(tuition.monthlyFeeVal || tuition.monthlyFee || 5000) || 5000;
+                      const firstMonthAmt = tuition.firstMonthCommission ?? Math.round(monthlyFeeNum * 0.5);
+                      return (
+                        <tr key={tuition.id}>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--primary)' }}>{tuition.id}</td>
+                          <td>
+                            <strong>{tuition.studentName}</strong>
+                            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{tuition.parentName || tuition.areaLocality || ''}</div>
+                          </td>
+                          <td>
+                            <strong>{tuition.tutorName}</strong>
+                            <div style={{ fontSize: '0.72rem', color: 'var(--primary)' }}>ID: {tuition.tutorId}</div>
+                          </td>
+                          <td>
+                            <strong>{tuition.subject}</strong>
+                            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{tuition.classGrade} ({tuition.board})</div>
+                          </td>
+                          <td style={{ whiteSpace: 'nowrap' }}>
+                            <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{tuition.startDate || '17/11/2026'}</div>
+                            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{tuition.startTime || '10:30 AM'}</div>
+                          </td>
+                          <td style={{ color: '#10b981', fontWeight: 800 }}>₹{monthlyFeeNum.toLocaleString('en-IN')}/mo</td>
+                          <td>
+                            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)' }}>1st Month (50%): ₹{firstMonthAmt.toLocaleString('en-IN')}</div>
+                            <div style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 600 }}>Platform Fee: ₹0</div>
+                          </td>
+                          <td>{tuition.completedClassesCount || 0} / {tuition.totalPlannedClasses || tuition.totalClassesCount || 20}</td>
+                          <td style={{ fontSize: '0.78rem' }}>{tuition.schedule}</td>
+                          <td><Badge status={tuition.status} /></td>
+                          <td style={{ textAlign: 'right' }}>
+                            <button
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => setSelectedTuition(tuition)}
+                            >
+                              <Eye size={13} /> Details
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -1925,7 +1933,7 @@ export const AdminLayout = ({
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="adminlayout-platform-commission-rate" className="form-label">Platform Commission Rate (%)</label>
+                    <label htmlFor="adminlayout-platform-commission-rate" className="form-label">Ongoing Platform Fee (%) — Direct 50% First Month Only</label>
                     <input
                       id="adminlayout-platform-commission-rate" name="platformCommissionRate"
                       type="number"
@@ -1933,6 +1941,9 @@ export const AdminLayout = ({
                       value={settingsForm.commissionRate}
                       onChange={(e) => setSettingsForm(prev => ({ ...prev, commissionRate: Number(e.target.value) }))}
                     />
+                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                      Default: 0% ongoing platform fee. Direct 50% applies on the 1st month only for every tuition.
+                    </span>
                   </div>
                 </div>
 

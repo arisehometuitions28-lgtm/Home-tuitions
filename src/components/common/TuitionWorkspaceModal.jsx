@@ -65,7 +65,8 @@ export const TuitionWorkspaceModal = ({
   const tuitionInvoices = invoices.filter(i => i.tuitionId === tuition.id || i.studentId === tuition.studentId);
   const tuitionReviews = reviews.filter(r => r.tuitionId === tuition.id || (r.tutorId === tuition.tutorId && r.studentId === tuition.studentId));
 
-  const feeBreakdown = calculateFeeBreakdown(tuition.monthlyFeeVal || 6000);
+  const monthlyFeeNum = Number(tuition.monthlyFeeVal || tuition.monthlyFee || 5000) || 5000;
+  const feeBreakdown = calculateFeeBreakdown(monthlyFeeNum, 0);
 
   // Status transition handler
   const handleTransition = (targetStatus) => {
@@ -234,8 +235,8 @@ export const TuitionWorkspaceModal = ({
                     <strong style={{ color: 'var(--text-main)' }}>{tuition.locality || 'MVP Colony, Visakhapatnam'}</strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: 'var(--text-muted)' }}>Commenced On:</span>
-                    <strong style={{ color: 'var(--text-main)' }}>{tuition.startDate || 'Feb 2026'}</strong>
+                    <span style={{ color: 'var(--text-muted)' }}>Date &amp; Time:</span>
+                    <strong style={{ color: 'var(--text-main)' }}>{tuition.startDate || '17/11/2026'}{tuition.startTime ? ` • ${tuition.startTime}` : ''}</strong>
                   </div>
                 </div>
               </div>
@@ -251,31 +252,16 @@ export const TuitionWorkspaceModal = ({
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: 'var(--text-muted)' }}>Monthly Fee:</span>
-                    <strong style={{ color: 'var(--accent)' }}>₹{(tuition.monthlyFeeVal || 6000).toLocaleString('en-IN')}/mo</strong>
+                    <strong style={{ color: 'var(--accent)' }}>₹{monthlyFeeNum.toLocaleString('en-IN')}/mo</strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: 'var(--text-muted)' }}>Weekly Frequency:</span>
                     <strong style={{ color: 'var(--text-main)' }}>{tuition.schedule || '3 Classes/Week'}</strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: 'var(--text-muted)' }}>Attendance Rate:</span>
-                    <strong style={{ color: 'var(--color-success)' }}>{tuition.attendanceRate || 96}%</strong>
+                    <span style={{ color: 'var(--text-muted)' }}>Platform Fee:</span>
+                    <strong style={{ color: 'var(--color-success)' }}>₹0 (0%) • 1st Month 50% Only</strong>
                   </div>
-                </div>
-              </div>
-
-              {/* Progress Summary Card */}
-              <div className="glass-panel" style={{ padding: '20px', gridColumn: '1 / -1' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                    Curriculum Syllabus Completion
-                  </span>
-                  <span style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--accent)' }}>
-                    {tuition.progressPercent || 72}%
-                  </span>
-                </div>
-                <div style={{ height: '8px', background: 'var(--border-subtle)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
-                  <div style={{ width: `${tuition.progressPercent || 72}%`, height: '100%', background: 'linear-gradient(90deg, var(--saffron-500), var(--gold-500))' }} />
                 </div>
               </div>
             </div>
@@ -480,12 +466,12 @@ export const TuitionWorkspaceModal = ({
                     <strong style={{ fontSize: '1.1rem', color: 'var(--text-main)' }}>₹{feeBreakdown.baseFee.toLocaleString('en-IN')}</strong>
                   </div>
                   <div>
-                    <span style={{ color: 'var(--text-muted)', display: 'block' }}>Platform Service Fee (15%)</span>
-                    <strong style={{ fontSize: '1.1rem', color: 'var(--ocean-400)' }}>₹{feeBreakdown.platformFee.toLocaleString('en-IN')}</strong>
+                    <span style={{ color: 'var(--text-muted)', display: 'block' }}>Ongoing Platform Fee</span>
+                    <strong style={{ fontSize: '1.1rem', color: 'var(--ocean-400)' }}>₹0 (0%)</strong>
                   </div>
                   <div>
-                    <span style={{ color: 'var(--text-muted)', display: 'block' }}>Tutor Net Payout (85%)</span>
-                    <strong style={{ fontSize: '1.1rem', color: 'var(--color-success)' }}>₹{feeBreakdown.tutorNetEarnings.toLocaleString('en-IN')}</strong>
+                    <span style={{ color: 'var(--text-muted)', display: 'block' }}>1st Month Only (50%)</span>
+                    <strong style={{ fontSize: '1.1rem', color: 'var(--color-success)' }}>₹{Math.round(feeBreakdown.baseFee * 0.5).toLocaleString('en-IN')}</strong>
                   </div>
                 </div>
               </div>

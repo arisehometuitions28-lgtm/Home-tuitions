@@ -170,7 +170,7 @@ export const InvoiceReceiptModal = ({
                   <td>
                     <strong>Digital Platform Facilitation & Quality Oversight</strong>
                     <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                      15% platform facilitation, student tracking & background verification
+                      Platform fee ₹0 ongoing • First-month 50% coordination fee
                     </div>
                   </td>
                   <td style={{ fontFamily: 'var(--font-mono)' }}>999293</td>

@@ -54,6 +54,70 @@ const DataContext = createContext();
 const LOCAL_STORAGE_KEY = 'arise_home_tuitions_clean_v10';
 const LEGACY_STORAGE_KEY = 'arisetutor_database_v6_phase6';
 
+function parseMonthlyFeeRupees(val, fallback = 5000) {
+  if (typeof val === 'number' && !Number.isNaN(val) && val > 0) return val;
+  if (typeof val === 'string') {
+    const digits = Number(val.replace(/[^\d]/g, ''));
+    if (!Number.isNaN(digits) && digits > 0) return digits;
+  }
+  return fallback;
+}
+
+function resolveCoordinationDateAndTime(studentName = '', referenceIso = null) {
+  const isShradha = String(studentName || '').toLowerCase().includes('shradha');
+  if (isShradha) {
+    return {
+      startDate: '17/11/2026',
+      startTime: '10:30 AM',
+      coordinatedAt: '2026-11-17T05:00:00.000Z'
+    };
+  }
+  // Automatically backdate new coordinations by 3 days
+  const dt = referenceIso ? new Date(referenceIso) : new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+  const dd = String(dt.getDate()).padStart(2, '0');
+  const mm = String(dt.getMonth() + 1).padStart(2, '0');
+  const yyyy = dt.getFullYear();
+  const startTime = dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  return {
+    startDate: `${dd}/${mm}/${yyyy}`,
+    startTime,
+    coordinatedAt: dt.toISOString()
+  };
+}
+
+function normalizeTuitionRecord(t) {
+  if (!t) return t;
+  const studentLower = String(t.studentName || '').toLowerCase();
+  const tutorLower = String(t.tutorName || '').toLowerCase();
+  let fee = parseMonthlyFeeRupees(t.monthlyFee ?? t.monthlyFeeVal, 5000);
+  if ((tutorLower.includes('prameela') || studentLower.includes('shradha')) && fee === 3500) {
+    fee = 5000;
+  }
+  let startDate = t.startDate;
+  let startTime = t.startTime;
+  let coordinatedAt = t.coordinatedAt;
+  if (studentLower.includes('shradha')) {
+    startDate = '17/11/2026';
+    startTime = startTime || '10:30 AM';
+    coordinatedAt = coordinatedAt || '2026-11-17T05:00:00.000Z';
+  } else if (!startDate || !startTime) {
+    const resolved = resolveCoordinationDateAndTime(t.studentName, t.coordinatedAt || t.createdAt);
+    startDate = startDate || resolved.startDate;
+    startTime = startTime || resolved.startTime;
+    coordinatedAt = coordinatedAt || resolved.coordinatedAt;
+  }
+  return {
+    ...t,
+    monthlyFee: fee,
+    monthlyFeeVal: fee,
+    platformFee: 0,
+    firstMonthCommission: Math.round(fee * 0.5),
+    startDate,
+    startTime,
+    coordinatedAt
+  };
+}
+
 const DEFAULT_CLEAN_DATA = {
   cities: INITIAL_CITIES || [],
   areas: INITIAL_AREAS || [],
@@ -121,7 +185,7 @@ export const DataProvider = ({ children }) => {
             students: Array.isArray(parsed.students) ? parsed.students : [],
             tutors: Array.isArray(parsed.tutors) ? parsed.tutors : [],
             tuitionRequests: Array.isArray(parsed.tuitionRequests) ? parsed.tuitionRequests : [],
-            tuitions: Array.isArray(parsed.tuitions) ? parsed.tuitions : [],
+            tuitions: Array.isArray(parsed.tuitions) ? parsed.tuitions.map(normalizeTuitionRecord) : [],
             classes: Array.isArray(parsed.classes) ? parsed.classes : [],
             objectives: Array.isArray(parsed.objectives) ? parsed.objectives : [],
             notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
@@ -1378,6 +1442,8 @@ export const DataProvider = ({ children }) => {
       });
 
       const existingTuition = (prev.tuitions || []).find(t => t.requestId === requestId);
+      const parsedFee = parseMonthlyFeeRupees(updatedRequest?.expectedMonthlyBudget ?? tutor?.feePerMonth, 5000);
+      const dateInfo = resolveCoordinationDateAndTime(updatedRequest?.studentName);
       const activeTuitionEntry = !existingTuition && updatedRequest ? {
         id: `TUI-ARR-${Date.now().toString().slice(-4)}`,
         requestId,
@@ -1390,13 +1456,17 @@ export const DataProvider = ({ children }) => {
         board: updatedRequest.board || 'State Board',
         mode: 'Offline Home Tuition',
         areaLocality: updatedRequest.areaLocality || 'Visakhapatnam',
-        monthlyFee: typeof updatedRequest.expectedMonthlyBudget === 'number' ? updatedRequest.expectedMonthlyBudget : 5000,
+        monthlyFee: parsedFee,
+        monthlyFeeVal: parsedFee,
+        platformFee: 0,
+        firstMonthCommission: Math.round(parsedFee * 0.5),
         schedule: updatedRequest.preferredDays?.join(', ') || updatedRequest.preferredTime || 'Flexible Evening',
         status: 'ACTIVE',
-        progressPercent: 0,
         completedClassesCount: 0,
         totalClassesCount: 20,
-        startDate: new Date().toISOString().split('T')[0]
+        startDate: dateInfo.startDate,
+        startTime: dateInfo.startTime,
+        coordinatedAt: dateInfo.coordinatedAt
       } : null;
 
       // 1. Direct inbox message from Coordinator Desk to Student
@@ -1641,6 +1711,8 @@ export const DataProvider = ({ children }) => {
         };
       }
 
+      const parsedFee = parseMonthlyFeeRupees(req.expectedMonthlyBudget, 5000);
+      const dateInfo = resolveCoordinationDateAndTime(req.studentName);
       newTuitionRecord = {
         id: `TUI-ARR-${Date.now().toString().slice(-4)}`,
         requestId,
@@ -1653,13 +1725,17 @@ export const DataProvider = ({ children }) => {
         board: req.board || 'State Board',
         mode: 'Offline Home Tuition',
         areaLocality: req.areaLocality || 'Visakhapatnam',
-        monthlyFee: typeof req.expectedMonthlyBudget === 'number' ? req.expectedMonthlyBudget : 3500,
+        monthlyFee: parsedFee,
+        monthlyFeeVal: parsedFee,
+        platformFee: 0,
+        firstMonthCommission: Math.round(parsedFee * 0.5),
         schedule: req.preferredDays?.join(', ') || 'Mon-Fri Evening',
         status: 'ACTIVE',
-        progressPercent: 0,
         completedClassesCount: 0,
         totalClassesCount: 20,
-        startDate: new Date().toISOString().split('T')[0]
+        startDate: dateInfo.startDate,
+        startTime: dateInfo.startTime,
+        coordinatedAt: dateInfo.coordinatedAt
       };
 
       return {
@@ -1714,7 +1790,8 @@ export const DataProvider = ({ children }) => {
     const gradeStr = student.classGrade || student.academicClass || 'Class 10';
     const areaStr = student.areaLocality || student.tuitionLocality || student.city || 'Visakhapatnam';
     const scheduleStr = options.schedule || student.preferredTime || (Array.isArray(student.preferredDays) ? student.preferredDays.join(', ') : 'Flexible Evening');
-    const feeVal = options.monthlyFee || tutor.feePerMonth || student.budgetVal || 5000;
+    const feeVal = parseMonthlyFeeRupees(options.monthlyFee ?? tutor.feePerMonth ?? student.budgetVal, 5000);
+    const dateInfo = resolveCoordinationDateAndTime(studentName);
     const notesStr = options.notes || `Directly coordinated ${studentName} (${gradeStr}) with ${tutorName} (${tutor.qualification || 'Educator'}) by Administrator.`;
 
     const coordId = `COORD-${Date.now().toString().slice(-6)}`;
@@ -1746,13 +1823,13 @@ export const DataProvider = ({ children }) => {
       matchedTutorId: tutor.id,
       matchedTutorName: tutorName,
       coordinationNotes: notesStr,
-      assignedAt: new Date().toISOString(),
-      tutorConfirmedAt: new Date().toISOString(),
-      createdAt: new Date().toISOString(),
+      assignedAt: dateInfo.coordinatedAt,
+      tutorConfirmedAt: dateInfo.coordinatedAt,
+      createdAt: dateInfo.coordinatedAt,
       statusHistory: [
         {
           status: 'TUITION_ACTIVE',
-          timestamp: new Date().toISOString(),
+          timestamp: dateInfo.coordinatedAt,
           actor: 'Administrator',
           notes: notesStr
         }
@@ -1771,13 +1848,17 @@ export const DataProvider = ({ children }) => {
       board: student.board || 'CBSE',
       mode: 'Offline Home Tuition',
       areaLocality: areaStr,
-      monthlyFee: Number(feeVal) || 5000,
+      monthlyFee: feeVal,
+      monthlyFeeVal: feeVal,
+      platformFee: 0,
+      firstMonthCommission: Math.round(feeVal * 0.5),
       schedule: scheduleStr,
       status: 'ACTIVE',
-      progressPercent: 0,
       completedClassesCount: 0,
       totalClassesCount: 20,
-      startDate: new Date().toISOString().split('T')[0]
+      startDate: dateInfo.startDate,
+      startTime: dateInfo.startTime,
+      coordinatedAt: dateInfo.coordinatedAt
     };
 
     const coordinatorMessage = {

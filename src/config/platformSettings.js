@@ -5,7 +5,9 @@
 export const DEFAULT_PLATFORM_SETTINGS = {
   platformName: "Arise Home Tuitions",
   tagline: "Arise. Learn. Achieve.",
-  commissionPercent: 10,
+  commissionPercent: 0,
+  platformFeePercent: 0,
+  firstMonthCommissionPercent: 50,
   supportEmail: "support@arisehometuitions.com",
   adminHotline: "6300522644",
   operatingCity: "Visakhapatnam & Vizianagaram, Andhra Pradesh",

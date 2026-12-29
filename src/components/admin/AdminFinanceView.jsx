@@ -72,7 +72,7 @@ export const AdminFinanceView = () => {
 
   // Settings local state
   const [configCommissionRate, setConfigCommissionRate] = useState(
-    paymentConfig?.commission?.defaultRate || 15
+    paymentConfig?.commission?.defaultRate ?? 0
   );
   const [configGateway, setConfigGateway] = useState(
     paymentConfig?.provider || 'MOCK_SANDBOX'
@@ -1003,25 +1003,25 @@ export const AdminFinanceView = () => {
               {/* Commission Slider */}
               <div>
                 <label htmlFor="adminfinanceview-platform-base-commission-configc" className="form-label" style={{ fontWeight: 700 }}>
-                  Platform Base Commission: <span style={{ color: 'var(--primary)', fontSize: '1.1rem' }}>{configCommissionRate}%</span>
+                  Ongoing Platform Fee: <span style={{ color: 'var(--primary)', fontSize: '1.1rem' }}>{configCommissionRate}%</span>
                 </label>
                 <input
                   id="adminfinanceview-platform-base-commission-configc" name="platformBaseCommissionConfigc"
                   type="range"
-                  min="5"
-                  max="30"
-                  step="1"
+                  min="0"
+                  max="50"
+                  step="5"
                   value={configCommissionRate}
                   onChange={e => setConfigCommissionRate(e.target.value)}
                   style={{ width: '100%', accentColor: 'var(--primary)' }}
                 />
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-                  <span>5% (Subsidized)</span>
-                  <span>15% (Standard Default)</span>
-                  <span>30% (High Volume)</span>
+                  <span>0% Platform Fee (₹0)</span>
+                  <span>25%</span>
+                  <span>50% (1st Month Policy)</span>
                 </div>
                 <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
-                  On a ₹10,000 tuition fee, Arise Tutor retains ₹{(10000 * configCommissionRate / 100).toLocaleString()}, and the educator receives ₹{(10000 * (100 - configCommissionRate) / 100).toLocaleString()}.
+                  Direct Policy: Ongoing Platform Fee is ₹0 (0%). Only First Month 50% (₹{(5000 * 0.5).toLocaleString()} on ₹5,000) applies per tuition.
                 </p>
               </div>
 

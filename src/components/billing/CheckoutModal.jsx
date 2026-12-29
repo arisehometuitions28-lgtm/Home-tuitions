@@ -328,13 +328,13 @@ export const CheckoutModal = ({
               )}
 
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--text-secondary)' }}>Platform Facilitation & Verification:</span>
-                <span>{breakdown.platformFeeRupees ? `₹${breakdown.platformFeeRupees.toLocaleString()}` : 'Included'}</span>
+                <span style={{ color: 'var(--text-secondary)' }}>Platform Fee:</span>
+                <span style={{ color: '#10b981', fontWeight: 700 }}>{breakdown.platformFeeRupees ? `₹${breakdown.platformFeeRupees.toLocaleString()}` : '₹0 (0%)'}</span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--text-secondary)' }}>GST (18% on platform services):</span>
-                <span>₹{breakdown.gstRupees?.toLocaleString()}</span>
+                <span style={{ color: 'var(--text-secondary)' }}>First-Month Policy (50%):</span>
+                <span>₹{Math.round((breakdown.baseFeeRupees || 5000) * 0.5).toLocaleString()}</span>
               </div>
 
               <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '10px', marginTop: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

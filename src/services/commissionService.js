@@ -9,27 +9,29 @@ export const COMMISSION_RULE_TYPES = {
 
 export const DEFAULT_COMMISSION_RULE = {
   type: COMMISSION_RULE_TYPES.PERCENTAGE,
-  percentage: 15, // 15% platform fee
+  percentage: 0, // 0% ongoing platform fee
+  firstMonthPercent: 50, // Direct 50% first-month commission on every tuition
   fixedPaise: 0,
-  minCommissionPaise: 30000, // Min ₹300 per month
-  maxCommissionPaise: 250000, // Max ₹2,500 per month
+  minCommissionPaise: 0,
+  maxCommissionPaise: 0,
   active: true
 };
 
 /**
- * Calculates platform commission and tutor net earnings in minor units (paise)
+ * Calculates platform commission (₹0 ongoing) and first-month 50% share in minor units (paise)
  */
 export function calculateCommission(baseFeePaise, rule = DEFAULT_COMMISSION_RULE) {
   const fee = Math.max(Number(baseFeePaise) || 0, 0);
+  const pct = Number(rule.percentage ?? 0);
   let commissionPaise = 0;
 
   if (rule.type === COMMISSION_RULE_TYPES.PERCENTAGE) {
-    commissionPaise = Math.round((fee * (rule.percentage || 15)) / 100);
+    commissionPaise = Math.round((fee * pct) / 100);
   } else if (rule.type === COMMISSION_RULE_TYPES.FIXED) {
-    commissionPaise = rule.fixedPaise || 50000;
+    commissionPaise = rule.fixedPaise || 0;
   } else if (rule.type === COMMISSION_RULE_TYPES.HYBRID) {
-    const percentPart = Math.round((fee * (rule.percentage || 10)) / 100);
-    commissionPaise = percentPart + (rule.fixedPaise || 20000);
+    const percentPart = Math.round((fee * pct) / 100);
+    commissionPaise = percentPart + (rule.fixedPaise || 0);
   }
 
   // Apply min/max threshold bounds if specified
@@ -43,11 +45,14 @@ export function calculateCommission(baseFeePaise, rule = DEFAULT_COMMISSION_RULE
   // Ensure commission cannot exceed gross tuition
   commissionPaise = Math.min(commissionPaise, fee);
   const tutorNetEarningsPaise = fee - commissionPaise;
-  const effectivePercentage = fee > 0 ? ((commissionPaise / fee) * 100).toFixed(1) : '15.0';
+  const firstMonthCommissionPaise = Math.round(fee * 0.5);
+  const effectivePercentage = fee > 0 ? ((commissionPaise / fee) * 100).toFixed(1) : '0.0';
 
   return {
     baseFeePaise: fee,
     commissionPaise,
+    firstMonthCommissionPaise,
+    firstMonthPercent: 50,
     tutorNetEarningsPaise,
     effectivePercentage: Number(effectivePercentage),
     ruleType: rule.type

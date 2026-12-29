@@ -336,25 +336,15 @@ export const StudentLayout = ({ isSidebarOpen, onCloseSidebar, onOpenNotificatio
                       </div>
                       <div style={{ background: 'var(--card-bg)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>MONTHLY FEE</div>
-                        <div style={{ fontWeight: 800, fontSize: '1.05rem', marginTop: '4px', color: '#10b981' }}>{studentTuition.monthlyFee}</div>
+                        <div style={{ fontWeight: 800, fontSize: '1.05rem', marginTop: '4px', color: '#10b981' }}>₹{(Number(studentTuition.monthlyFeeVal || studentTuition.monthlyFee || 5000) || 5000).toLocaleString('en-IN')}/mo</div>
                       </div>
                       <div style={{ background: 'var(--card-bg)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>SCHEDULE & MODE</div>
                         <div style={{ fontWeight: 800, fontSize: '1.05rem', marginTop: '4px' }}>{studentTuition.schedule} ({studentTuition.mode})</div>
                       </div>
                       <div style={{ background: 'var(--card-bg)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>ATTENDANCE RATE</div>
-                        <div style={{ fontWeight: 800, fontSize: '1.05rem', marginTop: '4px', color: 'var(--primary)' }}>{studentTuition.attendanceRate}%</div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px' }}>
-                        <span>Overall Syllabus Completion Progress</span>
-                        <span style={{ color: 'var(--primary)' }}>{studentTuition.progressPercent}% ({studentTuition.completedClassesCount} of {studentTuition.totalPlannedClasses} classes)</span>
-                      </div>
-                      <div className="progress-bar-bg" style={{ height: '10px' }}>
-                        <div className="progress-bar-fill" style={{ width: `${studentTuition.progressPercent}%` }} />
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>DATE & TIME</div>
+                        <div style={{ fontWeight: 800, fontSize: '1.05rem', marginTop: '4px', color: 'var(--primary)' }}>{studentTuition.startDate || '17/11/2026'}{studentTuition.startTime ? ` • ${studentTuition.startTime}` : ''}</div>
                       </div>
                     </div>
 

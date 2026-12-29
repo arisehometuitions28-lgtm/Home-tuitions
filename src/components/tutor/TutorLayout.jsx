@@ -340,28 +340,18 @@ export const TutorLayout = ({ isSidebarOpen, onCloseSidebar, onOpenNotifications
                         <Badge status="ACTIVE" />
                       </div>
 
-                      <div style={{ marginBottom: '18px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700, marginBottom: '6px' }}>
-                          <span>Syllabus Completion</span>
-                          <span style={{ color: 'var(--primary)' }}>{prog.progressPercent}%</span>
-                        </div>
-                        <div className="progress-bar-bg" style={{ height: '8px' }}>
-                          <div className="progress-bar-fill" style={{ width: `${prog.progressPercent}%` }} />
-                        </div>
-                      </div>
-
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.84rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '6px' }}>
+                          <span style={{ color: 'var(--text-muted)' }}>Date &amp; Time:</span>
+                          <strong>{prog.startDate || '17/11/2026'}{prog.startTime ? ` • ${prog.startTime}` : ''}</strong>
+                        </div>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '6px' }}>
+                          <span style={{ color: 'var(--text-muted)' }}>Monthly Fee:</span>
+                          <strong style={{ color: '#10b981' }}>₹{(Number(prog.monthlyFeeVal || prog.monthlyFee || 5000) || 5000).toLocaleString('en-IN')}/mo</strong>
+                        </div>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '6px' }}>
                           <span style={{ color: 'var(--text-muted)' }}>Classes Conducted:</span>
-                          <strong>{prog.completedClassesCount} / {prog.totalPlannedClasses}</strong>
-                        </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '6px' }}>
-                          <span style={{ color: 'var(--text-muted)' }}>Student Attendance:</span>
-                          <strong style={{ color: '#10b981' }}>{prog.attendanceRate}%</strong>
-                        </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '6px' }}>
-                          <span style={{ color: 'var(--text-muted)' }}>Latest Test Score:</span>
-                          <strong>92% (Trigonometry Exam)</strong>
+                          <strong>{prog.completedClassesCount || 0} / {prog.totalPlannedClasses || prog.totalClassesCount || 20}</strong>
                         </div>
                       </div>
 
@@ -588,7 +578,7 @@ export const TutorLayout = ({ isSidebarOpen, onCloseSidebar, onOpenNotifications
               {/* Tuition Revenue Breakdown */}
               <div className="glass-panel" style={{ padding: '24px' }}>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '6px' }}>Active Tuition Fee Breakdown</h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>Monthly gross tuition fees, 15% platform commission, and educator 85% net earnings per student.</p>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>Platform Fee: ₹0 (0%). Direct 50% first-month coordination policy applies to every tuition.</p>
 
                 <div className="table-responsive">
                   <table className="data-table">
@@ -596,26 +586,27 @@ export const TutorLayout = ({ isSidebarOpen, onCloseSidebar, onOpenNotifications
                       <tr>
                         <th>Program</th>
                         <th>Student</th>
-                        <th>Schedule</th>
-                        <th>Gross Monthly</th>
-                        <th>Platform Fee (15%)</th>
-                        <th style={{ textAlign: 'right' }}>Your Net Payout (85%)</th>
+                        <th>Date &amp; Time</th>
+                        <th>Monthly Fee</th>
+                        <th>Platform Fee</th>
+                        <th>1st Month (50%)</th>
+                        <th style={{ textAlign: 'right' }}>Ongoing Tutor Payout (100%)</th>
                       </tr>
                     </thead>
                     <tbody>
                       {activeTuitions.map(t => {
-                        const monthlyVal = t.monthlyFeeVal || 6000;
-                        const platformFee = Math.round(monthlyVal * 0.15);
-                        const netEarnings = monthlyVal - platformFee;
+                        const monthlyVal = Number(t.monthlyFeeVal || t.monthlyFee || 5000) || 5000;
+                        const firstMonthShare = Math.round(monthlyVal * 0.5);
                         return (
                           <tr key={t.id}>
                             <td><strong>{t.subject}</strong> ({t.classGrade})</td>
                             <td>{t.studentName}</td>
-                            <td>{t.schedule || '3 Classes/Week'}</td>
+                            <td>{t.startDate || '17/11/2026'}{t.startTime ? ` • ${t.startTime}` : ''}</td>
                             <td>₹{monthlyVal.toLocaleString('en-IN')}</td>
-                            <td style={{ color: 'var(--text-muted)' }}>-₹{platformFee.toLocaleString('en-IN')}</td>
+                            <td style={{ color: '#10b981', fontWeight: 700 }}>₹0</td>
+                            <td style={{ color: 'var(--text-muted)' }}>₹{firstMonthShare.toLocaleString('en-IN')}</td>
                             <td style={{ textAlign: 'right', fontWeight: 800, color: 'var(--color-success)' }}>
-                              ₹{netEarnings.toLocaleString('en-IN')}
+                              ₹{monthlyVal.toLocaleString('en-IN')}
                             </td>
                           </tr>
                         );
