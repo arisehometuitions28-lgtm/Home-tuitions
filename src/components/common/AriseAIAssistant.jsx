@@ -234,8 +234,9 @@ export const AriseAIAssistant = ({
       <div
         style={{
           padding: '11px 14px',
-          background: 'linear-gradient(135deg, #4f46e5 0%, #0284c7 100%)',
+          background: 'linear-gradient(135deg, #05070B 0%, #0047AB 100%)',
           color: '#FFFFFF',
+          borderBottom: '1px solid rgba(163, 230, 53, 0.35)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -260,14 +261,14 @@ export const AriseAIAssistant = ({
               <circle cx="12" cy="2" r="1.6" fill="#fde047" />
               <rect x="4" y="5" width="16" height="14" rx="5" fill="#FFFFFF" />
               <rect x="6.5" y="8" width="11" height="6" rx="2.5" fill="#0f172a" />
-              <circle cx="9.5" cy="11" r="1.3" fill="#38bdf8" />
-              <circle cx="14.5" cy="11" r="1.3" fill="#38bdf8" />
+              <circle cx="9.5" cy="11" r="1.3" fill="#A3E635" />
+              <circle cx="14.5" cy="11" r="1.3" fill="#A3E635" />
               <line x1="9.5" y1="16.2" x2="14.5" y2="16.2" stroke="#0284c7" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </div>
           <div>
             <div style={{ fontSize: '0.92rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '4px' }}>
-              Arise AI <Sparkles size={13} color="#fde047" />
+              Arise AI <Sparkles size={13} color="#A3E635" />
             </div>
             <div style={{ fontSize: '0.67rem', opacity: 0.92 }}>
               Smart Tuition & Study Robo
@@ -457,8 +458,8 @@ export const AriseAIAssistant = ({
             height: '36px',
             borderRadius: '10px',
             border: 'none',
-            background: 'linear-gradient(135deg, #4f46e5 0%, #0284c7 100%)',
-            color: '#FFFFFF',
+            background: 'linear-gradient(135deg, #A3E635 0%, #84CC16 100%)',
+            color: '#05070B',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

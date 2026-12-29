@@ -11,66 +11,66 @@
    ========================================================================= */
 
 :root {
-  /* Brand Core Tokens (Navy + Ivory + Sunrise Orange) */
-  --primary: #0F2042;              /* Deep Midnight Oxford Navy */
-  --primary-hover: #1E3A8A;        /* Regal Navy Hover */
-  --primary-subtle: #F0F4FA;       /* Soft Navy-tinted Ice */
-  --primary-light: rgba(15, 32, 66, 0.08);
-  --primary-glow: rgba(15, 32, 66, 0.20);
-  
-  --secondary: #F97316;            /* Radiant Sunrise Orange */
-  --secondary-hover: #EA580C;      /* Deep Sunrise Orange */
-  --secondary-subtle: #FFF7ED;     /* Warm Sunrise Tint */
-  --secondary-light: rgba(249, 115, 22, 0.10);
-  --secondary-glow: rgba(249, 115, 22, 0.28);
+  /* Brand Core Tokens (Cobalt Blue + Acid Lime + Obsidian Black accents) */
+  --primary: #0047AB;              /* Cobalt Blue */
+  --primary-hover: #1D4ED8;        /* Bright Cobalt Hover */
+  --primary-subtle: #EFF6FF;       /* Soft Cobalt Ice */
+  --primary-light: rgba(0, 71, 171, 0.09);
+  --primary-glow: rgba(37, 99, 235, 0.25);
 
-  --accent: #EA580C;               /* Sunrise Ember Accent */
-  --accent-hover: #C2410C;
-  --accent-subtle: #FFF7ED;
-  --accent-light: rgba(234, 88, 12, 0.10);
+  --secondary: #84CC16;            /* Vivid Acid Lime */
+  --secondary-hover: #65A30D;      /* Deep Acid Lime */
+  --secondary-subtle: #F7FEE7;     /* Soft Lime Tint */
+  --secondary-light: rgba(163, 230, 53, 0.16);
+  --secondary-glow: rgba(163, 230, 53, 0.35);
+
+  --accent: #A3E635;               /* Electric Acid Lime */
+  --accent-hover: #84CC16;
+  --accent-subtle: #F7FEE7;
+  --accent-light: rgba(163, 230, 53, 0.16);
 
   /* Extended Brand Palette */
-  --navy-950: #070F1E;
-  --navy-900: #0A192F;
-  --navy-850: #0F2042;
-  --navy-800: #132752;
-  --navy-700: #1E3A8A;
+  --navy-950: #05070B;
+  --navy-900: #0B101B;
+  --navy-850: #0F1626;
+  --navy-800: #16223B;
+  --navy-700: #0047AB;
   --navy-600: #2563EB;
 
-  --ivory-50: #FDFBF7;
-  --ivory-100: #FAF7F2;            /* Primary Warm Editorial Canvas */
-  --ivory-200: #F4EFE6;
-  --ivory-300: #EBE5D8;            /* Refined Warm Ivory Border */
-  --ivory-400: #DDD5C5;
+  --ivory-50: #F8FAFC;
+  --ivory-100: #F1F5F9;
+  --ivory-200: #E2E8F0;
+  --ivory-300: #CBD5E1;
+  --ivory-400: #94A3B8;
 
-  --sunrise-300: #FDBA74;
-  --sunrise-400: #FB923C;
-  --sunrise-500: #F97316;
-  --sunrise-600: #EA580C;
-  --sunrise-700: #C2410C;
+  --sunrise-300: #BEF264;
+  --sunrise-400: #A3E635;
+  --sunrise-500: #84CC16;
+  --sunrise-600: #65A30D;
+  --sunrise-700: #4D7C0F;
 
   /* Semantic State Colors */
-  --color-success: #059669;
-  --color-success-bg: #ECFDF5;
-  --color-success-border: #A7F3D0;
+  --color-success: #65A30D;
+  --color-success-bg: #F7FEE7;
+  --color-success-border: #BEF264;
   --color-warning: #D97706;
   --color-warning-bg: #FFFBEB;
   --color-warning-border: #FDE68A;
   --color-error: #DC2626;
   --color-error-bg: #FEF2F2;
   --color-error-border: #FECACA;
-  --color-info: #1E3A8A;
+  --color-info: #0047AB;
   --color-info-bg: #EFF6FF;
-  --color-info-border: #BFDBFE;
+  --color-info-border: #93C5FD;
 
-  /* Neutral Backgrounds (Warm Ivory Luxury Direction) */
-  --bg-app: #FAF7F2;               /* Warm Ivory Canvas */
+  /* Light-Mode Fallback Canvas (Cobalt & Lime Accents) */
+  --bg-app: #F4F7FC;
   --bg-surface: #FFFFFF;
   --bg-surface-elevated: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FAF8F5;
+  --bg-card-hover: #F8FAFF;
   --card-bg: #FFFFFF;
-  --card-hover-bg: #FAF8F5;
+  --card-hover-bg: #F8FAFF;
   --bg-glass: rgba(255, 255, 255, 0.94);
   --bg-glass-heavy: rgba(255, 255, 255, 0.98);
   --bg-surface-glass: rgba(255, 255, 255, 0.92);
@@ -78,16 +78,14 @@
   --bg-input: #FFFFFF;
   --input-bg: #FFFFFF;
 
-  /* Subtle Warm Ivory & Sunrise Borders */
-  --border-subtle: #EBE5D8;        /* Warm Ivory Border */
-  --border-light: #DDD5C5;
-  --border-highlight: #F97316;     /* Sunrise Orange Highlight */
-  --border-focus: #F97316;
-  --input-border: #E2DBD0;
+  --border-subtle: #DBEAFE;
+  --border-light: #BFDBFE;
+  --border-highlight: #A3E635;
+  --border-focus: #2563EB;
+  --input-border: #CBD5E1;
 
-  /* Typography - Ultra High Contrast Oxford Navy on Ivory */
-  --text-main: #0A1128;            /* Deepest Oxford Navy, ultra crisp */
-  --text-secondary: #334155;       /* Slate 700 - ultra sharp WCAG AAA */
+  --text-main: #05070B;
+  --text-secondary: #1E293B;
   --text-muted: #475569;           /* Slate 600 - WCAG AAA 7.1:1 compliant */
   --text-inverse: #FFFFFF;
 
@@ -149,57 +147,57 @@
 }
 
 /* =========================================================================
-   DARK THEME (Deep Midnight Navy Canvas + Sunrise Orange Accents)
+   PRIMARY THEME: Obsidian Black (#05070B) + Cobalt Blue (#0047AB/#2563EB) + Acid Lime (#A3E635)
    ========================================================================= */
 html[data-theme="dark"] {
-  --primary: #3B82F6;
-  --primary-hover: #60A5FA;
-  --primary-subtle: rgba(59, 130, 246, 0.15);
-  --primary-light: rgba(59, 130, 246, 0.12);
-  --primary-glow: rgba(59, 130, 246, 0.35);
+  --primary: #2563EB;               /* Vivid Cobalt Blue */
+  --primary-hover: #3B82F6;
+  --primary-subtle: rgba(37, 99, 235, 0.18);
+  --primary-light: rgba(0, 71, 171, 0.22);
+  --primary-glow: rgba(37, 99, 235, 0.45);
 
-  --secondary: #FB923C;
-  --secondary-hover: #F97316;
-  --secondary-subtle: rgba(251, 146, 60, 0.15);
-  --secondary-light: rgba(251, 146, 60, 0.12);
-  --secondary-glow: rgba(251, 146, 60, 0.30);
+  --secondary: #A3E635;             /* Electric Acid Lime */
+  --secondary-hover: #BEF264;
+  --secondary-subtle: rgba(163, 230, 53, 0.16);
+  --secondary-light: rgba(163, 230, 53, 0.14);
+  --secondary-glow: rgba(163, 230, 53, 0.4);
 
-  --accent: #F97316;
-  --accent-hover: #EA580C;
+  --accent: #A3E635;
+  --accent-hover: #84CC16;
 
-  --bg-app: #070F1E;                /* Deep Midnight Navy Canvas */
-  --bg-surface: #0F1D38;
-  --bg-surface-elevated: #152648;
-  --bg-card: #0F1D38;
-  --bg-card-hover: #152648;
-  --card-bg: #0F1D38;
-  --card-hover-bg: #152648;
-  --bg-glass: rgba(15, 29, 56, 0.92);
-  --bg-glass-heavy: rgba(15, 29, 56, 0.96);
-  --bg-surface-glass: rgba(15, 29, 56, 0.92);
-  --bg-surface-glass-heavy: rgba(15, 29, 56, 0.96);
-  --bg-input: #152648;
-  --input-bg: #152648;
+  --bg-app: #05070B;                /* Deep Jet Black Canvas */
+  --bg-surface: #0B101B;
+  --bg-surface-elevated: #111827;
+  --bg-card: #0D1321;
+  --bg-card-hover: #131D33;
+  --card-bg: #0D1321;
+  --card-hover-bg: #131D33;
+  --bg-glass: rgba(13, 19, 33, 0.94);
+  --bg-glass-heavy: rgba(11, 16, 27, 0.98);
+  --bg-surface-glass: rgba(13, 19, 33, 0.94);
+  --bg-surface-glass-heavy: rgba(11, 16, 27, 0.98);
+  --bg-input: #0A0F1C;
+  --input-bg: #0A0F1C;
 
-  --border-subtle: #1E335C;
-  --border-light: #2A4578;
-  --border-highlight: #FB923C;
-  --border-focus: #FB923C;
-  --input-border: #2A4578;
+  --border-subtle: #1B2845;
+  --border-light: #263A66;
+  --border-highlight: #A3E635;
+  --border-focus: #2563EB;
+  --input-border: #243760;
 
-  --text-main: #FDFBF7;             /* Crisp Warm Ivory in Dark Mode */
-  --text-secondary: #E2E8F0;       /* Slate 200 - ultra sharp WCAG AAA */
-  --text-muted: #94A3B8;           /* Slate 400 - WCAG AAA 7.4:1 compliant */
-  --text-inverse: #070F1E;
+  --text-main: #F8FAFC;             /* Crisp White on Black */
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #05070B;
 
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.45);
-  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 16px rgba(249, 115, 22, 0.15);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.78), 0 0 18px rgba(37, 99, 235, 0.24), 0 0 10px rgba(163, 230, 53, 0.14);
   --shadow-glass: var(--shadow-card);
-  --shadow-glass-elevated: 0 16px 40px rgba(0, 0, 0, 0.65);
+  --shadow-glass-elevated: 0 18px 44px rgba(0, 0, 0, 0.8);
   --shadow-glass-hover: var(--shadow-card-hover);
 
-  --header-bg: rgba(7, 15, 30, 0.94);
-  --sidebar-bg: #0F1D38;
+  --header-bg: rgba(5, 7, 11, 0.94);
+  --sidebar-bg: #080C15;
 }
 
 /* =========================================================================
@@ -314,21 +312,21 @@ h1, h2, h3 {
   color: var(--text-muted);
 }
 
-/* Gradient / Accent Text (Navy + Sunrise Orange) */
+/* Gradient / Accent Text (Cobalt Blue + Acid Lime) */
 .gradient-text-primary {
-  background: linear-gradient(135deg, #0F2042 0%, #1E3A8A 50%, #F97316 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 45%, #A3E635 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .gradient-text-sunrise {
-  background: linear-gradient(135deg, #FF6B35 0%, #F97316 55%, #FB923C 100%);
+  background: linear-gradient(135deg, #84CC16 0%, #A3E635 55%, #BEF264 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .gradient-text-navy {
-  background: linear-gradient(135deg, #0A192F 0%, #0F2042 50%, #1E3A8A 100%);
+  background: linear-gradient(135deg, #0047AB 0%, #2563EB 60%, #60A5FA 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -491,33 +489,33 @@ html[data-theme="dark"] .icon-box-navy {
   border-radius: var(--radius-md);
 }
 
-/* Button Variants */
+/* Button Variants (Black + Cobalt Blue + Acid Lime) */
 .btn-primary {
-  background: linear-gradient(135deg, #0F2042 0%, #172E5C 100%);
+  background: linear-gradient(135deg, #0047AB 0%, #2563EB 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 2px 6px 0 rgba(15, 32, 66, 0.25);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 71, 171, 0.35);
 }
 .btn-primary::before {
-  background: linear-gradient(135deg, #0284C7 0%, #1E3A8A 65%, #F97316 100%);
+  background: linear-gradient(135deg, #1D4ED8 0%, #0047AB 65%, #3B82F6 100%);
 }
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1.5px);
-  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.36);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.5);
 }
 
 .btn-sunrise {
-  background: linear-gradient(135deg, #FF6B35 0%, #F97316 60%, #FB923C 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 2px 8px 0 rgba(249, 115, 22, 0.32);
+  background: linear-gradient(135deg, #A3E635 0%, #84CC16 100%);
+  color: #05070B;
+  border: 1px solid rgba(190, 242, 100, 0.65);
+  box-shadow: 0 4px 14px rgba(163, 230, 53, 0.35);
 }
 .btn-sunrise::before {
-  background: linear-gradient(135deg, #C2410C 0%, #EA580C 55%, #F59E0B 100%);
+  background: linear-gradient(135deg, #BEF264 0%, #A3E635 55%, #65A30D 100%);
 }
 .btn-sunrise:hover:not(:disabled) {
   transform: translateY(-1.5px);
-  box-shadow: 0 8px 22px rgba(249, 115, 22, 0.48);
+  box-shadow: 0 8px 24px rgba(163, 230, 53, 0.5);
 }
 
 .btn-secondary {
@@ -527,35 +525,39 @@ html[data-theme="dark"] .icon-box-navy {
   box-shadow: var(--shadow-sm);
 }
 .btn-secondary::before {
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0%, rgba(249, 115, 22, 0.16) 100%);
+  background: linear-gradient(135deg, rgba(0, 71, 171, 0.14) 0%, rgba(163, 230, 53, 0.22) 100%);
 }
 .btn-secondary:hover:not(:disabled) {
-  border-color: rgba(249, 115, 22, 0.45);
-  color: #0F2042;
+  border-color: #A3E635;
+  color: #05070B;
   transform: translateY(-1.5px);
   box-shadow: var(--shadow-md);
 }
 
 html[data-theme="dark"] .btn-secondary {
-  background: var(--bg-surface-elevated);
-  border-color: var(--border-light);
-  color: #FDFBF7;
+  background: #0D1321;
+  border-color: #243760;
+  color: #F8FAFC;
 }
 html[data-theme="dark"] .btn-secondary::before {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(249, 115, 22, 0.22) 100%);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28) 0%, rgba(163, 230, 53, 0.24) 100%);
+}
+html[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+  color: #FFFFFF;
+  border-color: #A3E635;
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, #FF6B35 0%, #F97316 100%);
-  color: #FFFFFF;
-  box-shadow: 0 2px 8px 0 rgba(249, 115, 22, 0.3);
+  background: linear-gradient(135deg, #A3E635 0%, #84CC16 100%);
+  color: #05070B;
+  box-shadow: 0 4px 14px rgba(163, 230, 53, 0.35);
 }
 .btn-accent::before {
-  background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+  background: linear-gradient(135deg, #BEF264 0%, #65A30D 100%);
 }
 .btn-accent:hover:not(:disabled) {
   transform: translateY(-1.5px);
-  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.42);
+  box-shadow: 0 8px 22px rgba(163, 230, 53, 0.48);
 }
 
 .btn-ghost {

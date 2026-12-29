@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 
-const TRAIL_COLORS_LIGHT = ['#F97316', '#0284C7', '#EA580C', '#1E3A8A', '#059669'];
-const TRAIL_COLORS_DARK = ['#FB923C', '#38BDF8', '#FDE047', '#A78BFA', '#34D399'];
+const TRAIL_COLORS_LIGHT = ['#0047AB', '#2563EB', '#65A30D', '#84CC16', '#05070B'];
+const TRAIL_COLORS_DARK = ['#A3E635', '#BEF264', '#3B82F6', '#60A5FA', '#F8FAFC'];
 
 /**
  * 60fps Canvas Word-Trail Cursor Animation rendering "arise" along mouse/touch movement.

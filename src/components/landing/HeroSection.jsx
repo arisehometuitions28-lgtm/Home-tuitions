@@ -69,8 +69,8 @@ export const HeroSection = ({
         display: 'flex',
         alignItems: 'center',
         background: isDark
-          ? 'radial-gradient(ellipse at 50% 15%, rgba(249, 115, 22, 0.18) 0%, rgba(7, 15, 30, 0.96) 85%)'
-          : 'radial-gradient(ellipse at 50% 0%, #FFF8EE 0%, #FAF7F2 55%, #F5EFE6 100%)'
+          ? 'radial-gradient(ellipse at 50% 10%, rgba(0, 71, 171, 0.30) 0%, rgba(5, 7, 11, 0.98) 76%)'
+          : 'radial-gradient(ellipse at 50% 0%, #EFF6FF 0%, #F4F7FC 58%, #E2E8F0 100%)'
       }}
     >
       {/* Background ambient accents & New Year 2027 sparkles */}
@@ -102,15 +102,15 @@ export const HeroSection = ({
               gap: '7px',
               padding: '6px 13px',
               borderRadius: '999px',
-              background: isDark ? 'rgba(249, 115, 22, 0.18)' : '#FFF7ED',
-              border: isDark ? '1px solid rgba(249, 115, 22, 0.4)' : '1.5px solid #FDBA74',
-              color: isDark ? '#fb923c' : '#C2410C',
+              background: isDark ? 'rgba(0, 71, 171, 0.25)' : '#EFF6FF',
+              border: isDark ? '1px solid rgba(163, 230, 53, 0.55)' : '1.5px solid #2563EB',
+              color: isDark ? '#A3E635' : '#0047AB',
               fontSize: '0.76rem',
               fontWeight: 800,
               letterSpacing: '0.04em',
               textTransform: 'uppercase'
             }}>
-              <Home size={14} color={isDark ? '#fb923c' : '#C2410C'} />
+              <Home size={14} color={isDark ? '#A3E635' : '#0047AB'} />
               Offline &amp; Online Home Tuitions
             </span>
             {show2027 && (
@@ -120,14 +120,14 @@ export const HeroSection = ({
                 gap: '5px',
                 padding: '6px 12px',
                 borderRadius: '999px',
-                background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.28) 100%)',
-                border: '1.5px solid rgba(245, 158, 11, 0.55)',
-                color: isDark ? '#FDE047' : '#92400E',
+                background: 'linear-gradient(135deg, rgba(163, 230, 53, 0.22) 0%, rgba(37, 99, 235, 0.28) 100%)',
+                border: '1.5px solid rgba(163, 230, 53, 0.65)',
+                color: isDark ? '#BEF264' : '#0047AB',
                 fontSize: '0.75rem',
                 fontWeight: 900,
                 letterSpacing: '0.04em'
               }}>
-                <Sparkles size={13} color={isDark ? '#FDE047' : '#D97706'} />
+                <Sparkles size={13} color={isDark ? '#A3E635' : '#0047AB'} />
                 {fullGreetingUpper}
               </span>
             )}
@@ -181,9 +181,9 @@ export const HeroSection = ({
                   gap: '7px',
                   padding: '10px 18px',
                   fontSize: '0.88rem',
-                  fontWeight: 800,
-                  boxShadow: '0 8px 20px rgba(249, 115, 22, 0.34)',
-                  border: '1.5px solid rgba(255,255,255,0.28)'
+                  fontWeight: 900,
+                  boxShadow: '0 8px 22px rgba(163, 230, 53, 0.35)',
+                  border: '1.5px solid rgba(190, 242, 100, 0.55)'
                 }}
               >
                 <CalendarCheck size={16} />
@@ -206,8 +206,8 @@ export const HeroSection = ({
                   padding: '10px 18px',
                   fontSize: '0.88rem',
                   fontWeight: 800,
-                  background: 'linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%)',
-                  boxShadow: '0 8px 20px rgba(15, 32, 66, 0.22)'
+                  background: 'linear-gradient(135deg, #0047AB 0%, #2563EB 100%)',
+                  boxShadow: '0 8px 22px rgba(0, 71, 171, 0.38)'
                 }}
               >
                 <Search size={16} />
@@ -240,8 +240,8 @@ export const HeroSection = ({
                   padding: '12px 24px',
                   fontSize: '0.96rem',
                   fontWeight: 900,
-                  background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
-                  color: '#FFFFFF',
+                  background: 'linear-gradient(135deg, #A3E635 0%, #84CC16 100%)',
+                  color: '#05070B',
                   border: 'none',
                   borderRadius: 0,
                   cursor: 'pointer'
@@ -396,10 +396,10 @@ export const HeroSection = ({
               padding: '28px 26px',
               borderRadius: '22px',
               backgroundColor: isDark ? 'var(--bg-card)' : '#FFFFFF',
-              border: isDark ? '1.5px solid rgba(249, 115, 22, 0.35)' : '2px solid #FED7AA',
+              border: isDark ? '1.5px solid rgba(37, 99, 235, 0.45)' : '2px solid #93C5FD',
               boxShadow: isDark
-                ? '0 24px 48px rgba(0, 0, 0, 0.55)'
-                : '0 22px 48px -10px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(249, 115, 22, 0.08)',
+                ? '0 24px 48px rgba(0, 0, 0, 0.65)'
+                : '0 22px 48px -10px rgba(0, 71, 171, 0.14)',
               position: 'relative',
               overflow: 'hidden'
             }}
@@ -412,7 +412,7 @@ export const HeroSection = ({
               left: 0,
               right: 0,
               height: '5px',
-              background: 'linear-gradient(90deg, #0F2042 0%, #F97316 55%, #10B981 100%)'
+              background: 'linear-gradient(90deg, #05070B 0%, #0047AB 45%, #2563EB 70%, #A3E635 100%)'
             }}
           />
 
@@ -434,7 +434,7 @@ export const HeroSection = ({
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: '#EA580C'
+                color: isDark ? '#A3E635' : '#0047AB'
               }}>
                 <Sparkles size={12} /> Quick Tutor Finder • Free Demo
               </span>
@@ -446,12 +446,12 @@ export const HeroSection = ({
               width: '44px',
               height: '44px',
               borderRadius: '14px',
-              background: 'linear-gradient(135deg, #0F2042 0%, #F97316 100%)',
-              color: '#ffffff',
+              background: 'linear-gradient(135deg, #0047AB 0%, #A3E635 100%)',
+              color: '#05070B',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 6px 14px rgba(249, 115, 22, 0.25)'
+              boxShadow: '0 6px 14px rgba(0, 71, 171, 0.35)'
             }}>
               <Search size={20} />
             </div>

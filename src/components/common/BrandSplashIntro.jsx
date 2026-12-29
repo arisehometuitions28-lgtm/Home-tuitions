@@ -63,7 +63,7 @@ export const BrandSplashIntro = () => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(circle at 50% 42%, #132c57 0%, #071226 68%, #040914 100%)',
+        background: 'radial-gradient(circle at 50% 42%, #0047AB 0%, #070D19 46%, #05070B 100%)',
         opacity: fading ? 0 : 1,
         pointerEvents: fading ? 'none' : 'auto',
         transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
@@ -308,10 +308,10 @@ export const BrandSplashIntro = () => {
                 fontSize: 'clamp(1.25rem, 4.6vw, 1.95rem)',
                 fontWeight: 800,
                 letterSpacing: '0.06em',
-                background: 'linear-gradient(135deg, #f97316 0%, #fbbf24 100%)',
+                background: 'linear-gradient(135deg, #2563EB 0%, #A3E635 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                color: '#f97316'
+                color: '#A3E635'
               }}
             >
               HOME TUITIONS
@@ -324,7 +324,7 @@ export const BrandSplashIntro = () => {
               fontWeight: 700,
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: '#fbbf24'
+              color: '#A3E635'
             }}
           >
             Arise • Learn • Achieve
