@@ -18,12 +18,14 @@ import { useNewYear2027Phase } from '../../utils/newYear2027';
 import mentorSessionImg from '../../assets/home-tuition-mentor.jpg';
 
 export const HeroSection = ({
+  auroraDark = false,
   onRegisterStudent,
   onOpenLogin,
   onExploreTutors,
   onBookDemo
 }) => {
-  const { isDark } = useTheme();
+  const { isDark: themeIsDark } = useTheme();
+  const isDark = themeIsDark || auroraDark;
   const { isDecorActive: show2027, fullGreetingUpper } = useNewYear2027Phase();
   const { subjects = [] } = useData();
   const [selectedCity, setSelectedCity] = useState('vizag');
@@ -240,8 +242,10 @@ export const HeroSection = ({
                   padding: '12px 24px',
                   fontSize: '0.96rem',
                   fontWeight: 900,
-                  background: 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%)',
-                  color: '#2A1C14',
+                  background: isDark
+                    ? 'linear-gradient(135deg, #A3E635 0%, #2DD4BF 100%)'
+                    : 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%)',
+                  color: '#06120B',
                   border: 'none',
                   borderRadius: 0,
                   cursor: 'pointer'

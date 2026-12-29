@@ -61,8 +61,9 @@ const CONNECT_CHANNELS = [
  * Unified into one crisp grid container with clean 1px inner dividers instead
  * of disconnected separate floating boxes.
  */
-export const QuickConnectBoxes = ({ columnsMinWidth = '340px' }) => {
-  const { isDark } = useTheme();
+export const QuickConnectBoxes = ({ columnsMinWidth = '340px', auroraDark = false }) => {
+  const { isDark: themeIsDark } = useTheme();
+  const isDark = themeIsDark || auroraDark;
   const { isDecorActive: show2027, fullGreeting } = useNewYear2027Phase();
 
   return (

@@ -7,6 +7,7 @@ import { FloatingEdgeConnect } from '../common/FloatingEdgeConnect';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { usePageSeo } from '../../utils/seo';
 import { HeroSection } from './HeroSection';
+import { FluidSAuroraBackground } from '../common/FluidSAuroraBackground';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
 import { PopularSubjectsSection } from './PopularSubjectsSection';
@@ -54,25 +55,30 @@ export const LandingPage = ({
   };
 
   return (
-    <div className="landing-page-root" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+    <div className="landing-page-root arise-aurora-site" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      {/* Full-page S-shaped Fluid Aurora Gradient Background Layer */}
+      <FluidSAuroraBackground />
+
       {/* Ambient full-website New Year 2027 celebration sparkles (auto-removed after Jan 1, 2027 24:00) */}
       <NewYear2027PageGarlands />
 
       {/* NAVBAR */}
       <Navbar
         activeRoute="/"
+        auroraDark
         onNavigate={handleNavAction}
         onOpenLogin={onOpenLogin}
         onOpenRegister={onOpenRegister}
         onBookDemo={() => openBookDemo()}
       />
 
-      <main style={{ flex: 1 }}>
+      <main style={{ flex: 1, position: 'relative', zIndex: 2 }}>
         {/* NEW YEAR 2027 FESTIVE CELEBRATION STRIP */}
         <NewYear2027Decor onBookDemo={() => openBookDemo()} />
 
         {/* 3. HERO SECTION */}
         <HeroSection
+          auroraDark
           onRegisterStudent={(req) => {
             if (req && typeof req === 'object' && req.city) {
               const params = new URLSearchParams();
@@ -94,10 +100,10 @@ export const LandingPage = ({
         />
 
         {/* COMBINED TRUST STATS + DIRECT 4-CHANNEL CONNECT */}
-        <TrustIndicatorsSection />
+        <TrustIndicatorsSection auroraDark />
 
         {/* COMBINED OUR MISSION, VISION & WHY ARISE */}
-        <WhyJoinSection />
+        <WhyJoinSection auroraDark />
 
         {/* 7. POPULAR COURSES & SUBJECTS */}
         <PopularSubjectsSection
@@ -140,10 +146,12 @@ export const LandingPage = ({
       </main>
 
       {/* 15. FOOTER */}
-      <Footer
-        onNavigate={handleNavAction}
-        onOpenRegister={onOpenRegister}
-      />
+      <div style={{ position: 'relative', zIndex: 2 }}>
+        <Footer
+          onNavigate={handleNavAction}
+          onOpenRegister={onOpenRegister}
+        />
+      </div>
 
       {/* 16. MOBILE BOTTOM NAVIGATION (Guests & Students on Mobile) */}
       <MobileBottomNav

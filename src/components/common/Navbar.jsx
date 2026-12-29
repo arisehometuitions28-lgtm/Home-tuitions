@@ -15,6 +15,7 @@ import {
 
 export const Navbar = ({
   activeRoute = '/',
+  auroraDark = false,
   onNavigate,
   onOpenLogin,
   onOpenRegister,
@@ -68,6 +69,7 @@ export const Navbar = ({
         <BrandLogo
           variant="primary"
           size="md"
+          inverted={auroraDark}
           onClick={() => handleLinkClick({ id: '/', sectionId: 'hero' })}
         />
 
