@@ -450,11 +450,18 @@ html[data-theme="dark"] .icon-box-navy {
   width: 156%;
   height: 225%;
   border-radius: 42% 46% 0 0;
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.24) 0%, rgba(249, 115, 22, 0.24) 100%);
+  background: linear-gradient(135deg, rgba(196, 181, 253, 0.26) 0%, rgba(111, 78, 55, 0.22) 100%);
   transform: rotate(0deg);
-  transition: bottom 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s ease, opacity 0.3s ease;
+  transition: bottom 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s ease-in-out, opacity 0.35s ease;
   z-index: 1;
   pointer-events: none;
+}
+
+@media (min-width: 769px) {
+  .btn::before,
+  .btn-liquid-fill::before {
+    transition: bottom 1.15s cubic-bezier(0.25, 0.8, 0.25, 1), transform 1.35s ease-in-out, opacity 0.4s ease;
+  }
 }
 
 .btn:hover:not(:disabled)::before,
