@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node server/src/scripts/devRunner.js",
+    "dev:client": "vite",
     "server": "node server/src/server.js",
     "bootstrap:admin": "node server/src/scripts/bootstrapAdmin.js",
     "db:purge": "node server/src/scripts/triggerPurge.js",

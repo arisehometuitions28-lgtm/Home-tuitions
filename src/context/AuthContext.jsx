@@ -34,32 +34,53 @@ export const AuthProvider = ({ children }) => {
   const currentRole = currentUser?.role || 'GUEST';
   const [pendingVerificationEmail, setPendingVerificationEmail] = useState(null);
 
-  // Sync token verification on initial application mount
+  // Sync token verification on initial application mount (preserve token during transient offline/503 states)
   useEffect(() => {
-    const token = backendApi.getToken();
-    if (token) {
+    let cancelled = false;
+    let retryTimer = null;
+
+    const verifyAuthSession = () => {
+      const token = backendApi.getToken();
+      if (!token) return;
+
       backendApi.getMe()
         .then((res) => {
+          if (cancelled) return;
           if (res?.success && res?.data) {
             const u = res.data;
             const mappedRole = (u.role || 'STUDENT').toUpperCase();
-            setCurrentUser({
+            setCurrentUser(prev => ({
+              ...(prev || {}),
               id: u.id || u._id,
               name: u.fullName || u.name,
+              fullName: u.fullName || u.name,
               email: u.email,
               phone: u.mobileNumber,
+              mobileNumber: u.mobileNumber,
               role: mappedRole,
-              locality: 'Visakhapatnam',
+              locality: u.profile?.tuitionLocality || u.profile?.city || prev?.locality || 'Visakhapatnam',
               onboardingComplete: true,
-              emailVerified: true
-            });
+              emailVerified: true,
+              _offlineSession: false
+            }));
           }
         })
-        .catch(() => {
-          // If token has expired or is invalid, clear it
-          backendApi.clearToken();
+        .catch((err) => {
+          if (cancelled) return;
+          // Only clear stored JWT when server explicitly rejects it (401/403); never wipe on 503/network unreachable
+          if (err?.status === 401 || err?.status === 403) {
+            backendApi.clearToken();
+          } else {
+            retryTimer = setTimeout(verifyAuthSession, 5000);
+          }
         });
-    }
+    };
+
+    verifyAuthSession();
+    return () => {
+      cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -157,7 +178,10 @@ export const AuthProvider = ({ children }) => {
           avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
           onboardingComplete: true,
           emailVerified: true,
-          _offlineSession: true
+          _offlineSession: true,
+          _databaseNotice: apiErr?.data?.errorCode === 'MISSING_DATABASE_URL' || apiErr?.data?.hasDatabaseUrl === false
+            ? 'DATABASE_URL missing in Vercel Environment Variables.'
+            : (apiErr?.message || 'Backend unreachable during login.')
         };
         setCurrentUser(adminUser);
         return adminUser;

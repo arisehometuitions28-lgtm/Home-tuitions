@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrandLogo } from '../common/BrandLogo';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
@@ -9,6 +9,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { BRANDING } from '../../config/branding';
 import { useNewYear2027Phase } from '../../utils/newYear2027';
 import { usePageSeo } from '../../utils/seo';
+import backendApi from '../../services/backendApi';
 import {
   Mail,
   Lock,
@@ -21,7 +22,9 @@ import {
   PhoneCall,
   CheckCircle2,
   Eye,
-  EyeOff
+  EyeOff,
+  Database,
+  RefreshCw
 } from 'lucide-react';
 
 export const LoginPage = ({
@@ -51,6 +54,23 @@ export const LoginPage = ({
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [serverError, setServerError] = useState('');
+  const [dbHealth, setDbHealth] = useState({ status: 'checking' });
+
+  const checkLiveDbStatus = async () => {
+    setDbHealth(prev => ({ ...prev, status: 'checking' }));
+    const health = await backendApi.checkHealth();
+    if (health?.database === 'connected') {
+      setDbHealth({ status: 'live', latencyMs: health.latencyMs });
+    } else if (health?.hasDatabaseUrl === false) {
+      setDbHealth({ status: 'config_missing', message: 'DATABASE_URL missing in server environment' });
+    } else {
+      setDbHealth({ status: 'offline', message: health?.message || 'Backend server unreachable' });
+    }
+  };
+
+  useEffect(() => {
+    checkLiveDbStatus();
+  }, []);
 
   const validate = () => {
     const errs = {};
@@ -287,10 +307,51 @@ export const LoginPage = ({
             </button>
           </div>
 
-          <div style={{ marginBottom: '22px' }}>
-            <h2 className="text-h2" style={{ color: 'var(--text-main)', marginBottom: '6px', fontWeight: 900 }}>
-              Welcome Back
-            </h2>
+          <div style={{ marginBottom: '18px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+              <h2 className="text-h2" style={{ color: 'var(--text-main)', margin: 0, fontWeight: 900 }}>
+                Welcome Back
+              </h2>
+              <button
+                type="button"
+                onClick={checkLiveDbStatus}
+                title="Check live backend & PostgreSQL database status"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  border: dbHealth.status === 'live'
+                    ? '1px solid rgba(16, 185, 129, 0.35)'
+                    : '1px solid rgba(245, 158, 11, 0.4)',
+                  background: dbHealth.status === 'live'
+                    ? 'rgba(16, 185, 129, 0.12)'
+                    : 'rgba(245, 158, 11, 0.12)',
+                  color: dbHealth.status === 'live' ? '#059669' : '#B45309'
+                }}
+              >
+                {dbHealth.status === 'live' ? (
+                  <>
+                    <Database size={12} />
+                    <span>Database Live{dbHealth.latencyMs ? ` (${dbHealth.latencyMs}ms)` : ''}</span>
+                  </>
+                ) : dbHealth.status === 'checking' ? (
+                  <>
+                    <RefreshCw size={12} className="animate-spin" />
+                    <span>Checking DB...</span>
+                  </>
+                ) : (
+                  <>
+                    <AlertCircle size={12} />
+                    <span>{dbHealth.status === 'config_missing' ? 'DB Env Missing' : 'Backend Unreachable'}</span>
+                  </>
+                )}
+              </button>
+            </div>
             <p className="text-body" style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
               Sign in as a Student, Parent, Educator, or Coordinator.
             </p>

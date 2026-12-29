@@ -156,9 +156,9 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
         if (healthRes?.hasDatabaseUrl === false || healthRes?.errorCode === 'MISSING_DATABASE_URL') {
           setStatsError('DATABASE_URL missing in Vercel Environment Variables.');
         } else if (healthRes?.database === 'connected') {
-          setStatsError('Live DB connected — sign out and log back in as Admin to load live DB stats.');
+          setStatsError('Database is Live! Sign out and log back in as Admin to load authenticated DB stats.');
         } else if (healthRes?.offline) {
-          setStatsError('Backend server unreachable. Using local session data.');
+          setStatsError('Backend server unreachable. Ensure Express backend is running on port 5000.');
         } else {
           setStatsError('Admin auth token missing — please log in again to sync live DB.');
         }
@@ -166,6 +166,10 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
         setBackendStats(null);
         if (healthRes?.hasDatabaseUrl === false || healthRes?.errorCode === 'MISSING_DATABASE_URL') {
           setStatsError('DATABASE_URL missing in Vercel Environment Variables.');
+        } else if (healthRes?.database === 'connected' && (statsRes?.status === 401 || statsRes?.status === 403)) {
+          setStatsError('Database is Live, but admin auth session expired — please sign out and sign in again.');
+        } else if (healthRes?.offline) {
+          setStatsError('Backend server unreachable. Ensure Express backend is running on port 5000.');
         } else {
           setStatsError(statsRes?.message || 'Unable to reach backend database.');
         }
@@ -297,25 +301,28 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
         <div className="dashboard-title-group">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px', flexWrap: 'wrap' }}>
             <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: 0 }}>Admin / Educator Workspace</h1>
-            {backendStats ? (
+            {dbHealth?.database === 'connected' || backendStats ? (
               <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.74rem' }}>
                 <Database size={12} /> Database: Connected & Live{dbHealth?.latencyMs ? ` (${dbHealth.latencyMs}ms)` : ''}
               </span>
-            ) : statsError ? (
+            ) : null}
+            {!backendStats && statsError ? (
               <span className="badge badge-warning" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.74rem' }} title={statsError}>
                 <AlertCircle size={12} /> {
                   dbHealth?.hasDatabaseUrl === false || dbHealth?.errorCode === 'MISSING_DATABASE_URL'
                     ? 'DB Config Needed (DATABASE_URL Missing)'
-                    : dbHealth?.database === 'connected' && !backendApi.getToken()
-                      ? 'DB Online — Re-Login to Sync'
-                      : 'Offline / Auth Sync Needed'
+                    : dbHealth?.database === 'connected'
+                      ? 'Auth Re-Sync Needed'
+                      : dbHealth?.offline
+                        ? 'Backend Server Unreachable'
+                        : 'Connecting / Auth Sync Needed'
                 }
               </span>
-            ) : (
+            ) : !backendStats && dbHealth?.database !== 'connected' ? (
               <span className="badge badge-info" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '0.74rem' }}>
                 <TwinSquaresLoader size="xs" /> Connecting to Database...
               </span>
-            )}
+            ) : null}
           </div>
           <p className="dashboard-subtitle">
             ARISE HOME TUITIONS • Arise. Learn. Achieve. — Sole administrator central command center for 100% offline home tuition operations.

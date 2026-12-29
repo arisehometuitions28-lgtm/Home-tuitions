@@ -101,8 +101,8 @@ class BackendApiService {
 
   async request(endpoint, options = {}) {
     const now = Date.now();
-    // Circuit Breaker: If server was detected as offline within the last 60s, return cached offline error immediately to prevent DevTools Network 503 red-line spam
-    if (this.isOfflineMode && (now - this.lastOfflineCheck < 60000) && !options.forceNetwork) {
+    // Circuit Breaker: If server was detected as offline within the last 5s, return cached offline error to prevent DevTools spam while allowing fast recovery
+    if (this.isOfflineMode && (now - this.lastOfflineCheck < 5000) && !options.forceNetwork) {
       const offlineErr = new Error(`Backend server on ${this.baseUrl} is currently offline.`);
       offlineErr.status = 503;
       offlineErr.isOffline = true;
@@ -179,6 +179,7 @@ class BackendApiService {
         : undefined;
       const response = await fetch(`${this.baseUrl}/health`, {
         method: 'GET',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json', 'Bypass-Tunnel-Reminder': 'true' },
         ...(controllerSignal ? { signal: controllerSignal } : {})
       });
@@ -187,7 +188,7 @@ class BackendApiService {
         return { online: false, success: false, offline: true, database: 'disconnected', errorCode: 'NON_JSON_RESPONSE', url: this.baseUrl };
       }
       const data = await response.json().catch(() => null);
-      if (response.ok && data?.database === 'connected') {
+      if (response.ok) {
         this.isOfflineMode = false;
       }
       return {
@@ -249,7 +250,7 @@ class BackendApiService {
   }
 
   async getMe() {
-    return this.request('/auth/me', { method: 'GET' });
+    return this.request('/auth/me', { method: 'GET', forceNetwork: true });
   }
 
   async logout() {
@@ -282,6 +283,7 @@ class BackendApiService {
   async submitEnquiry(enquiryData) {
     return this.request('/enquiries', {
       method: 'POST',
+      forceNetwork: true,
       body: JSON.stringify(enquiryData)
     });
   }
