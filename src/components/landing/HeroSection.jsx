@@ -554,15 +554,16 @@ export const HeroSection = ({
                   }}
                   required
                 >
-                  <option value="">-- Grade --</option>
+                  <option value="">-- Grade (UKG to Competitive) --</option>
+                  <option value="UKG">UKG (Pre-Primary)</option>
                   <option value="Primary (Class 1-5)">Primary (Class 1–5)</option>
                   <option value="Middle School (Class 6-8)">Middle School (Class 6–8)</option>
                   <option value="Class 9">Class 9 (CBSE / State)</option>
                   <option value="Class 10 (Board Exam)">Class 10 (Board Exam)</option>
                   <option value="Intermediate (Class 11-12 MPC)">Inter +1/+2 (MPC)</option>
                   <option value="Intermediate (Class 11-12 BiPC)">Inter +1/+2 (BiPC)</option>
-                  <option value="IIT-JEE / NEET Foundation">IIT-JEE / NEET Foundation</option>
-                  <option value="Spoken English & Computer">Spoken English / Computer</option>
+                  <option value="Competitive Exams (IIT-JEE / NEET / AP EAPCET)">Competitive (IIT-JEE / NEET / EAPCET)</option>
+                  <option value="Competitive Exams (SSC / Banking / Govt Exams)">Competitive (SSC / Banking / Govt)</option>
                 </select>
               </div>
 

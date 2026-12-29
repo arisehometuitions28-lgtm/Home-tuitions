@@ -358,6 +358,7 @@ export const BookDemoModal = ({ isOpen, onClose, prefill = null }) => {
                 value={formData.classGrade}
                 onChange={(e) => setFormData(prev => ({ ...prev, classGrade: e.target.value }))}
               >
+                <option value="UKG">UKG (Pre-Primary)</option>
                 <option value="Primary (Class 1-5)">Primary (Class 1–5)</option>
                 <option value="Middle School (Class 6-8)">Middle School (Class 6–8)</option>
                 <option value="Class 9">Class 9</option>
@@ -365,8 +366,8 @@ export const BookDemoModal = ({ isOpen, onClose, prefill = null }) => {
                 <option value="Intermediate (Class 11-12 MPC)">Inter +1/+2 (MPC)</option>
                 <option value="Intermediate (Class 11-12 BiPC)">Inter +1/+2 (BiPC)</option>
                 <option value="Intermediate (MEC / CEC)">Inter +1/+2 (MEC / CEC)</option>
-                <option value="IIT-JEE / NEET Foundation">IIT-JEE / NEET Foundation</option>
-                <option value="Spoken English & Computer">Spoken English / Computer</option>
+                <option value="Competitive Exams (IIT-JEE / NEET / AP EAPCET)">Competitive (IIT-JEE / NEET / EAPCET)</option>
+                <option value="Competitive Exams (SSC / Banking / Govt Exams)">Competitive (SSC / Banking / Govt)</option>
               </select>
             </div>
 

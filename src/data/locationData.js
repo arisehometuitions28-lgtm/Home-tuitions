@@ -348,17 +348,38 @@ export const INITIAL_SUBJECTS = [
   }
 ];
 
+export const STUDENT_CLASS_OPTIONS = [
+  "UKG",
+  "Class 1",
+  "Class 2",
+  "Class 3",
+  "Class 4",
+  "Class 5",
+  "Class 6",
+  "Class 7",
+  "Class 8",
+  "Class 9",
+  "Class 10",
+  "Class 11 (Intermediate +1)",
+  "Class 12 (Intermediate +2)",
+  "Competitive Exams (IIT-JEE / NEET / AP EAPCET)",
+  "Competitive Exams (Foundation / Olympiad / Sainik / Navodaya)",
+  "Competitive Exams (SSC / Banking / Govt Exams)"
+];
+
 export const INITIAL_CLASSES_LIST = [
+  "UKG (Pre-Primary)",
   "Class 1 - 5 (Primary Foundational)",
   "Class 6 - 8 (Middle School)",
   "Class 9 (CBSE / ICSE / State)",
   "Class 10 (Board Exam Special)",
   "Class 11 (Intermediate / +1)",
   "Class 12 (Intermediate / +2)",
-  "IIT-JEE / NEET Foundation"
+  "Competitive Exams (IIT-JEE / NEET / EAPCET / Foundation)"
 ];
 
 export const INITIAL_EDUCATION_LEVELS = [
+  { id: "lvl-00", name: "Pre-Primary (UKG)", description: "Early childhood phonics, numbers, handwriting, and school readiness (UKG)", isActive: true, displayOrder: 0 },
   { id: "lvl-01", name: "Primary school", description: "Foundational literacy, numeracy, and environmental science (Class 1 to 5)", isActive: true, displayOrder: 1 },
   { id: "lvl-02", name: "Middle school", description: "Core concepts in science, mathematics, and social studies (Class 6 to 8)", isActive: true, displayOrder: 2 },
   { id: "lvl-03", name: "High school", description: "Secondary foundational learning and concept building (Class 9)", isActive: true, displayOrder: 3 },
@@ -366,7 +387,7 @@ export const INITIAL_EDUCATION_LEVELS = [
   { id: "lvl-05", name: "Intermediate", description: "+1 & +2 Higher Secondary education (MPC, BiPC, MEC, CEC)", isActive: true, displayOrder: 5 },
   { id: "lvl-06", name: "Undergraduate", description: "College & university degree courses (B.Tech, B.Sc, B.Com, BBA)", isActive: true, displayOrder: 6 },
   { id: "lvl-07", name: "Postgraduate", description: "Advanced graduate studies (M.Sc, M.Tech, M.Com, MBA)", isActive: true, displayOrder: 7 },
-  { id: "lvl-08", name: "Competitive & Entrance Exams", description: "IIT-JEE, NEET, AP EAPCET, Olympiads, and national entrance tests", isActive: true, displayOrder: 8 },
+  { id: "lvl-08", name: "Competitive & Entrance Exams", description: "IIT-JEE, NEET, AP EAPCET, Olympiads, Sainik, and national competitive tests", isActive: true, displayOrder: 8 },
   { id: "lvl-09", name: "Advanced academic learning", description: "Specialized analytical training, research, and advanced academic topics", isActive: true, displayOrder: 9 }
 ];
 

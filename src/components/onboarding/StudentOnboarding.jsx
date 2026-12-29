@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
+import { STUDENT_CLASS_OPTIONS } from '../../data/locationData';
 import {
   GraduationCap,
   ArrowRight,
@@ -168,14 +169,14 @@ export const StudentOnboarding = () => {
             </p>
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor="studentonboarding-class-grade" className="form-label">Class / Grade *</label>
+                <label htmlFor="studentonboarding-class-grade" className="form-label">Class / Grade (UKG to Competitive) *</label>
                 <select
                   id="studentonboarding-class-grade" name="classGrade"
                   className="input-field"
                   value={formData.classGrade}
                   onChange={(e) => setFormData(prev => ({ ...prev, classGrade: e.target.value }))}
                 >
-                  {['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12', 'Undergraduate'].map(c => (
+                  {STUDENT_CLASS_OPTIONS.map(c => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>

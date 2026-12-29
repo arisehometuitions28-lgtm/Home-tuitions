@@ -71,6 +71,7 @@ import { AdminOperationsCenter } from './AdminOperationsCenter';
 import { AdminMatchingView } from './AdminMatchingView';
 import { AdminTelegramView } from './AdminTelegramView';
 import backendApi from '../../services/backendApi';
+import { STUDENT_CLASS_OPTIONS } from '../../data/locationData';
 import { useNavigate } from 'react-router-dom';
 
 export const AdminLayout = ({
@@ -137,6 +138,7 @@ export const AdminLayout = ({
   // Filtering states
   const [studentSearch, setStudentSearch] = useState('');
   const [studentStatusFilter, setStudentStatusFilter] = useState('ALL');
+  const [studentClassFilter, setStudentClassFilter] = useState('ALL');
   const [tutorSearch, setTutorSearch] = useState('');
   const [tutorStatusFilter, setTutorStatusFilter] = useState('ALL');
   const [requestSearch, setRequestSearch] = useState('');
@@ -368,7 +370,11 @@ export const AdminLayout = ({
       matchStatus = isRejected;
     }
 
-    return matchQ && matchStatus;
+    const matchClass = studentClassFilter === 'ALL' ||
+      sClass.includes(studentClassFilter.toLowerCase()) ||
+      studentClassFilter.toLowerCase().includes(sClass);
+
+    return matchQ && matchStatus && matchClass;
   });
 
   const filteredTutors = (tutors || []).filter(t => {
@@ -580,7 +586,21 @@ export const AdminLayout = ({
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                  <select
+                    id="admin-student-class-filter"
+                    name="studentClassFilter"
+                    className="input-field"
+                    value={studentClassFilter}
+                    onChange={(e) => setStudentClassFilter(e.target.value)}
+                    style={{ width: 'auto', minWidth: '170px', height: '34px', padding: '0 10px', fontSize: '0.8rem' }}
+                    aria-label="Filter students by class from UKG to Competitive"
+                  >
+                    <option value="ALL">All Classes (UKG to Competitive)</option>
+                    {STUDENT_CLASS_OPTIONS.map((cls) => (
+                      <option key={cls} value={cls}>{cls}</option>
+                    ))}
+                  </select>
                   <Filter size={14} color="var(--text-muted)" />
                   {['ALL', 'APPROVED', 'PENDING', 'REJECTED', 'SUSPENDED'].map(st => (
                     <button

@@ -92,7 +92,10 @@ export const TutorRegistrationModal = ({ isOpen, onClose, onSuccess }) => {
   ];
 
   const allBoards = ['CBSE', 'ICSE', 'State Board', 'IGCSE', 'IB Diploma'];
-  const allClasses = ['Class 6-8', 'Class 9', 'Class 10', 'Class 11', 'Class 12', 'Competitive / IIT-JEE'];
+  const allClasses = [
+    'UKG', 'Class 1-5 (Primary)', 'Class 6-8', 'Class 9', 'Class 10',
+    'Class 11 (Inter +1)', 'Class 12 (Inter +2)', 'Competitive (IIT-JEE / NEET / EAPCET / Govt)'
+  ];
 
   const handleToggle = (field, item) => {
     setFormData(prev => ({

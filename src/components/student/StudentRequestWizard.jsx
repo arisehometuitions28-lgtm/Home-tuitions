@@ -17,6 +17,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 import backendApi from '../../services/backendApi';
+import { STUDENT_CLASS_OPTIONS } from '../../data/locationData';
 
 export const StudentRequestWizard = ({ onClose, onSuccess }) => {
   const { createTuitionRequest } = useData();
@@ -142,22 +143,16 @@ export const StudentRequestWizard = ({ onClose, onSuccess }) => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
             <div className="form-group">
-              <label htmlFor="studentrequestwizard-class-grade" className="form-label">Class / Grade *</label>
+              <label htmlFor="studentrequestwizard-class-grade" className="form-label">Class / Grade (UKG to Competitive) *</label>
               <select
                 id="studentrequestwizard-class-grade" name="classGrade"
                 className="form-select"
                 value={formData.classGrade}
                 onChange={e => setFormData({ ...formData, classGrade: e.target.value })}
               >
-                <option value="Class 5">Class 5</option>
-                <option value="Class 6">Class 6</option>
-                <option value="Class 7">Class 7</option>
-                <option value="Class 8">Class 8</option>
-                <option value="Class 9">Class 9</option>
-                <option value="Class 10">Class 10 (Board Exam)</option>
-                <option value="Class 11">Class 11</option>
-                <option value="Class 12">Class 12 (Board Exam)</option>
-                <option value="NEET / JEE Aspirant">NEET / JEE Aspirant</option>
+                {STUDENT_CLASS_OPTIONS.map(c => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
               </select>
             </div>
 

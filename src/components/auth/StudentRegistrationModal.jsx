@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Modal } from '../common/Modal';
 import backendApi from '../../services/backendApi';
+import { STUDENT_CLASS_OPTIONS } from '../../data/locationData';
 import { ArrowRight, ArrowLeft, CheckCircle2, PhoneCall } from 'lucide-react';
 
 export const StudentRegistrationModal = ({ isOpen, onClose, onSuccess }) => {
@@ -254,14 +255,14 @@ export const StudentRegistrationModal = ({ isOpen, onClose, onSuccess }) => {
 
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor="studentregistrationmodal-class-grade" className="form-label">Class / Grade *</label>
+                <label htmlFor="studentregistrationmodal-class-grade" className="form-label">Class / Grade (UKG to Competitive) *</label>
                 <select
                   id="studentregistrationmodal-class-grade" name="classGrade"
                   className="input-field"
                   value={formData.classGrade}
                   onChange={(e) => setFormData(prev => ({ ...prev, classGrade: e.target.value }))}
                 >
-                  {['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12', 'College / Undergraduate'].map(c => (
+                  {STUDENT_CLASS_OPTIONS.map(c => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>

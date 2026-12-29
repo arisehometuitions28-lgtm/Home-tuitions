@@ -10,6 +10,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { BRANDING } from '../../config/branding';
 import { useNewYear2027Phase } from '../../utils/newYear2027';
 import { usePageSeo } from '../../utils/seo';
+import { STUDENT_CLASS_OPTIONS } from '../../data/locationData';
 import {
   User,
   Mail,
@@ -65,7 +66,7 @@ export const RegisterPage = ({
     qualification: prefill?.qualification || '',
     subjects: prefill?.subject || '',
     locality: prefill?.area || '',
-    grade: prefill?.grade || '',
+    grade: prefill?.grade || 'Class 10',
     experience: '1-3 Years',
     teachingMode: 'Both (Offline & Online)',
     agreeTerms: true
@@ -942,17 +943,31 @@ export const RegisterPage = ({
           {/* Student Specific Fields: Class & Address */}
           {role === 'STUDENT' && (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-              <Input
-                label="Class / Course *"
-                type="text"
-                name="grade"
-                value={formData.grade}
-                onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                placeholder="e.g. Class 10, Class 9, Intermediate"
-                error={errors.grade}
-                icon={GraduationCap}
-                required
-              />
+              <div>
+                <label htmlFor="register-student-grade" className="form-label" style={{ display: 'block', marginBottom: '6px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                  Class / Course (UKG to Competitive) *
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <GraduationCap size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
+                  <select
+                    id="register-student-grade"
+                    name="grade"
+                    className="input-field"
+                    value={formData.grade}
+                    onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
+                    style={{ paddingLeft: '38px' }}
+                    required
+                  >
+                    <option value="">-- Select Class / Course --</option>
+                    {STUDENT_CLASS_OPTIONS.map((cls) => (
+                      <option key={cls} value={cls}>{cls}</option>
+                    ))}
+                  </select>
+                </div>
+                {errors.grade && (
+                  <div style={{ fontSize: '0.75rem', color: 'var(--color-error)', marginTop: '4px' }}>{errors.grade}</div>
+                )}
+              </div>
               <Input
                 label="Address *"
                 type="text"
