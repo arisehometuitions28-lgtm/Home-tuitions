@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 
-const TRAIL_COLORS_LIGHT = ['#0047AB', '#2563EB', '#65A30D', '#84CC16', '#05070B'];
-const TRAIL_COLORS_DARK = ['#A3E635', '#BEF264', '#3B82F6', '#60A5FA', '#F8FAFC'];
+const TRAIL_COLORS_LIGHT = ['#5C4033', '#8B5CF6', '#6F4E37', '#9CA3AF'];
+const TRAIL_COLORS_DARK = ['#DDD6FE', '#E5E7EB', '#C4B5FD', '#A88B73'];
 
 /**
- * 60fps Canvas Word-Trail Cursor Animation rendering "arise" along mouse/touch movement.
- * Pointer-events are completely transparent so UI interactions are never blocked.
+ * Subtle, low-density 60fps Canvas Word-Trail Cursor Animation rendering "arise".
+ * Spaced cleanly (~90px + 110ms cooldown, max 8 words) so motion stays calm and readable.
  */
 export const AriseCursorTrail = ({ word = 'arise' }) => {
   const canvasRef = useRef(null);
@@ -49,6 +49,7 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
     const particles = [];
     let lastX = -999;
     let lastY = -999;
+    let lastSpawnAt = 0;
     let colorIdx = 0;
     let rafId = null;
 
@@ -60,27 +61,29 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
       particles.push({
         x,
         y,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: -0.75 - Math.random() * 0.45,
-        rotation: (Math.random() - 0.5) * 0.24,
-        scale: 0.92 + Math.random() * 0.24,
-        alpha: 0.95,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.45 - Math.random() * 0.25,
+        rotation: (Math.random() - 0.5) * 0.14,
+        scale: 0.9 + Math.random() * 0.14,
         life: 0,
-        maxLife: 46,
+        maxLife: 32,
         color
       });
 
-      if (particles.length > 26) {
+      if (particles.length > 8) {
         particles.shift();
       }
     };
 
     const handleMove = (x, y) => {
+      const now = performance.now();
       const dx = x - lastX;
       const dy = y - lastY;
-      if (dx * dx + dy * dy >= 1156) { // ~34px spacing for crisp readable trail
+      // Reduced flow: ~90px minimum travel and 110ms minimum gap between words
+      if (dx * dx + dy * dy >= 8100 && now - lastSpawnAt >= 110) {
         lastX = x;
         lastY = y;
+        lastSpawnAt = now;
         spawnWord(x, y);
       }
     };
@@ -92,9 +95,11 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
     };
     const onTouchStart = (e) => {
       const t = e.touches && e.touches[0];
-      if (t) {
+      const now = performance.now();
+      if (t && now - lastSpawnAt >= 160) {
         lastX = t.clientX;
         lastY = t.clientY;
+        lastSpawnAt = now;
         spawnWord(t.clientX, t.clientY);
       }
     };
@@ -117,18 +122,18 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
         const progress = p.life / p.maxLife;
         p.x += p.vx;
         p.y += p.vy;
-        const opacity = Math.max(0, 1 - progress * progress);
-        const fontSize = Math.round(14 * p.scale * (1 - progress * 0.18));
+        const opacity = Math.max(0, 0.72 * (1 - progress * progress));
+        const fontSize = Math.round(12 * p.scale * (1 - progress * 0.15));
 
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
         ctx.globalAlpha = opacity;
-        ctx.font = `800 ${fontSize}px "Bricolage Grotesque", "Outfit", sans-serif`;
+        ctx.font = `700 ${fontSize}px "Bricolage Grotesque", "Outfit", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = 4;
         ctx.fillStyle = p.color;
         ctx.fillText(word, 0, 0);
         ctx.restore();

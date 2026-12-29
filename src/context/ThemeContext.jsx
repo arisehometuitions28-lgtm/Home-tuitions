@@ -1,11 +1,11 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();
-const STORAGE_KEY = 'arisetutor_theme_mode_v2';
+const STORAGE_KEY = 'arisetutor_theme_mode_v3';
 
 export const ThemeProvider = ({ children }) => {
   const [themeMode, setThemeMode] = useState(() => {
-    return localStorage.getItem(STORAGE_KEY) || 'dark'; // Default: Black + Cobalt Blue + Acid Lime
+    return localStorage.getItem(STORAGE_KEY) || 'light'; // Default: Mocha Brown + Platinum Silver + Pale Lavender
   });
 
   const [resolvedTheme, setResolvedTheme] = useState(() => {

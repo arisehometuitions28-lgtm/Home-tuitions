@@ -16,34 +16,34 @@ const AriseRoboButtonContent = () => (
   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
     <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style={{ animation: 'ariseRoboBob 2.6s ease-in-out infinite' }}>
       {/* Antenna */}
-      <line x1="20" y1="3" x2="20" y2="8.5" stroke="#A3E635" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="20" cy="3" r="2.3" fill="#A3E635" style={{ animation: 'ariseRoboPulse 1.6s ease-in-out infinite' }} />
+      <line x1="20" y1="3" x2="20" y2="8.5" stroke="#DDD6FE" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="20" cy="3" r="2.3" fill="#DDD6FE" style={{ animation: 'ariseRoboPulse 1.6s ease-in-out infinite' }} />
       {/* Side Ears */}
-      <rect x="3" y="16" width="3.5" height="9" rx="1.7" fill="#A3E635" />
-      <rect x="33.5" y="16" width="3.5" height="9" rx="1.7" fill="#A3E635" />
+      <rect x="3" y="16" width="3.5" height="9" rx="1.7" fill="#C4B5FD" />
+      <rect x="33.5" y="16" width="3.5" height="9" rx="1.7" fill="#C4B5FD" />
       {/* Head */}
-      <rect x="6.5" y="8.5" width="27" height="22" rx="8" fill="#FFFFFF" stroke="#93C5FD" strokeWidth="1.5" />
+      <rect x="6.5" y="8.5" width="27" height="22" rx="8" fill="#F3F4F6" stroke="#D1D5DB" strokeWidth="1.5" />
       {/* Visor */}
-      <rect x="10" y="13" width="20" height="10" rx="4.5" fill="#05070B" />
+      <rect x="10" y="13" width="20" height="10" rx="4.5" fill="#2A1C14" />
       {/* Glowing Eyes */}
-      <circle cx="15.5" cy="18" r="2.2" fill="#A3E635" style={{ animation: 'ariseRoboBlink 4s infinite' }} />
-      <circle cx="24.5" cy="18" r="2.2" fill="#A3E635" style={{ animation: 'ariseRoboBlink 4s infinite' }} />
+      <circle cx="15.5" cy="18" r="2.2" fill="#DDD6FE" style={{ animation: 'ariseRoboBlink 4s infinite' }} />
+      <circle cx="24.5" cy="18" r="2.2" fill="#DDD6FE" style={{ animation: 'ariseRoboBlink 4s infinite' }} />
       {/* Smile */}
-      <path d="M16 26.2 Q20 28.4 24 26.2" stroke="#0047AB" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      <path d="M16 26.2 Q20 28.4 24 26.2" stroke="#5C4033" strokeWidth="1.8" strokeLinecap="round" fill="none" />
       {/* Little Neck / Torso */}
-      <rect x="14" y="31.5" width="12" height="4.5" rx="2" fill="#DBEAFE" />
+      <rect x="14" y="31.5" width="12" height="4.5" rx="2" fill="#E5E7EB" />
     </svg>
     <span
       style={{
         marginTop: '-3px',
         padding: '1px 6px',
         borderRadius: '999px',
-        background: '#05070B',
-        color: '#A3E635',
+        background: '#2A1C14',
+        color: '#EDE9FE',
         fontSize: '0.58rem',
         fontWeight: 900,
         letterSpacing: '0.03em',
-        border: '1px solid rgba(163, 230, 53, 0.7)',
+        border: '1px solid rgba(196, 181, 253, 0.75)',
         whiteSpace: 'nowrap',
         boxShadow: '0 2px 6px rgba(15,23,42,0.35)'
       }}
@@ -209,16 +209,16 @@ export const FloatingEdgeConnect = ({ onBookDemo, onRegisterStudent, onRegisterT
             width: '62px',
             height: '62px',
             borderRadius: '20px',
-            border: '2px solid #A3E635',
-            background: 'linear-gradient(135deg, #05070B 0%, #0047AB 100%)',
-            color: '#FFFFFF',
+            border: '2px solid #DDD6FE',
+            background: 'linear-gradient(135deg, #4A3222 0%, #6F4E37 100%)',
+            color: '#F3F4F6',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: isDraggingRobo ? 'grabbing' : 'grab',
             boxShadow: isDraggingRobo
-              ? '0 14px 32px rgba(0, 71, 171, 0.7)'
-              : '0 8px 24px rgba(0, 71, 171, 0.5), 0 0 12px rgba(163, 230, 53, 0.3)',
+              ? '0 14px 32px rgba(74, 50, 34, 0.55)'
+              : '0 8px 24px rgba(74, 50, 34, 0.4), 0 0 12px rgba(196, 181, 253, 0.35)',
             transition: isDraggingRobo ? 'none' : 'box-shadow 0.2s ease',
             touchAction: 'none',
             padding: 0

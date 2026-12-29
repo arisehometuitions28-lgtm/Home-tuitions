@@ -18,8 +18,8 @@ export const TwinSquaresLoader = ({
   style = {}
 }) => {
   const dims = SIZE_MAP[size] || SIZE_MAP.md;
-  const colorA = light ? '#FFFFFF' : '#A3E635';
-  const colorB = light ? '#BAE6FD' : '#2563EB';
+  const colorA = light ? '#F3F4F6' : '#6F4E37';
+  const colorB = light ? '#DDD6FE' : '#C4B5FD';
 
   return (
     <span
