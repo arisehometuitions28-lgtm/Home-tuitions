@@ -9,6 +9,7 @@ import { usePageSeo } from '../../utils/seo';
 import { HeroSection } from './HeroSection';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
+import { LiquidAuroraRevealSection } from './LiquidAuroraRevealSection';
 import { PopularSubjectsSection } from './PopularSubjectsSection';
 import { VizagSection } from './VizagSection';
 import { HowItWorksSection } from './HowItWorksSection';
@@ -98,6 +99,12 @@ export const LandingPage = ({
 
         {/* COMBINED OUR MISSION, VISION & WHY ARISE */}
         <WhyJoinSection />
+
+        {/* FULL-SCREEN LIQUID COLOR REVEAL + ANIMATED AURORA BACKGROUND */}
+        <LiquidAuroraRevealSection
+          onBookDemo={(prefill) => openBookDemo(prefill)}
+          onExploreTutors={() => onNavigate?.('/tutors')}
+        />
 
         {/* 7. POPULAR COURSES & SUBJECTS */}
         <PopularSubjectsSection

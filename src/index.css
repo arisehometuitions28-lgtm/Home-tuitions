@@ -1377,3 +1377,238 @@ main {
   animation: spin 1s linear infinite;
 }
 
+/* =========================================================================
+   Full-Screen Liquid Color Reveal & Animated Aurora Background
+   ========================================================================= */
+.liquid-reveal-section {
+  position: relative;
+  width: 100%;
+  background: #060b10;
+  color: #f8fafc;
+  overflow-x: clip;
+  z-index: 4;
+}
+
+.liquid-reveal-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #0e1c24 0%, #070d13 55%, #04070b 100%);
+  isolation: isolate;
+}
+
+/* Next-section transition underlay revealed as the green panel sweeps away */
+.liquid-reveal-next-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 18, 26, 0.92) 0%, var(--bg-app, #eceef2) 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Continuous flowing aurora gradient layers */
+.liquid-aurora-stage {
+  position: absolute;
+  inset: -18%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.liquid-aurora-ribbon {
+  position: absolute;
+  border-radius: 999px;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+}
+
+.liquid-aurora-ribbon--lime {
+  width: 72vw;
+  height: 46vh;
+  min-width: 340px;
+  top: 10%;
+  left: -10%;
+  background: radial-gradient(
+    ellipse 68% 54% at 45% 50%,
+    rgba(163, 230, 53, 0.52) 0%,
+    rgba(132, 204, 22, 0.28) 44%,
+    transparent 74%
+  );
+  filter: blur(68px);
+  animation: ariseAuroraDriftA 18s ease-in-out infinite alternate;
+}
+
+.liquid-aurora-ribbon--emerald {
+  width: 78vw;
+  height: 52vh;
+  min-width: 360px;
+  bottom: 4%;
+  right: -12%;
+  background: linear-gradient(
+    130deg,
+    rgba(74, 222, 128, 0.44) 0%,
+    rgba(16, 185, 129, 0.26) 46%,
+    transparent 76%
+  );
+  filter: blur(76px);
+  animation: ariseAuroraDriftB 22s ease-in-out infinite alternate;
+}
+
+.liquid-aurora-ribbon--blue {
+  width: 64vw;
+  height: 48vh;
+  min-width: 320px;
+  top: 28%;
+  left: 24%;
+  background: radial-gradient(
+    ellipse 62% 52% at 55% 48%,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(34, 211, 238, 0.18) 46%,
+    transparent 78%
+  );
+  filter: blur(72px);
+  animation: ariseAuroraDriftC 25s ease-in-out infinite alternate;
+}
+
+@keyframes ariseAuroraDriftA {
+  0% {
+    transform: translate3d(-4%, -3%, 0) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translate3d(14%, 6%, 0) rotate(5deg) scale(1.1);
+  }
+  100% {
+    transform: translate3d(24%, -4%, 0) rotate(-3deg) scale(1.04);
+  }
+}
+
+@keyframes ariseAuroraDriftB {
+  0% {
+    transform: translate3d(6%, 4%, 0) rotate(8deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-14%, -8%, 0) rotate(-4deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-22%, 3%, 0) rotate(6deg) scale(0.98);
+  }
+}
+
+@keyframes ariseAuroraDriftC {
+  0% {
+    transform: translate3d(0%, 5%, 0) rotate(0deg) scale(0.96);
+  }
+  50% {
+    transform: translate3d(-10%, -7%, 0) rotate(10deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(12%, -3%, 0) rotate(-8deg) scale(1.02);
+  }
+}
+
+/* Expanding light-green clip-path panel */
+.liquid-green-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #d9f99d 0%,
+    #bef264 36%,
+    #a3e635 72%,
+    #86efac 100%
+  );
+  box-shadow:
+    inset 0 0 90px rgba(255, 255, 255, 0.45),
+    0 24px 90px rgba(132, 204, 22, 0.35);
+  clip-path: inset(38% 36% 38% 36% round 28px);
+  will-change: clip-path, transform, opacity;
+  overflow: hidden;
+}
+
+.liquid-panel-aurora-overlay {
+  position: absolute;
+  inset: -12%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 44% at 18% 22%, rgba(236, 252, 203, 0.72) 0%, transparent 65%),
+    radial-gradient(ellipse 48% 42% at 84% 76%, rgba(56, 189, 248, 0.24) 0%, transparent 68%),
+    radial-gradient(ellipse 50% 45% at 62% 18%, rgba(74, 222, 128, 0.38) 0%, transparent 66%);
+  filter: blur(42px);
+  animation: ariseAuroraDriftC 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.liquid-green-panel-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1140px;
+  padding: clamp(24px, 4vw, 56px) clamp(18px, 3.5vw, 40px);
+  color: #0b1908;
+}
+
+.liquid-green-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(11, 25, 8, 0.1);
+  border: 1px solid rgba(11, 25, 8, 0.18);
+  color: #10260b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.liquid-green-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(15, 38, 12, 0.12);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(21, 56, 14, 0.08);
+  color: #0b1908;
+}
+
+@media (max-width: 768px) {
+  .liquid-reveal-viewport {
+    min-height: 580px;
+  }
+  .liquid-aurora-ribbon--lime,
+  .liquid-aurora-ribbon--emerald,
+  .liquid-aurora-ribbon--blue {
+    filter: blur(52px);
+  }
+  .liquid-green-panel {
+    clip-path: inset(36% 16% 36% 16% round 24px);
+  }
+  .liquid-green-card {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-aurora-ribbon,
+  .liquid-panel-aurora-overlay {
+    animation: none !important;
+  }
+  .liquid-green-panel {
+    clip-path: inset(4% 3% 4% 3% round 24px) !important;
+  }
+}
+
