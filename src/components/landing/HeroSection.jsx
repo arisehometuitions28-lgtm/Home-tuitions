@@ -230,6 +230,7 @@ export const HeroSection = ({
             >
               <button
                 type="button"
+                className="btn-liquid-fill"
                 onClick={() => onRegisterStudent?.()}
                 style={{
                   display: 'inline-flex',
@@ -242,6 +243,7 @@ export const HeroSection = ({
                   background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
                   color: '#FFFFFF',
                   border: 'none',
+                  borderRadius: 0,
                   cursor: 'pointer'
                 }}
               >
@@ -251,6 +253,7 @@ export const HeroSection = ({
 
               <button
                 type="button"
+                className="btn-liquid-fill"
                 onClick={() => onOpenLogin?.()}
                 style={{
                   display: 'inline-flex',
@@ -264,6 +267,7 @@ export const HeroSection = ({
                   color: isDark ? '#93C5FD' : '#1E3A8A',
                   border: 'none',
                   borderLeft: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #CBD5E1',
+                  borderRadius: 0,
                   cursor: 'pointer'
                 }}
               >
