@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal } from '../common/Modal';
 import { Button } from '../ui/Button';
 import { Badge } from '../common/Badge';
+import { TwinSquaresLoader } from '../common/TwinSquaresLoader';
 import {
   CreditCard,
   ShieldCheck,
@@ -377,7 +378,7 @@ export const CheckoutModal = ({
       {/* STEP 2: PROCESSING ANIMATION */}
       {step === 'PROCESSING' && (
         <div style={{ padding: '40px 20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
-          <div className="loading-spinner-lg" style={{ width: '48px', height: '48px', border: '3px solid rgba(249, 115, 22, 0.2)', borderTopColor: 'var(--primary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+          <TwinSquaresLoader size="lg" />
           <div>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 800 }}>Authorizing Payment...</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', maxWidth: '380px', margin: '6px auto 0' }}>

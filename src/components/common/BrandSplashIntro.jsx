@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import brandLogoImg from '../../assets/arise-logo.jpg';
 import { useNewYear2027Phase } from '../../utils/newYear2027';
+import { TwinSquaresLoader } from './TwinSquaresLoader';
 
 /**
  * BrandSplashIntro
@@ -328,6 +329,10 @@ export const BrandSplashIntro = () => {
           >
             Arise • Learn • Achieve
           </span>
+
+          <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'center' }}>
+            <TwinSquaresLoader size="md" />
+          </div>
 
           {show2027 && (
             <span

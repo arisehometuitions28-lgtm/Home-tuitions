@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useToast } from '../../context/ToastContext';
 import backendApi from '../../services/backendApi';
+import { TwinSquaresLoader } from '../common/TwinSquaresLoader';
 import {
   CreditCard,
   CheckCircle2,
@@ -217,8 +218,8 @@ export const AdminPaymentsView = () => {
       {/* Payments Table */}
       <div className="glass-panel" style={{ overflow: 'hidden', padding: 0 }}>
         {isLoading ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
-            <RefreshCw size={32} className="animate-spin" style={{ margin: '0 auto 12px', color: 'var(--primary)' }} />
+          <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px' }}>
+            <TwinSquaresLoader size="md" />
             <p style={{ margin: 0, fontWeight: 600 }}>Loading real PostgreSQL payment records...</p>
           </div>
         ) : payments.length === 0 ? (

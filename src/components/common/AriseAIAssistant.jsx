@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, Send, X, ArrowRight, PhoneCall } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { getApiBaseUrl } from '../../services/backendApi';
+import { TwinSquaresLoader } from './TwinSquaresLoader';
 
 const QUICK_PROMPTS = [
   { label: 'Book Free Demo', text: 'How can I book a free demo class and what is the fee?' },
@@ -373,8 +374,9 @@ export const AriseAIAssistant = ({
         ))}
 
         {isSending && (
-          <div style={{ alignSelf: 'flex-start', fontSize: '0.76rem', color: 'var(--text-muted)', padding: '4px 8px' }}>
-            Arise AI is thinking...
+          <div style={{ alignSelf: 'flex-start', fontSize: '0.76rem', color: 'var(--text-muted)', padding: '6px 10px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <TwinSquaresLoader size="xs" />
+            <span>Arise AI is thinking...</span>
           </div>
         )}
       </div>

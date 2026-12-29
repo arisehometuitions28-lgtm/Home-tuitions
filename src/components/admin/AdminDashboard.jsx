@@ -28,6 +28,7 @@ import {
   Megaphone
 } from 'lucide-react';
 import { Badge } from '../common/Badge';
+import { TwinSquaresLoader } from '../common/TwinSquaresLoader';
 
 export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
   const {
@@ -311,8 +312,8 @@ export const AdminDashboard = ({ onNavigateTab, onOpenRequestModal }) => {
                 }
               </span>
             ) : (
-              <span className="badge badge-info" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.74rem' }}>
-                <RefreshCw size={12} className="animate-spin" /> Connecting to Database...
+              <span className="badge badge-info" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '0.74rem' }}>
+                <TwinSquaresLoader size="xs" /> Connecting to Database...
               </span>
             )}
           </div>

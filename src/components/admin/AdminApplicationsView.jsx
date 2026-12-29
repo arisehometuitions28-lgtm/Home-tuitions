@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useToast } from '../../context/ToastContext';
 import backendApi from '../../services/backendApi';
+import { TwinSquaresLoader } from '../common/TwinSquaresLoader';
 import {
   FileSpreadsheet,
   CheckCircle2,
@@ -318,8 +319,8 @@ export const AdminApplicationsView = () => {
 
       {/* Applications Cards Grid */}
       {isLoading ? (
-        <div className="glass-panel" style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
-          <RefreshCw size={32} className="animate-spin" style={{ margin: '0 auto 12px', color: 'var(--primary)' }} />
+        <div className="glass-panel" style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px' }}>
+          <TwinSquaresLoader size="md" />
           <p style={{ margin: 0, fontWeight: 600 }}>Loading real PostgreSQL tutor applications...</p>
         </div>
       ) : applications.length === 0 ? (

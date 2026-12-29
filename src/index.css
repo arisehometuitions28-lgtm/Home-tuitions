@@ -1206,3 +1206,73 @@ main {
   }
 }
 
+/* =========================================================================
+   Twin Squares Loading Animation
+   ========================================================================= */
+.twin-squares-loader {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.twin-square {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--twin-sq-size, 12px);
+  height: var(--twin-sq-size, 12px);
+  border-radius: var(--twin-sq-radius, 3px);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+}
+
+.twin-square-a {
+  animation: ariseTwinSquareA 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.twin-square-b {
+  animation: ariseTwinSquareB 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes ariseTwinSquareA {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(var(--twin-sq-dist, 18px), 0) scale(0.78) rotate(90deg);
+  }
+  50% {
+    transform: translate(var(--twin-sq-dist, 18px), var(--twin-sq-dist, 18px)) scale(1) rotate(180deg);
+  }
+  75% {
+    transform: translate(0, var(--twin-sq-dist, 18px)) scale(0.78) rotate(270deg);
+  }
+}
+
+@keyframes ariseTwinSquareB {
+  0%, 100% {
+    transform: translate(var(--twin-sq-dist, 18px), var(--twin-sq-dist, 18px)) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(0, var(--twin-sq-dist, 18px)) scale(0.78) rotate(-90deg);
+  }
+  50% {
+    transform: translate(0, 0) scale(1) rotate(-180deg);
+  }
+  75% {
+    transform: translate(var(--twin-sq-dist, 18px), 0) scale(0.78) rotate(-270deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+

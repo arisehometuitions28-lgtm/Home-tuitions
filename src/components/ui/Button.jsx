@@ -1,5 +1,5 @@
 import React from 'react';
-import { Loader2 } from 'lucide-react';
+import { TwinSquaresLoader } from '../common/TwinSquaresLoader';
 
 export const Button = ({
   children,
@@ -42,7 +42,7 @@ export const Button = ({
     >
       {isLoading ? (
         <>
-          <Loader2 size={16} className="animate-spin" style={{ animation: 'spin 1s linear infinite' }} />
+          <TwinSquaresLoader size="xs" light={variant === 'primary' || variant === 'accent' || variant === 'danger'} />
           <span>Loading...</span>
         </>
       ) : (
