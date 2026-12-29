@@ -28,8 +28,8 @@ export const MissionVisionSection = ({ compact = false }) => {
               gap: '6px',
               padding: '5px 14px',
               borderRadius: '999px',
-              backgroundColor: 'rgba(249, 115, 22, 0.12)',
-              color: isDark ? '#FB923C' : '#EA580C',
+              backgroundColor: 'rgba(196, 181, 253, 0.24)',
+              color: isDark ? '#DDD6FE' : '#5C4033',
               fontSize: '0.78rem',
               fontWeight: 800,
               textTransform: 'uppercase',
@@ -52,11 +52,11 @@ export const MissionVisionSection = ({ compact = false }) => {
           style={{
             borderRadius: '22px',
             overflow: 'hidden',
-            border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1.5px solid #E2E8F0',
-            background: isDark ? 'rgba(15, 29, 56, 0.72)' : '#FFFFFF',
+            border: isDark ? '1px solid rgba(221, 214, 254, 0.2)' : '1.5px solid #D1D5DB',
+            background: isDark ? 'rgba(36, 25, 17, 0.85)' : '#F8F9FB',
             boxShadow: isDark
-              ? '0 16px 40px rgba(0, 0, 0, 0.35)'
-              : '0 12px 32px rgba(15, 23, 42, 0.07)'
+              ? '0 16px 40px rgba(0, 0, 0, 0.45)'
+              : '0 12px 32px rgba(74, 50, 34, 0.08)'
           }}
         >
           <div
@@ -71,7 +71,7 @@ export const MissionVisionSection = ({ compact = false }) => {
                 padding: '32px 28px',
                 borderBottom: '1px solid var(--border-subtle)',
                 borderRight: '1px solid var(--border-subtle)',
-                borderTop: '4px solid #F97316',
+                borderTop: '4px solid #6F4E37',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '14px'
@@ -83,19 +83,19 @@ export const MissionVisionSection = ({ compact = false }) => {
                     width: '46px',
                     height: '46px',
                     borderRadius: '12px',
-                    background: 'linear-gradient(135deg, #F97316 0%, #EA580C 100%)',
+                    background: 'linear-gradient(135deg, #4A3222 0%, #6F4E37 100%)',
                     color: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    boxShadow: '0 4px 12px rgba(249, 115, 22, 0.28)'
+                    boxShadow: '0 4px 12px rgba(92, 64, 51, 0.28)'
                   }}
                 >
                   <Target size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#EA580C', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: isDark ? '#DDD6FE' : '#5C4033', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
                     What Drives Us Daily
                   </span>
                   <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>
@@ -125,7 +125,7 @@ export const MissionVisionSection = ({ compact = false }) => {
               style={{
                 padding: '32px 28px',
                 borderBottom: '1px solid var(--border-subtle)',
-                borderTop: '4px solid #1D4ED8',
+                borderTop: '4px solid #A78BFA',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '14px'
@@ -137,19 +137,19 @@ export const MissionVisionSection = ({ compact = false }) => {
                     width: '46px',
                     height: '46px',
                     borderRadius: '12px',
-                    background: 'linear-gradient(135deg, #2563EB 0%, #1E3A8A 100%)',
-                    color: '#FFFFFF',
+                    background: 'linear-gradient(135deg, #DDD6FE 0%, #A78BFA 100%)',
+                    color: '#2A1C14',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    boxShadow: '0 4px 12px rgba(37, 99, 235, 0.28)'
+                    boxShadow: '0 4px 12px rgba(167, 139, 250, 0.32)'
                   }}
                 >
                   <Compass size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: isDark ? '#60A5FA' : '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: isDark ? '#DDD6FE' : '#7C3AED', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
                     Where We Are Headed
                   </span>
                   <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>

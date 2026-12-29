@@ -32,29 +32,29 @@ export const Footer = ({ onNavigate, onOpenRegister }) => {
                 gap: '6px',
                 padding: '4px 12px',
                 borderRadius: '999px',
-                background: 'linear-gradient(135deg, rgba(253, 224, 71, 0.16) 0%, rgba(249, 115, 22, 0.2) 100%)',
-                border: '1px solid rgba(253, 224, 71, 0.45)',
-                color: '#FDE047',
+                background: 'linear-gradient(135deg, rgba(221, 214, 254, 0.2) 0%, rgba(229, 231, 235, 0.16) 100%)',
+                border: '1px solid rgba(221, 214, 254, 0.45)',
+                color: '#DDD6FE',
                 fontSize: '0.72rem',
                 fontWeight: 900,
                 letterSpacing: '0.06em',
                 marginBottom: '14px'
               }}>
-                <Sparkles size={12} color="#FDE047" />
+                <Sparkles size={12} color="#DDD6FE" />
                 <span>{fullGreetingUpper}</span>
               </div>
             )}
-            <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '20px' }}>
-              Quality offline home tuition for every learner. Connecting students and parents with background-verified home educators across Visakhapatnam and Vizianagaram.
+            <p style={{ color: '#D1D5DB', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '20px' }}>
+              Quality offline &amp; online home tuition for every learner. Connecting students and parents with background-verified home educators across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh.
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.84rem', color: '#cbd5e1' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.84rem', color: '#E5E7EB' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <MapPin size={15} color="#38bdf8" />
-                <span>Visakhapatnam & Vizianagaram, AP</span>
+                <MapPin size={15} color="#C4B5FD" />
+                <span>Visakhapatnam &amp; Vizianagaram, AP</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShieldCheck size={15} color="#10b981" />
-                <span>100% Offline Face-to-Face Home Tuition</span>
+                <ShieldCheck size={15} color="#DDD6FE" />
+                <span>Verified Offline &amp; Online Home Tuitions</span>
               </div>
             </div>
           </div>

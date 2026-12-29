@@ -24,8 +24,8 @@ export const TrustIndicatorsSection = () => {
       label: verifiedTutorsCount > 0 ? 'Admin-Approved Tutors' : 'Home Tutors in Andhra Pradesh',
       sublabel: 'ID & Qualification Checked Educators',
       icon: UserCheck,
-      accent: '#EA580C',
-      darkAccent: '#FB923C'
+      accent: '#5C4033',
+      darkAccent: '#DDD6FE'
     },
     {
       id: 'personalized-1on1',
@@ -33,8 +33,8 @@ export const TrustIndicatorsSection = () => {
       label: 'Offline & Online Tuition',
       sublabel: 'Tailored Pacing for Classes 1–12 & Inter',
       icon: GraduationCap,
-      accent: '#059669',
-      darkAccent: '#34D399'
+      accent: '#6F4E37',
+      darkAccent: '#E5E7EB'
     },
     {
       id: 'free-demo',
@@ -42,8 +42,8 @@ export const TrustIndicatorsSection = () => {
       label: 'Trial Consultation',
       sublabel: 'Assess Teaching Comfort Before Starting',
       icon: ShieldCheck,
-      accent: '#1D4ED8',
-      darkAccent: '#93C5FD'
+      accent: '#7C3AED',
+      darkAccent: '#C4B5FD'
     },
     {
       id: 'ap-coverage',
@@ -51,8 +51,8 @@ export const TrustIndicatorsSection = () => {
       label: 'Service Enquiries Open',
       sublabel: 'Offline in Vizag & Vzm • Online Statewide',
       icon: Globe,
-      accent: '#B45309',
-      darkAccent: '#FBBF24'
+      accent: '#4B5563',
+      darkAccent: '#D1D5DB'
     }
   ];
 
@@ -80,7 +80,7 @@ export const TrustIndicatorsSection = () => {
           style={{
             borderRadius: '16px',
             border: '1px solid var(--border-subtle)',
-            background: isDark ? 'rgba(15, 29, 56, 0.55)' : '#FFFFFF',
+            background: isDark ? 'rgba(36, 25, 17, 0.72)' : '#F8F9FB',
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             overflow: 'hidden'

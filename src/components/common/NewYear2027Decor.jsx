@@ -4,13 +4,13 @@ import { useTheme } from '../../context/ThemeContext';
 import { useNewYear2027Phase } from '../../utils/newYear2027';
 
 const DIGIT_TILES = [
-  { digit: '2', bg: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 100%)', delay: '0s' },
-  { digit: '0', bg: 'linear-gradient(135deg, #FB923C 0%, #EA580C 100%)', delay: '0.2s' },
-  { digit: '2', bg: 'linear-gradient(135deg, #34D399 0%, #059669 100%)', delay: '0.4s' },
-  { digit: '7', bg: 'linear-gradient(135deg, #38BDF8 0%, #2563EB 100%)', delay: '0.6s' }
+  { digit: '2', bg: 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%)', delay: '0s' },
+  { digit: '0', bg: 'linear-gradient(135deg, #6F4E37 0%, #4A3222 100%)', delay: '0.2s' },
+  { digit: '2', bg: 'linear-gradient(135deg, #E5E7EB 0%, #9CA3AF 100%)', delay: '0.4s' },
+  { digit: '7', bg: 'linear-gradient(135deg, #C4B5FD 0%, #8B5CF6 100%)', delay: '0.6s' }
 ];
 
-const FAIRY_BULB_COLORS = ['#FDE047', '#F97316', '#34D399', '#38BDF8', '#F43F5E', '#FBBF24'];
+const FAIRY_BULB_COLORS = ['#DDD6FE', '#E5E7EB', '#C4B5FD', '#A88B73', '#F3F4F6', '#A78BFA'];
 
 /**
  * Festive Fairy Light String across banners during New Year 2027 celebration
@@ -200,11 +200,11 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
         position: 'relative',
         overflow: 'hidden',
         background: isDark
-          ? 'linear-gradient(90deg, #09132B 0%, #1E293B 35%, #3B1D0A 65%, #09132B 100%)'
-          : 'linear-gradient(90deg, #0F2042 0%, #1E3A8A 35%, #9A3412 70%, #0F2042 100%)',
-        borderBottom: '2px solid rgba(251, 191, 36, 0.55)',
+          ? 'linear-gradient(90deg, #1B120C 0%, #3B281E 40%, #2A1C14 70%, #1B120C 100%)'
+          : 'linear-gradient(90deg, #3B281E 0%, #5C4033 40%, #4A3222 70%, #3B281E 100%)',
+        borderBottom: '2px solid rgba(196, 181, 253, 0.55)',
         padding: '6px 16px 10px',
-        color: '#FFFFFF'
+        color: '#F3F4F6'
       }}
     >
       {/* Twinkling Fairy Lights String across the top */}
@@ -234,8 +234,8 @@ export const NewYear2027Decor = ({ onBookDemo }) => {
             gap: '6px',
             padding: '3px 10px',
             borderRadius: '999px',
-            background: 'linear-gradient(135deg, #FDE047 0%, #F59E0B 100%)',
-            color: '#0F172A',
+            background: 'linear-gradient(135deg, #EDE9FE 0%, #C4B5FD 100%)',
+            color: '#2A1C14',
             fontSize: '0.72rem',
             fontWeight: 900,
             letterSpacing: '0.06em'

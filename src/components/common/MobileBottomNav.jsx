@@ -64,15 +64,15 @@ export const MobileBottomNav = ({ activeTab, onSelectTab }) => {
             else window.location.href = '/register?role=STUDENT';
           }}
           style={{
-            color: '#ffffff',
-            background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+            color: '#2A1C14',
+            background: 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%)',
             borderRadius: '10px',
             margin: '4px 2px',
-            boxShadow: '0 4px 12px rgba(249, 115, 22, 0.35)'
+            boxShadow: '0 4px 12px rgba(167, 139, 250, 0.35)'
           }}
         >
-          <Sparkles size={19} color="#ffffff" />
-          <span style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.68rem' }}>Free Demo</span>
+          <Sparkles size={19} color="#4A3222" />
+          <span style={{ fontWeight: 800, color: '#2A1C14', fontSize: '0.68rem' }}>Free Demo</span>
         </button>
 
         <button

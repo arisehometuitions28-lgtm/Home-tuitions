@@ -7,7 +7,7 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor, onBookDemo
       padding: '90px 24px',
       position: 'relative',
       overflow: 'hidden',
-      background: 'linear-gradient(135deg, #060d1a 0%, #0a192f 50%, #0d2040 100%)',
+      background: 'linear-gradient(135deg, #2A1C14 0%, #3B281E 50%, #4A3222 100%)',
       borderTop: '1px solid var(--border-subtle)'
     }}>
       {/* Ambient Radial Glow */}
@@ -18,7 +18,7 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor, onBookDemo
         transform: 'translate(-50%, -50%)',
         width: '800px',
         height: '450px',
-        background: 'radial-gradient(ellipse at center, rgba(249, 115, 22, 0.22) 0%, rgba(2, 132, 199, 0.15) 45%, transparent 70%)',
+        background: 'radial-gradient(ellipse at center, rgba(221, 214, 254, 0.2) 0%, rgba(229, 231, 235, 0.14) 45%, transparent 70%)',
         filter: 'blur(70px)',
         pointerEvents: 'none'
       }} />
@@ -37,9 +37,9 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor, onBookDemo
           gap: '6px',
           padding: '4px 14px',
           borderRadius: 'var(--radius-full)',
-          background: 'rgba(249, 115, 22, 0.18)',
-          border: '1px solid rgba(249, 115, 22, 0.35)',
-          color: '#fb923c',
+          background: 'rgba(221, 214, 254, 0.18)',
+          border: '1px solid rgba(221, 214, 254, 0.45)',
+          color: '#DDD6FE',
           fontSize: '0.8rem',
           fontWeight: 800,
           textTransform: 'uppercase',
@@ -47,7 +47,7 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor, onBookDemo
           marginBottom: '20px'
         }}>
           <Sparkles size={14} />
-          <span>100% Verified Offline Tuitions</span>
+          <span>Verified Offline &amp; Online Tuitions</span>
         </div>
 
         {/* Heading (Section 58) */}
@@ -64,8 +64,8 @@ export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor, onBookDemo
 
         {/* Supporting Text (Section 58) */}
         <p style={{
-          fontSize: '1.1rem',
-          color: '#94a3b8',
+          fontSize: '1.05rem',
+          color: '#E5E7EB',
           lineHeight: 1.65,
           maxWidth: '680px',
           margin: '0 auto 36px'

@@ -48,7 +48,7 @@ const POPULAR_COURSES = [
     boards: 'AP Inter (IPE) • CBSE • ISC',
     subjects: 'Maths IA/IB/IIA/IIB, Physics, Chemistry, Botany, Zoology, Commerce',
     highlight: 'Dedicated subject specialists for IPE board & competitive concepts.',
-    color: '#F97316',
+    color: '#6F4E37',
     icon: Atom
   },
   {
@@ -96,8 +96,8 @@ export const PopularSubjectsSection = ({ onSelectSubject, onBookDemo }) => {
             gap: '6px',
             padding: '5px 14px',
             borderRadius: '999px',
-            backgroundColor: 'rgba(249, 115, 22, 0.12)',
-            color: '#EA580C',
+            backgroundColor: 'rgba(196, 181, 253, 0.24)',
+            color: '#5C4033',
             fontSize: '0.78rem',
             fontWeight: 800,
             textTransform: 'uppercase',
