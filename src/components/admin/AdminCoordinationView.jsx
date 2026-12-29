@@ -28,9 +28,12 @@ import backendApi from '../../services/backendApi';
 
 export const AdminCoordinationView = () => {
   const {
+    students = [],
     tuitionRequests = [],
     tutors = [],
     assignTutorToRequest,
+    coordinateStudentAndTutor,
+    updateTutorVerification,
     tutorRespondToAssignment,
     activateTuitionFromRequest,
     cancelTuitionRequest,
@@ -48,6 +51,60 @@ export const AdminCoordinationView = () => {
   const [tutorSearch, setTutorSearch] = useState('');
   const [coordinationHistory, setCoordinationHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
+
+  // Direct Student <-> Tutor Coordination State
+  const [directStudentId, setDirectStudentId] = useState('');
+  const [directTutorId, setDirectTutorId] = useState('');
+  const [directSchedule, setDirectSchedule] = useState('Mon - Fri, 5:30 PM - 7:00 PM');
+  const [directFee, setDirectFee] = useState('5000');
+  const [directNotes, setDirectNotes] = useState('');
+  const [isCoordinatingDirect, setIsCoordinatingDirect] = useState(false);
+
+  const activeRegisteredStudents = useMemo(() => {
+    return (students || []).filter(s => (s?.status || '').toUpperCase() !== 'SUSPENDED');
+  }, [students]);
+
+  const activeRegisteredTutors = useMemo(() => {
+    return (tutors || []).filter(t => {
+      const st = (t?.status || '').toUpperCase();
+      const vs = (t?.verificationStatus || '').toUpperCase();
+      return st !== 'SUSPENDED' && vs !== 'SUSPENDED' && st !== 'REJECTED' && vs !== 'REJECTED';
+    });
+  }, [tutors]);
+
+  const selectedDirectStudentId = directStudentId || activeRegisteredStudents[0]?.id || '';
+  const selectedDirectTutorId = directTutorId || activeRegisteredTutors[0]?.id || '';
+
+  const handleDirectCoordinate = async (e) => {
+    e.preventDefault();
+    if (!selectedDirectStudentId || !selectedDirectTutorId) {
+      toast.error('Please select both a registered Student and a registered Tutor.');
+      return;
+    }
+    if (!coordinateStudentAndTutor) return;
+    setIsCoordinatingDirect(true);
+    try {
+      const res = await coordinateStudentAndTutor(selectedDirectStudentId, selectedDirectTutorId, {
+        schedule: directSchedule,
+        monthlyFee: Number(directFee) || 5000,
+        notes: directNotes
+      });
+      if (res?.success) {
+        const sObj = activeRegisteredStudents.find(s => s.id === selectedDirectStudentId);
+        const tObj = activeRegisteredTutors.find(t => t.id === selectedDirectTutorId);
+        toast.success(`Coordinated ${sObj?.studentName || sObj?.name || 'Student'} ↔ ${tObj?.fullName || 'Tutor'} successfully!`);
+        setDirectNotes('');
+        if (res.request?.id) {
+          setSelectedRequestId(res.request.id);
+        }
+        fetchCoordinationHistory();
+      } else {
+        toast.error(res?.error || 'Could not coordinate student and tutor.');
+      }
+    } finally {
+      setIsCoordinatingDirect(false);
+    }
+  };
 
   const fetchCoordinationHistory = async () => {
     if (!backendApi.getToken()) {
@@ -95,15 +152,15 @@ export const AdminCoordinationView = () => {
     return coordinatingRequests[0] || null;
   }, [selectedRequestId, coordinatingRequests, tuitionRequests]);
 
-  // Approved, genuine active tutors only (Section 6 & 7)
+  // All eligible registered tutors (approved tutors ranked higher, plus pending registered tutors ready to approve & assign)
   const approvedActiveTutors = useMemo(() => {
     return tutors.filter((t) => {
-      const isApproved =
-        (t.status === 'APPROVED' || t.verificationStatus === 'VERIFIED') &&
-        t.status !== 'SUSPENDED' &&
-        t.status !== 'REJECTED' &&
-        t.isActive !== false;
-      return isApproved;
+      const isRejectedOrSuspended =
+        t.status === 'SUSPENDED' ||
+        t.verificationStatus === 'SUSPENDED' ||
+        t.status === 'REJECTED' ||
+        t.verificationStatus === 'REJECTED';
+      return !isRejectedOrSuspended;
     });
   }, [tutors]);
 
@@ -168,6 +225,15 @@ export const AdminCoordinationView = () => {
 
   const handleConfirmAssignmentDispatch = async () => {
     if (!activeRequest || !targetTutorToAssign) return;
+
+    const isAlreadyApproved =
+      targetTutorToAssign.status === 'APPROVED' ||
+      targetTutorToAssign.verificationStatus === 'APPROVED' ||
+      targetTutorToAssign.verificationStatus === 'VERIFIED';
+
+    if (!isAlreadyApproved && updateTutorVerification) {
+      updateTutorVerification(targetTutorToAssign.id, 'VERIFIED');
+    }
 
     if (assignTutorToRequest) {
       const res = assignTutorToRequest(activeRequest.id, targetTutorToAssign.id, coordinationNotes);
@@ -242,11 +308,150 @@ export const AdminCoordinationView = () => {
         </div>
       </div>
 
+      {/* Direct Student <-> Tutor Coordination Card (Always visible for all registered Students & Tutors) */}
+      <div className="glass-panel" style={{ padding: '22px', borderRadius: 'var(--radius-lg)', marginBottom: '24px', border: '1px solid rgba(92, 64, 51, 0.25)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
+          <div>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 2px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Users size={18} color="var(--primary)" />
+              Direct Student ↔ Tutor Coordination
+            </h2>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0 }}>
+              Pair any registered Student ({activeRegisteredStudents.length}) with any registered Tutor ({activeRegisteredTutors.length}) directly — automatically approves pending profiles and dispatches notifications.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '8px', fontSize: '0.76rem', fontWeight: 700 }}>
+            <span className="badge badge-info">{activeRegisteredStudents.length} Students</span>
+            <span className="badge badge-success">{activeRegisteredTutors.length} Tutors</span>
+          </div>
+        </div>
+
+        {activeRegisteredStudents.length === 0 || activeRegisteredTutors.length === 0 ? (
+          <div style={{ padding: '16px', borderRadius: 'var(--radius-md)', background: 'var(--bg-surface-elevated)', fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <AlertCircle size={18} color="#f59e0b" />
+            <span>
+              {activeRegisteredStudents.length === 0 && activeRegisteredTutors.length === 0
+                ? 'No registered Students or Tutors found in this browser/database yet. Ensure the user registered while online (or refresh the browser where they registered so offline queue syncs).'
+                : activeRegisteredStudents.length === 0
+                  ? 'No registered Students found yet. Register or sync a student first.'
+                  : 'No registered Tutors found yet. Register or sync a tutor first.'}
+            </span>
+          </div>
+        ) : (
+          <form onSubmit={handleDirectCoordinate} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', alignItems: 'end' }}>
+            <div>
+              <label htmlFor="coord-select-student" className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                1. Select Registered Student
+              </label>
+              <select
+                id="coord-select-student"
+                name="directStudentId"
+                className="input-field"
+                value={selectedDirectStudentId}
+                onChange={(e) => setDirectStudentId(e.target.value)}
+              >
+                {activeRegisteredStudents.map((s) => {
+                  const sName = s.studentName || s.name || s.fullName || 'Student';
+                  const sClass = s.classGrade || s.academicClass || 'Class';
+                  const sPhone = s.phone || s.contactNumber || s.mobileNumber || '';
+                  const sArea = s.areaLocality || s.tuitionLocality || s.city || '';
+                  return (
+                    <option key={s.id} value={s.id}>
+                      {sName} ({sClass}{sArea ? ` • ${sArea}` : ''}{sPhone ? ` • ${sPhone}` : ''})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="coord-select-tutor" className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                2. Select Registered Tutor
+              </label>
+              <select
+                id="coord-select-tutor"
+                name="directTutorId"
+                className="input-field"
+                value={selectedDirectTutorId}
+                onChange={(e) => setDirectTutorId(e.target.value)}
+              >
+                {activeRegisteredTutors.map((t) => {
+                  const tName = t.fullName || t.name || 'Tutor';
+                  const tQual = t.qualification || 'Educator';
+                  const tPhone = t.phone || t.contactNumber || t.mobileNumber || '';
+                  const tStat = (t.verificationStatus === 'APPROVED' || t.verificationStatus === 'VERIFIED' || t.status === 'APPROVED') ? 'Verified' : 'Pending';
+                  return (
+                    <option key={t.id} value={t.id}>
+                      {tName} ({tQual}{tPhone ? ` • ${tPhone}` : ''}) [{tStat}]
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="coord-schedule" className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                3. Schedule & Fee (₹/mo)
+              </label>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <input
+                  id="coord-schedule"
+                  name="directSchedule"
+                  type="text"
+                  className="input-field"
+                  value={directSchedule}
+                  onChange={(e) => setDirectSchedule(e.target.value)}
+                  placeholder="Schedule"
+                  style={{ flex: 2 }}
+                />
+                <input
+                  id="coord-fee"
+                  name="directFee"
+                  type="number"
+                  className="input-field"
+                  value={directFee}
+                  onChange={(e) => setDirectFee(e.target.value)}
+                  placeholder="Fee"
+                  style={{ flex: 1, minWidth: '80px' }}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="coord-notes" className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                4. Coordinator Note (Optional)
+              </label>
+              <input
+                id="coord-notes"
+                name="directNotes"
+                type="text"
+                className="input-field"
+                value={directNotes}
+                onChange={(e) => setDirectNotes(e.target.value)}
+                placeholder="Demo time, landmark, subject focus..."
+              />
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={isCoordinatingDirect}
+                style={{ width: '100%', justifyContent: 'center', gap: '6px' }}
+              >
+                <ArrowRight size={15} />
+                {isCoordinatingDirect ? 'Coordinating...' : 'Coordinate Student & Tutor'}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+
       {coordinatingRequests.length === 0 ? (
-        <div className="glass-panel" style={{ padding: '64px 24px', textAlign: 'center', borderRadius: 'var(--radius-xl)' }}>
-          <Users size={48} style={{ opacity: 0.35, color: 'var(--primary)', marginBottom: '12px' }} />
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>
-            No Requests Awaiting Coordination
+        <div className="glass-panel" style={{ padding: '44px 24px', textAlign: 'center', borderRadius: 'var(--radius-xl)' }}>
+          <Users size={40} style={{ opacity: 0.35, color: 'var(--primary)', marginBottom: '10px' }} />
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>
+            No Separate Requests in Queue Yet
           </h3>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
             When you accept student tuition requests from the <strong>Student Requests</strong> queue, they will appear in this workspace for educator matching.
@@ -392,10 +597,10 @@ export const AdminCoordinationView = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
                   <div>
                     <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0 0 4px' }}>
-                      Eligible Registered Educators ({eligibleTutorsWithMatch.length})
+                      Registered Educators ({eligibleTutorsWithMatch.length})
                     </h3>
                     <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0 }}>
-                      Only administrator-approved, active tutors with background verification are shown. Manual administrator selection.
+                      Verified tutors and pending registered tutors ready to approve &amp; assign for home tuition.
                     </p>
                   </div>
 

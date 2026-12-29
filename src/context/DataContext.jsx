@@ -329,7 +329,15 @@ export const DataProvider = ({ children }) => {
                 registrationFeePaid: Boolean(t.registrationFeePaid && t.registrationFee > 0)
               };
             });
-            updated.tutors = liveTutors;
+            const liveTutorEmails = new Set(liveTutors.map(t => (t.email || '').toLowerCase().trim()).filter(Boolean));
+            const liveTutorPhones = new Set(liveTutors.map(t => (t.phone || t.contactNumber || '').replace(/\D/g, '').slice(-10)).filter(Boolean));
+            const unsyncedLocalTutors = (prev.tutors || []).filter(t => {
+              const email = (t.email || '').toLowerCase().trim();
+              const phone = (t.phone || t.contactNumber || t.mobileNumber || '').replace(/\D/g, '').slice(-10);
+              return (email && !liveTutorEmails.has(email)) || (phone && !liveTutorPhones.has(phone));
+            });
+
+            updated.tutors = [...liveTutors, ...unsyncedLocalTutors];
           }
 
           const combinedRequests = [];
@@ -399,7 +407,8 @@ export const DataProvider = ({ children }) => {
           }
 
           if (enquiriesRes?.success || requestsRes?.success) {
-            updated.tuitionRequests = combinedRequests;
+            const unsyncedLocalRequests = (prev.tuitionRequests || []).filter(r => r?.id && !seenIds.has(r.id) && r?._localCreated);
+            updated.tuitionRequests = [...combinedRequests, ...unsyncedLocalRequests];
           }
 
           if (announcementsRes?.success && Array.isArray(announcementsRes?.data)) {
@@ -1664,6 +1673,165 @@ export const DataProvider = ({ children }) => {
       logActivity("Administrator", "Activated Tuition Arrangement", `#${requestId} (${updatedRequest.subject})`);
     }
     return { success: true, request: updatedRequest, tuition: newTuitionRecord };
+  };
+
+  // Direct Student <-> Tutor Coordination (creates request + approves both + assigns + syncs to PostgreSQL)
+  const coordinateStudentAndTutor = async (studentId, tutorId, options = {}) => {
+    const student = (data.students || []).find(s => s.id === studentId || s._id === studentId || s.userId === studentId);
+    const tutor = (data.tutors || []).find(t => t.id === tutorId || t._id === tutorId || t.userId === tutorId);
+
+    if (!student || !tutor) {
+      return { success: false, error: 'Please select both a registered Student and Tutor.' };
+    }
+
+    const studentName = student.studentName || student.name || student.fullName || 'Student';
+    const tutorName = tutor.fullName || tutor.name || 'Educator';
+    const subjectStr = options.subject || (Array.isArray(student.subjectsRequired) && student.subjectsRequired.length > 0
+      ? student.subjectsRequired.join(', ')
+      : (Array.isArray(student.subjectsNeeded) && student.subjectsNeeded.length > 0
+        ? student.subjectsNeeded.join(', ')
+        : (Array.isArray(tutor.subjects) && tutor.subjects.length > 0 ? tutor.subjects[0] : 'Mathematics')));
+    const gradeStr = student.classGrade || student.academicClass || 'Class 10';
+    const areaStr = student.areaLocality || student.tuitionLocality || student.city || 'Visakhapatnam';
+    const scheduleStr = options.schedule || student.preferredTime || (Array.isArray(student.preferredDays) ? student.preferredDays.join(', ') : 'Flexible Evening');
+    const feeVal = options.monthlyFee || tutor.feePerMonth || student.budgetVal || 5000;
+    const notesStr = options.notes || `Coordinated ${studentName} (${gradeStr}) with ${tutorName} (${tutor.qualification || 'Educator'}) by Administrator.`;
+
+    // Ensure both Student and Tutor are verified/approved locally first
+    updateStudentStatus(student.id, 'APPROVED');
+    updateTutorVerification(tutor.id, 'VERIFIED');
+
+    const coordId = `COORD-${Date.now().toString().slice(-6)}`;
+    const newRequest = {
+      id: coordId,
+      reference: coordId,
+      _localCreated: true,
+      studentId: student.id,
+      studentName,
+      parentName: student.parentName || '',
+      phone: student.phone || student.contactNumber || student.mobileNumber || '',
+      email: student.email || '',
+      classGrade: gradeStr,
+      grade: gradeStr,
+      board: student.board || 'CBSE',
+      subject: subjectStr,
+      subjects: subjectStr.split(',').map(s => s.trim()).filter(Boolean),
+      areaLocality: areaStr,
+      locality: areaStr,
+      city: student.city || 'Visakhapatnam',
+      preferredDays: Array.isArray(student.preferredDays) ? student.preferredDays : ['Mon', 'Wed', 'Fri'],
+      preferredTime: scheduleStr,
+      expectedMonthlyBudget: `₹${feeVal}/month`,
+      mode: 'Offline Home Tuition',
+      status: 'AWAITING_TUTOR_RESPONSE',
+      coordinationStatus: 'ASSIGNED_PENDING_RESPONSE',
+      assignedTutorId: tutor.id,
+      assignedTutorName: tutorName,
+      matchedTutorId: tutor.id,
+      matchedTutorName: tutorName,
+      coordinationNotes: notesStr,
+      assignedAt: new Date().toISOString(),
+      createdAt: new Date().toISOString(),
+      statusHistory: [
+        {
+          status: 'AWAITING_TUTOR_RESPONSE',
+          timestamp: new Date().toISOString(),
+          actor: 'Administrator',
+          notes: notesStr
+        }
+      ]
+    };
+
+    const coordinatorMessage = {
+      id: `MSG-COORD-${Date.now()}`,
+      threadKey: `${student.id}__ADMIN`,
+      senderId: 'ADMIN',
+      senderName: 'Platform Coordinator (Nandi Mouli)',
+      senderRole: 'ADMIN',
+      recipientId: student.id,
+      recipientName: studentName,
+      recipientRole: 'STUDENT',
+      text: `Hello ${studentName}! Platform Administrator has coordinated verified educator ${tutorName} (${tutor.qualification || 'Educator'}) for your ${subjectStr} home tuition in ${areaStr}. Schedule: ${scheduleStr}. Coordinator Hotline: +91 6300522644.`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      read: false
+    };
+
+    const tutorGreetingMessage = {
+      id: `MSG-TUTOR-${Date.now() + 1}`,
+      threadKey: `${student.id}__${tutor.id}`,
+      senderId: tutor.id,
+      senderName: tutorName,
+      senderRole: 'TUTOR',
+      recipientId: student.id,
+      recipientName: studentName,
+      recipientRole: 'STUDENT',
+      text: `Hello ${studentName}! I am ${tutorName}. I have been coordinated by Arise Home Tuitions as your tutor for ${subjectStr} in ${areaStr}.`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      read: false
+    };
+
+    setData(prev => ({
+      ...prev,
+      tuitionRequests: [newRequest, ...(prev.tuitionRequests || [])],
+      messages: [coordinatorMessage, tutorGreetingMessage, ...(prev.messages || [])]
+    }));
+
+    sendNotification({
+      targetRole: 'STUDENT',
+      targetUserId: student.id,
+      title: `Educator Assigned: ${tutorName}`,
+      message: `Coordinator assigned ${tutorName} (${tutor.qualification || 'Educator'}) for your ${subjectStr} home tuition in ${areaStr}.`,
+      type: 'TUTOR_ASSIGNED',
+      priority: 'HIGH',
+      relatedTuitionId: coordId
+    });
+
+    sendNotification({
+      targetRole: 'TUTOR',
+      targetUserId: tutor.id,
+      title: 'New Student Coordination Assigned',
+      message: `Coordinator matched you with student ${studentName} (${gradeStr}, ${subjectStr}) in ${areaStr}. Contact: ${student.phone || 'Admin Desk'}.`,
+      type: 'ASSIGNMENT_OFFER',
+      priority: 'URGENT',
+      relatedTuitionId: coordId
+    });
+
+    logActivity('Administrator', `Coordinated ${studentName} ↔ ${tutorName}`, `${coordId} (${subjectStr}, ${areaStr})`);
+
+    // Sync to backend PostgreSQL asynchronously
+    (async () => {
+      try {
+        await Promise.all([
+          backendApi.verifyStudent(student.id, 'APPROVED', notesStr).catch(() => null),
+          backendApi.approveTutor(tutor.id, notesStr).catch(() => null)
+        ]);
+        const enqRes = await backendApi.submitEnquiry({
+          studentName,
+          parentName: student.parentName || '',
+          contactNumber: (student.phone || student.contactNumber || '6300522644').replace(/\D/g, '').slice(-10) || '6300522644',
+          email: student.email || undefined,
+          academicClass: gradeStr,
+          subjectsNeeded: newRequest.subjects,
+          city: student.city || 'Visakhapatnam',
+          tuitionLocality: areaStr,
+          userType: 'Admin Direct Coordination',
+          remarks: notesStr
+        }).catch(() => null);
+        const backendEnqId = enqRes?.data?.enquiry?.enquiryId || enqRes?.data?.enquiry?.id || enqRes?.data?.id;
+        if (backendEnqId) {
+          await backendApi.assignTutor(backendEnqId, tutor._id || tutor.id, {
+            notes: notesStr,
+            monthlyFee: Number(feeVal) || 5000,
+            proposedSchedule: scheduleStr
+          }).catch(() => null);
+        }
+        await refreshBackendData();
+      } catch (err) {
+        console.warn('[Arise Data Sync] Direct coordination sync notice:', err.message);
+      }
+    })();
+
+    return { success: true, request: newRequest };
   };
 
   // Step 7: Complete or Cancel Tuition Request
@@ -3645,6 +3813,7 @@ export const DataProvider = ({ children }) => {
       requestMoreInfoForTuition,
       moveToTutorCoordination,
       assignTutorToRequest,
+      coordinateStudentAndTutor,
       tutorRespondToAssignment,
       activateTuitionFromRequest,
       completeTuitionRequest,
