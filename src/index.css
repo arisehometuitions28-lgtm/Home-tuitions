@@ -452,7 +452,7 @@ html[data-theme="dark"] .icon-box-navy {
   border-radius: 42% 46% 0 0;
   background: linear-gradient(135deg, rgba(196, 181, 253, 0.26) 0%, rgba(111, 78, 55, 0.22) 100%);
   transform: rotate(0deg);
-  transition: bottom 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s ease-in-out, opacity 0.35s ease;
+  transition: bottom 1.2s cubic-bezier(0.25, 0.8, 0.25, 1), transform 1.4s ease-in-out, opacity 0.45s ease;
   z-index: 1;
   pointer-events: none;
 }
@@ -460,7 +460,7 @@ html[data-theme="dark"] .icon-box-navy {
 @media (min-width: 769px) {
   .btn::before,
   .btn-liquid-fill::before {
-    transition: bottom 1.15s cubic-bezier(0.25, 0.8, 0.25, 1), transform 1.35s ease-in-out, opacity 0.4s ease;
+    transition: bottom 1.85s cubic-bezier(0.22, 1, 0.36, 1), transform 2.1s ease-in-out, opacity 0.5s ease;
   }
 }
 

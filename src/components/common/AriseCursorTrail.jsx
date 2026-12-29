@@ -66,11 +66,11 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
         rotation: (Math.random() - 0.5) * 0.14,
         scale: 0.9 + Math.random() * 0.14,
         life: 0,
-        maxLife: 32,
+        maxLife: 28,
         color
       });
 
-      if (particles.length > 8) {
+      if (particles.length > 4) {
         particles.shift();
       }
     };
@@ -79,8 +79,8 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
       const now = performance.now();
       const dx = x - lastX;
       const dy = y - lastY;
-      // Reduced flow: ~90px minimum travel and 110ms minimum gap between words
-      if (dx * dx + dy * dy >= 8100 && now - lastSpawnAt >= 110) {
+      // Very light, minimal flow: ~165px travel and 260ms gap between words
+      if (dx * dx + dy * dy >= 27225 && now - lastSpawnAt >= 260) {
         lastX = x;
         lastY = y;
         lastSpawnAt = now;
@@ -96,7 +96,7 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
     const onTouchStart = (e) => {
       const t = e.touches && e.touches[0];
       const now = performance.now();
-      if (t && now - lastSpawnAt >= 160) {
+      if (t && now - lastSpawnAt >= 320) {
         lastX = t.clientX;
         lastY = t.clientY;
         lastSpawnAt = now;
@@ -122,8 +122,8 @@ export const AriseCursorTrail = ({ word = 'arise' }) => {
         const progress = p.life / p.maxLife;
         p.x += p.vx;
         p.y += p.vy;
-        const opacity = Math.max(0, 0.72 * (1 - progress * progress));
-        const fontSize = Math.round(12 * p.scale * (1 - progress * 0.15));
+        const opacity = Math.max(0, 0.55 * (1 - progress * progress));
+        const fontSize = Math.round(11 * p.scale * (1 - progress * 0.14));
 
         ctx.save();
         ctx.translate(p.x, p.y);
