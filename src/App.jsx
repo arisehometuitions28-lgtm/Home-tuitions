@@ -11,6 +11,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { OfflineStatusIndicator } from './components/common/OfflineStatusIndicator';
 import { BrandSplashIntro } from './components/common/BrandSplashIntro';
 import { AriseCursorTrail } from './components/common/AriseCursorTrail';
+import { ButtonLiquidRipple } from './components/common/ButtonLiquidRipple';
 
 // Public & Landing Views
 import { LandingPage } from './components/landing/LandingPage';
@@ -553,6 +554,9 @@ function MainRouterApp() {
 
       {/* Global "arise" word-trail cursor animation */}
       <AriseCursorTrail word="arise" />
+
+      {/* Global Circular Liquid Water-Wave Ripple on Button Clicks */}
+      <ButtonLiquidRipple />
 
       {/* Global Offline Network Resilience Bar */}
       <OfflineStatusIndicator />
