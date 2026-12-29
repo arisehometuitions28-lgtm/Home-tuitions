@@ -10,6 +10,7 @@ import { ToastContainer } from './components/common/ToastContainer';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { OfflineStatusIndicator } from './components/common/OfflineStatusIndicator';
 import { BrandSplashIntro } from './components/common/BrandSplashIntro';
+import { AriseCursorTrail } from './components/common/AriseCursorTrail';
 
 // Public & Landing Views
 import { LandingPage } from './components/landing/LandingPage';
@@ -549,6 +550,9 @@ function MainRouterApp() {
         {/* ── 404 ── */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+
+      {/* Global "arise" word-trail cursor animation */}
+      <AriseCursorTrail word="arise" />
 
       {/* Global Offline Network Resilience Bar */}
       <OfflineStatusIndicator />
