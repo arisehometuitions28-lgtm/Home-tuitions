@@ -37,7 +37,7 @@ const OBJECTIVES = [
   }
 ];
 
-export const WhyJoinSection = ({ auroraDark = false }) => {
+export const WhyJoinSection = () => {
   return (
     <section id="why-join-us" style={{ padding: '80px 24px', backgroundColor: 'var(--bg-app)', position: 'relative' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
@@ -68,7 +68,7 @@ export const WhyJoinSection = ({ auroraDark = false }) => {
         </div>
 
         {/* Combined Our Mission & Vision Inside the Why Join Showcase */}
-        <MissionVisionSection compact={true} auroraDark={auroraDark} />
+        <MissionVisionSection compact={true} />
 
         {/* 4 Main Objectives Unified Panel */}
         <div

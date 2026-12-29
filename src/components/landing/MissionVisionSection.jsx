@@ -6,9 +6,8 @@ import { useTheme } from '../../context/ThemeContext';
  * Unified Our Mission & Our Vision Section
  * Displays both Mission and Vision side-by-side inside one cohesive showcase.
  */
-export const MissionVisionSection = ({ compact = false, auroraDark = false }) => {
-  const { isDark: themeIsDark } = useTheme();
-  const isDark = themeIsDark || auroraDark;
+export const MissionVisionSection = ({ compact = false }) => {
+  const { isDark } = useTheme();
 
   return (
     <section

@@ -9,9 +9,8 @@ import { useData } from '../../context/DataContext';
  * Shows ONLY authentic service commitments or real database counts (no fabricated counts)
  * united with the 4 Direct Connect channels in one cohesive section.
  */
-export const TrustIndicatorsSection = ({ auroraDark = false }) => {
-  const { isDark: themeIsDark } = useTheme();
-  const isDark = themeIsDark || auroraDark;
+export const TrustIndicatorsSection = () => {
+  const { isDark } = useTheme();
   const { tutors = [] } = useData();
 
   const verifiedTutorsCount = tutors.filter(
@@ -136,7 +135,7 @@ export const TrustIndicatorsSection = ({ auroraDark = false }) => {
           })}
         </div>
 
-        <QuickConnectBoxes columnsMinWidth="340px" auroraDark={auroraDark} />
+        <QuickConnectBoxes columnsMinWidth="340px" />
       </div>
     </section>
   );
