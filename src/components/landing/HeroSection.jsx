@@ -60,6 +60,7 @@ export const HeroSection = ({
   return (
     <section
       id="hero"
+      className="hero-section-root"
       style={{
         position: 'relative',
         padding: '44px 24px 72px',
@@ -77,37 +78,40 @@ export const HeroSection = ({
       <div className="hero-glow-ocean" style={{ opacity: isDark ? 0.5 : 0.7 }} />
       <NewYear2027HeroAccents />
 
-      <div style={{
-        maxWidth: '1280px',
-        margin: '0 auto',
-        width: '100%',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-        gap: '40px',
-        alignItems: 'center',
-        position: 'relative',
-        zIndex: 2
-      }}>
+      <div
+        className="hero-grid"
+        style={{
+          maxWidth: '1280px',
+          margin: '0 auto',
+          width: '100%',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+          gap: '40px',
+          alignItems: 'center',
+          position: 'relative',
+          zIndex: 2
+        }}
+      >
         {/* Left Column: Headline, Highlighted Demo & Find Tutor CTAs, Trust Shield Box, Realistic Tuition Card */}
-        <div style={{ maxWidth: '640px' }}>
-          {/* Compact Top Offline Label + 2027 Celebration Crest */}
-          <div style={{ marginBottom: '14px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+        <div className="hero-left-col" style={{ maxWidth: '640px' }}>
+          {/* Compact Top Offline & Online Label + 2027 Celebration Crest */}
+          <div className="hero-top-pill-row" style={{ marginBottom: '14px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', justifyContent: 'flex-start' }}>
             <span style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '6px 14px',
+              gap: '7px',
+              padding: '6px 13px',
               borderRadius: '999px',
               background: isDark ? 'rgba(249, 115, 22, 0.18)' : '#FFF7ED',
               border: isDark ? '1px solid rgba(249, 115, 22, 0.4)' : '1.5px solid #FDBA74',
               color: isDark ? '#fb923c' : '#C2410C',
-              fontSize: '0.78rem',
+              fontSize: '0.76rem',
               fontWeight: 800,
-              letterSpacing: '0.05em',
+              letterSpacing: '0.04em',
               textTransform: 'uppercase'
             }}>
               <Home size={14} color={isDark ? '#fb923c' : '#C2410C'} />
-              100% Offline Doorstep Home Tuitions
+              Offline &amp; Online Home Tuitions
             </span>
             {show2027 && (
               <span style={{
@@ -132,12 +136,12 @@ export const HeroSection = ({
           {/* Main Headline */}
           <h1 style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2.2rem, 4.1vw, 3.6rem)',
-            fontWeight: 900,
-            lineHeight: 1.14,
-            letterSpacing: '-0.025em',
+            fontSize: 'clamp(2.35rem, 4.6vw, 3.85rem)',
+            fontWeight: 800,
+            lineHeight: 1.1,
+            letterSpacing: '-0.03em',
             color: 'var(--text-main)',
-            marginBottom: '16px'
+            marginBottom: '14px'
           }}>
             The Right Tutor. <br />
             <span style={{
@@ -151,45 +155,45 @@ export const HeroSection = ({
             Better Results.
           </h1>
 
-          {/* Supporting Message */}
+          {/* Supporting Message (Compact relative to heading) */}
           <p style={{
-            fontSize: '1.05rem',
+            fontSize: '0.92rem',
             color: isDark ? 'var(--text-secondary)' : '#334155',
             fontWeight: 500,
-            lineHeight: 1.6,
-            marginBottom: '22px',
-            maxWidth: '580px'
+            lineHeight: 1.55,
+            marginBottom: '20px',
+            maxWidth: '560px'
           }}>
-            Trusted 1-on-1 <strong>Home Tuition in Andhra Pradesh</strong> — active offline doorstep tutors in Visakhapatnam &amp; Vizianagaram, plus online &amp; enquiry-based home tutors across AP. Book a Free Demo Class with verified educators.
+            Trusted 1-on-1 <strong>Home Tuition in Andhra Pradesh</strong> — active offline doorstep tutors in Visakhapatnam &amp; Vizianagaram, plus online &amp; enquiry-based tutors across AP. Book a Free Demo Class with verified educators.
           </p>
 
-          {/* Highlighted Action Buttons + Unified Register/Login Bar */}
+          {/* Compact Highlighted Action Buttons + Unified Register/Login Bar */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
               <button
                 type="button"
-                className="btn btn-sunrise btn-lg"
+                className="btn btn-sunrise"
                 onClick={() => onBookDemo?.()}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '8px',
-                  padding: '14px 24px',
-                  fontSize: '1rem',
-                  fontWeight: 900,
-                  boxShadow: '0 10px 26px rgba(249, 115, 22, 0.38)',
-                  border: '2px solid rgba(255,255,255,0.28)'
+                  gap: '7px',
+                  padding: '10px 18px',
+                  fontSize: '0.88rem',
+                  fontWeight: 800,
+                  boxShadow: '0 8px 20px rgba(249, 115, 22, 0.34)',
+                  border: '1.5px solid rgba(255,255,255,0.28)'
                 }}
               >
-                <CalendarCheck size={18} />
+                <CalendarCheck size={16} />
                 <span>Book a Free Demo</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={15} />
               </button>
 
               <button
                 type="button"
-                className="btn btn-primary btn-lg"
+                className="btn btn-primary"
                 onClick={() => {
                   if (typeof onExploreTutors === 'function') onExploreTutors();
                   else if (typeof onRegisterStudent === 'function') onRegisterStudent();
@@ -198,15 +202,15 @@ export const HeroSection = ({
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '8px',
-                  padding: '14px 22px',
-                  fontSize: '0.98rem',
+                  gap: '7px',
+                  padding: '10px 18px',
+                  fontSize: '0.88rem',
                   fontWeight: 800,
                   background: 'linear-gradient(135deg, #0F2042 0%, #1E3A8A 100%)',
-                  boxShadow: '0 8px 22px rgba(15, 32, 66, 0.25)'
+                  boxShadow: '0 8px 20px rgba(15, 32, 66, 0.22)'
                 }}
               >
-                <Search size={18} />
+                <Search size={16} />
                 <span>Find a Tutor</span>
               </button>
             </div>
@@ -271,6 +275,7 @@ export const HeroSection = ({
 
           {/* Realistic Teacher Teaching Student Visual Card with Clickable Call Symbol (6300522644) */}
           <div
+            className="hero-mentor-photo-card"
             style={{
               position: 'relative',
               borderRadius: '20px',
@@ -284,13 +289,14 @@ export const HeroSection = ({
           >
             <div style={{ position: 'relative', height: '240px', overflow: 'hidden' }}>
               <img
+                className="hero-mentor-photo-img"
                 src={mentorSessionImg}
                 alt="Verified home tutor teaching a student 1-on-1 at home"
                 style={{
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  objectPosition: 'center 25%',
+                  objectPosition: 'left 25%',
                   display: 'block'
                 }}
                 onError={(e) => {
@@ -325,7 +331,7 @@ export const HeroSection = ({
                 }}
               >
                 <Award size={13} />
-                1-on-1 Doorstep Home Tuition
+                1-on-1 Offline &amp; Online Tuitions
               </div>
 
               {/* Bottom bar inside realistic photo: caption + direct clickable Call Symbol to 6300522644 */}
@@ -379,9 +385,9 @@ export const HeroSection = ({
         </div>
 
         {/* Right Column: Find Your Local Home Tutor Widget + Separate Trust Shields Below */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
           <div
-            className="glass-panel-elevated"
+            className="glass-panel-elevated hero-finder-card"
             style={{
               padding: '28px 26px',
               borderRadius: '22px',
@@ -428,7 +434,7 @@ export const HeroSection = ({
               }}>
                 <Sparkles size={12} /> Quick Tutor Finder • Free Demo
               </span>
-              <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--text-main)', margin: '3px 0 0' }}>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-main)', margin: '3px 0 0' }}>
                 Find a Home Tutor Near You
               </h3>
             </div>
@@ -475,7 +481,7 @@ export const HeroSection = ({
                           : (isDark ? 'var(--bg-surface-elevated)' : '#F8FAFC'),
                         color: isActive ? '#ffffff' : (isDark ? 'var(--text-secondary)' : '#334155'),
                         fontWeight: 700,
-                        fontSize: '0.8rem',
+                        fontSize: 'clamp(0.7rem, 2.5vw, 0.8rem)',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -618,9 +624,9 @@ export const HeroSection = ({
               className="btn btn-sunrise"
               style={{
                 width: '100%',
-                padding: '14px',
-                fontSize: '1rem',
-                fontWeight: 900,
+                padding: '12px 16px',
+                fontSize: '0.92rem',
+                fontWeight: 800,
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -628,9 +634,9 @@ export const HeroSection = ({
                 boxShadow: '0 8px 20px rgba(249, 115, 22, 0.3)'
               }}
             >
-              <CalendarCheck size={18} />
+              <CalendarCheck size={17} />
               <span>Book a Free Demo & Find Tutor</span>
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </button>
 
             <div style={{ textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)' }}>

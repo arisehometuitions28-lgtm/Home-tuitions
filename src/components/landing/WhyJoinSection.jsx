@@ -58,12 +58,12 @@ export const WhyJoinSection = () => {
             </span>
           </div>
 
-          <h2 className="text-h1" style={{ color: 'var(--text-main)', marginTop: '4px', marginBottom: '16px' }}>
+          <h2 className="text-h1" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.85rem, 3.4vw, 2.55rem)', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px', marginBottom: '12px' }}>
             WHY JOIN ARISE HOME TUITIONS?
           </h2>
 
-          <p className="text-body" style={{ maxWidth: '640px', margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-            We are dedicated to making trustworthy, accountable, and result-oriented offline home tuition accessible across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh.
+          <p className="text-body" style={{ maxWidth: '620px', margin: '0 auto', fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            We are dedicated to making trustworthy, accountable, and result-oriented offline &amp; online home tuitions accessible across Visakhapatnam, Vizianagaram &amp; Andhra Pradesh.
           </p>
         </div>
 

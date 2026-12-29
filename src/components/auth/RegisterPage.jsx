@@ -67,7 +67,7 @@ export const RegisterPage = ({
     locality: prefill?.area || '',
     grade: prefill?.grade || '',
     experience: '1-3 Years',
-    teachingMode: 'Offline Home Tuition',
+    teachingMode: 'Both (Offline & Online)',
     agreeTerms: true
   });
 
@@ -882,9 +882,9 @@ export const RegisterPage = ({
                   }}
                 >
                   {[
+                    { value: 'Both (Offline & Online)', label: 'Both Offline & Online Tuitions', desc: 'Home & online classes', icon: Sparkles },
                     { value: 'Offline Home Tuition', label: 'Offline Home Tuition', desc: 'Visit student home', icon: Home },
-                    { value: 'Online Tuition', label: 'Online Tuition', desc: 'Live 1-to-1 online', icon: Laptop },
-                    { value: 'Both (Offline & Online)', label: 'Both Offline & Online', desc: 'Flexible teaching', icon: Sparkles }
+                    { value: 'Online Tuition', label: 'Online Tuition', desc: 'Live 1-to-1 online', icon: Laptop }
                   ].map((opt) => {
                     const IconComp = opt.icon;
                     const isSelected = formData.teachingMode === opt.value;

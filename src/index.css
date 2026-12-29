@@ -92,18 +92,18 @@
   --text-inverse: #FFFFFF;
 
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Outfit', 'Plus Jakarta Sans', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Typography Scale */
-  --font-size-display: clamp(2.4rem, 4.5vw, 3.8rem);
-  --font-size-h1: clamp(1.85rem, 3.2vw, 2.5rem);
-  --font-size-h2: clamp(1.4rem, 2.2vw, 1.85rem);
-  --font-size-h3: clamp(1.15rem, 1.6vw, 1.35rem);
-  --font-size-body: 1rem;
-  --font-size-small: 0.875rem;
-  --font-size-caption: 0.75rem;
-  --font-size-button: 0.925rem;
+  /* Typography Scale (Bold Large Display Headings, Crisp Compact Body Matter) */
+  --font-size-display: clamp(2.5rem, 4.7vw, 3.95rem);
+  --font-size-h1: clamp(1.95rem, 3.4vw, 2.65rem);
+  --font-size-h2: clamp(1.55rem, 2.5vw, 2.05rem);
+  --font-size-h3: clamp(1.15rem, 1.6vw, 1.38rem);
+  --font-size-body: 0.92rem;
+  --font-size-small: 0.84rem;
+  --font-size-caption: 0.74rem;
+  --font-size-button: 0.9rem;
 
   --line-height-display: 1.15;
   --line-height-h1: 1.25;
@@ -265,6 +265,9 @@ body {
 /* =========================================================================
    Typography Classes
    ========================================================================= */
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
 .font-display { font-family: var(--font-display); }
 .text-display {
   font-family: var(--font-display);
@@ -1170,6 +1173,36 @@ main {
   .brand-logo-tagline {
     font-size: clamp(0.46rem, 1.8vw, 0.56rem) !important;
     letter-spacing: 0.05em !important;
+  }
+
+  /* Hero section crisp left-side alignment & exact Find a Tutor alignment on mobile */
+  .hero-section-root {
+    padding: 20px 12px 52px !important;
+  }
+  .hero-grid {
+    gap: 24px !important;
+    grid-template-columns: 1fr !important;
+  }
+  .hero-left-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: left !important;
+  }
+  .hero-top-pill-row {
+    justify-content: flex-start !important;
+    margin-left: -2px !important;
+  }
+  .hero-mentor-photo-card {
+    margin-left: -2px !important;
+    width: 100% !important;
+  }
+  .hero-mentor-photo-img {
+    object-position: left 25% !important;
+  }
+  .hero-finder-card {
+    width: 100% !important;
+    padding: 20px 14px !important;
+    margin: 0 !important;
   }
 }
 
