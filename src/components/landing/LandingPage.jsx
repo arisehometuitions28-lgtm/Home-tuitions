@@ -7,7 +7,7 @@ import { FloatingEdgeConnect } from '../common/FloatingEdgeConnect';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { usePageSeo } from '../../utils/seo';
 import { HeroSection } from './HeroSection';
-import { FluidSAuroraBackground } from '../common/FluidSAuroraBackground';
+import { LiquidSilkBackground } from '../common/LiquidSilkBackground';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
 import { PopularSubjectsSection } from './PopularSubjectsSection';
@@ -55,9 +55,9 @@ export const LandingPage = ({
   };
 
   return (
-    <div className="landing-page-root arise-aurora-site" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
-      {/* Full-page S-shaped Fluid Aurora Gradient Background Layer */}
-      <FluidSAuroraBackground />
+    <div className="landing-page-root arise-silk-site" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      {/* Full-page 3D Flowing Liquid Silk Ribbon Background Layer */}
+      <LiquidSilkBackground />
 
       {/* Ambient full-website New Year 2027 celebration sparkles (auto-removed after Jan 1, 2027 24:00) */}
       <NewYear2027PageGarlands />

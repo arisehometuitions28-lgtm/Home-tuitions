@@ -1378,130 +1378,123 @@ main {
 }
 
 /* =========================================================================
-   Full-Page S-Shaped Fluid Aurora Gradient Background (WebGL + Readability)
+   Full-Page 3D Flowing Liquid Silk Ribbon Background (Mocha • Silver • Lavender)
    ========================================================================= */
-.s-aurora-webgl-canvas,
-.s-aurora-fallback-layer {
+.liquid-silk-canvas-host {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  display: block;
-  background: #020305;
+  background: radial-gradient(ellipse at 50% 42%, #241812 0%, #160f0b 58%, #0e0907 100%);
+  overflow: hidden;
 }
 
-.s-aurora-fallback-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.arise-aurora-site {
+.arise-silk-site {
   position: relative;
   min-height: 100vh;
-  background-color: #020305;
-  color: #f8fafc;
+  background-color: #120c09;
+  color: #f0eff2;
   --bg-app: transparent;
   --bg-surface: transparent;
-  --bg-card: rgba(7, 12, 17, 0.74);
-  --card-bg: rgba(7, 12, 17, 0.74);
-  --card-hover-bg: rgba(11, 20, 26, 0.86);
-  --bg-card-hover: rgba(11, 20, 26, 0.86);
-  --bg-surface-elevated: rgba(11, 18, 25, 0.86);
-  --bg-glass: rgba(6, 10, 15, 0.74);
-  --bg-glass-heavy: rgba(5, 8, 12, 0.92);
-  --bg-surface-glass: rgba(6, 10, 15, 0.74);
-  --bg-surface-glass-heavy: rgba(5, 8, 12, 0.92);
-  --bg-input: rgba(8, 13, 19, 0.92);
-  --input-bg: rgba(8, 13, 19, 0.92);
-  --header-bg: rgba(3, 5, 8, 0.78);
-  --border-subtle: rgba(74, 222, 128, 0.22);
-  --border-light: rgba(45, 212, 191, 0.28);
-  --border-highlight: rgba(163, 230, 53, 0.5);
-  --input-border: rgba(74, 222, 128, 0.26);
-  --text-main: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --primary: #4ade80;
-  --primary-hover: #22c55e;
-  --primary-subtle: rgba(74, 222, 128, 0.16);
-  --primary-light: rgba(74, 222, 128, 0.14);
-  --primary-glow: rgba(74, 222, 128, 0.34);
-  --secondary: #2dd4bf;
-  --secondary-hover: #14b8a6;
-  --accent: #a3e635;
-  --accent-hover: #84cc16;
+  --bg-card: rgba(24, 16, 12, 0.72);
+  --card-bg: rgba(24, 16, 12, 0.72);
+  --card-hover-bg: rgba(38, 25, 19, 0.86);
+  --bg-card-hover: rgba(38, 25, 19, 0.86);
+  --bg-surface-elevated: rgba(34, 23, 18, 0.86);
+  --bg-glass: rgba(24, 16, 12, 0.74);
+  --bg-glass-heavy: rgba(18, 12, 9, 0.92);
+  --bg-surface-glass: rgba(24, 16, 12, 0.74);
+  --bg-surface-glass-heavy: rgba(18, 12, 9, 0.92);
+  --bg-input: rgba(26, 18, 14, 0.92);
+  --input-bg: rgba(26, 18, 14, 0.92);
+  --header-bg: rgba(18, 12, 9, 0.78);
+  --border-subtle: rgba(220, 207, 240, 0.2);
+  --border-light: rgba(187, 166, 216, 0.3);
+  --border-highlight: rgba(220, 207, 240, 0.52);
+  --input-border: rgba(182, 154, 140, 0.34);
+  --text-main: #f0eff2;
+  --text-secondary: #d4d5d9;
+  --text-muted: #b69a8c;
+  --primary: #dccff0;
+  --primary-hover: #bba6d8;
+  --primary-subtle: rgba(220, 207, 240, 0.16);
+  --primary-light: rgba(220, 207, 240, 0.14);
+  --primary-glow: rgba(187, 166, 216, 0.34);
+  --secondary: #d4d5d9;
+  --secondary-hover: #f0eff2;
+  --accent: #bba6d8;
+  --accent-hover: #dccff0;
 }
 
-.arise-aurora-site main > section,
-.arise-aurora-site #mission-vision {
+.arise-silk-site main > section,
+.arise-silk-site #mission-vision {
   background: transparent !important;
   background-color: transparent !important;
 }
 
-.arise-aurora-site .hero-glow-sunrise,
-.arise-aurora-site .hero-glow-ocean {
+.arise-silk-site .hero-glow-sunrise,
+.arise-silk-site .hero-glow-ocean {
   opacity: 0 !important;
 }
 
-.arise-aurora-site .sticky-navbar {
-  background: rgba(3, 5, 8, 0.76) !important;
+.arise-silk-site .sticky-navbar {
+  background: rgba(18, 12, 9, 0.76) !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(74, 222, 128, 0.2) !important;
+  border-bottom: 1px solid rgba(220, 207, 240, 0.18) !important;
 }
 
-.arise-aurora-site .glass-panel,
-.arise-aurora-site .glass-panel-elevated,
-.arise-aurora-site .hero-finder-card {
-  background: rgba(6, 10, 15, 0.76) !important;
+.arise-silk-site .glass-panel,
+.arise-silk-site .glass-panel-elevated,
+.arise-silk-site .hero-finder-card {
+  background: rgba(24, 16, 12, 0.74) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-color: rgba(74, 222, 128, 0.22) !important;
+  border-color: rgba(220, 207, 240, 0.22) !important;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
-  color: #f8fafc;
+  color: #f0eff2;
 }
 
-.arise-aurora-site .form-input,
-.arise-aurora-site .form-select,
-.arise-aurora-site .input-field {
-  background-color: rgba(9, 14, 21, 0.92) !important;
-  color: #f8fafc !important;
-  border-color: rgba(74, 222, 128, 0.28) !important;
+.arise-silk-site .form-input,
+.arise-silk-site .form-select,
+.arise-silk-site .input-field {
+  background-color: rgba(24, 16, 12, 0.92) !important;
+  color: #f0eff2 !important;
+  border-color: rgba(182, 154, 140, 0.35) !important;
 }
 
-.arise-aurora-site .form-input::placeholder,
-.arise-aurora-site .input-field::placeholder {
-  color: #94a3b8 !important;
+.arise-silk-site .form-input::placeholder,
+.arise-silk-site .input-field::placeholder {
+  color: #b69a8c !important;
 }
 
-.arise-aurora-site .form-label {
-  color: #e2e8f0 !important;
+.arise-silk-site .form-label {
+  color: #d4d5d9 !important;
 }
 
-.arise-aurora-site h1,
-.arise-aurora-site h2,
-.arise-aurora-site h3,
-.arise-aurora-site h4 {
-  color: #f8fafc;
+.arise-silk-site h1,
+.arise-silk-site h2,
+.arise-silk-site h3,
+.arise-silk-site h4 {
+  color: #f0eff2;
 }
 
-.arise-aurora-site footer {
-  background: rgba(3, 5, 8, 0.86) !important;
+.arise-silk-site footer {
+  background: rgba(16, 10, 8, 0.86) !important;
   backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(74, 222, 128, 0.2) !important;
+  border-top: 1px solid rgba(220, 207, 240, 0.18) !important;
 }
 
-.arise-aurora-site .btn-secondary {
-  background: rgba(12, 18, 26, 0.86);
-  color: #f1f5f9;
-  border-color: rgba(74, 222, 128, 0.28);
+.arise-silk-site .btn-secondary {
+  background: rgba(38, 25, 19, 0.86);
+  color: #f0eff2;
+  border-color: rgba(220, 207, 240, 0.26);
 }
 
-.arise-aurora-site .btn-secondary:hover {
-  background: rgba(20, 32, 42, 0.95);
-  border-color: rgba(163, 230, 53, 0.55);
+.arise-silk-site .btn-secondary:hover {
+  background: rgba(73, 51, 41, 0.94);
+  border-color: rgba(220, 207, 240, 0.52);
 }
 

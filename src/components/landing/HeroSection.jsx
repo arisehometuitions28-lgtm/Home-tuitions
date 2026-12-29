@@ -225,7 +225,7 @@ export const HeroSection = ({
                 alignItems: 'stretch',
                 borderRadius: '14px',
                 overflow: 'hidden',
-                border: isDark ? '1.5px solid rgba(56, 189, 248, 0.35)' : '1.5px solid #CBD5E1',
+                border: isDark ? '1.5px solid rgba(220, 207, 240, 0.35)' : '1.5px solid #CBD5E1',
                 boxShadow: '0 8px 20px rgba(15, 23, 42, 0.1)',
                 alignSelf: 'flex-start'
               }}
@@ -243,9 +243,9 @@ export const HeroSection = ({
                   fontSize: '0.96rem',
                   fontWeight: 900,
                   background: isDark
-                    ? 'linear-gradient(135deg, #A3E635 0%, #2DD4BF 100%)'
+                    ? 'linear-gradient(135deg, #DCCFF0 0%, #BBA6D8 100%)'
                     : 'linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%)',
-                  color: '#06120B',
+                  color: '#2A1C14',
                   border: 'none',
                   borderRadius: 0,
                   cursor: 'pointer'
