@@ -18,9 +18,11 @@ export default async function handler(req, res) {
   }
 
   const hasDatabaseUrl = Boolean(process.env.DATABASE_URL || env.DATABASE_URL);
-  const isHealthCheck = (req.url || '').startsWith('/api/health');
+  const reqUrl = req.url || '';
+  const isHealthCheck = reqUrl.startsWith('/api/health');
+  const isDbOptionalRoute = isHealthCheck || reqUrl.startsWith('/api/ai');
 
-  if (!hasDatabaseUrl && !isHealthCheck) {
+  if (!hasDatabaseUrl && !isDbOptionalRoute) {
     return res.status(503).json({
       success: false,
       database: 'disconnected',

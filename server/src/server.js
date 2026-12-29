@@ -9,18 +9,25 @@ async function startServer() {
     // Validate environment configuration
     validateConfig();
 
-    // Ensure PostgreSQL instance and connect Prisma
+    // Ensure local/remote PostgreSQL configuration is ready
     await ensurePostgresServer();
-    await connectPrisma();
-    await ensureAdminAccount();
 
     const HOST = process.env.HOST || '0.0.0.0';
     const server = app.listen(env.PORT, HOST, () => {
       console.log(`[Arise Server] Running on http://${HOST}:${env.PORT} in ${env.NODE_ENV} mode`);
       console.log(`[Arise Server] API Base: http://localhost:${env.PORT}/api`);
-      console.log(`[Arise Server] Database: PostgreSQL (Prisma ORM) Connected & Active`);
       console.log(`[Arise Server] Offline Home Tuition Engine Ready: "Arise. Learn. Achieve."`);
     });
+
+    // Warm Prisma connection & Admin bootstrap in background so port 5000 accepts traffic immediately
+    connectPrisma()
+      .then(() => ensureAdminAccount())
+      .then(() => {
+        console.log('[Arise Server] Database: PostgreSQL (Prisma ORM) Connected & Active');
+      })
+      .catch((dbErr) => {
+        console.warn('[Arise Server] Background DB warmup notice:', dbErr.message);
+      });
 
     // Graceful shutdown
     const handleShutdown = async (signal) => {
