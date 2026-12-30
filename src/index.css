@@ -1378,7 +1378,7 @@ main {
 }
 
 /* =========================================================================
-   Ambient Flowing Satin Ribbon Layer (Fills Empty Background Spaces Softly)
+   Dark Exploding Satin Ribbon Layer (Behind All Content & Boxes)
    ========================================================================= */
 .ambient-ribbon-layer {
   position: fixed;
@@ -1391,56 +1391,113 @@ main {
   transform: translateZ(0);
 }
 
+.ambient-ribbon-explode-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70vw;
+  height: 70vw;
+  min-width: 420px;
+  min-height: 420px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at center,
+    rgba(73, 51, 41, 0.34) 0%,
+    rgba(109, 40, 217, 0.16) 40%,
+    transparent 72%
+  );
+  filter: blur(45px);
+  animation: ariseRibbonExplodeCore 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
 .ambient-ribbon-svg {
   position: absolute;
-  inset: -6%;
-  width: 112%;
-  height: 112%;
-  will-change: transform;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 
 .ambient-ribbon-svg--one {
-  animation: ariseRibbonGlideA 22s ease-in-out infinite alternate;
+  animation: ariseRibbonExplodeA 14s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
 }
 
 .ambient-ribbon-svg--two {
-  animation: ariseRibbonGlideB 27s ease-in-out infinite alternate;
+  animation: ariseRibbonExplodeB 17s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
 }
 
 .ambient-ribbon-svg--three {
-  animation: ariseRibbonGlideC 19s ease-in-out infinite alternate;
+  animation: ariseRibbonExplodeC 12s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
 }
 
-@keyframes ariseRibbonGlideA {
+@keyframes ariseRibbonExplodeCore {
   0% {
-    transform: translate3d(-2%, -1.5%, 0) scale(1);
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.35;
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.28);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.35;
+  }
+}
+
+@keyframes ariseRibbonExplodeA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.84) rotate(-2deg);
+    opacity: 0.72;
+  }
+  40% {
+    transform: translate3d(-3%, -2%, 0) scale(1.18) rotate(2.5deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.26) rotate(-1deg);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.84) rotate(-2deg);
+    opacity: 0.72;
+  }
+}
+
+@keyframes ariseRibbonExplodeB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.88) rotate(2deg);
+    opacity: 0.7;
+  }
+  45% {
+    transform: translate3d(3%, 2.5%, 0) scale(1.22) rotate(-2.5deg);
+    opacity: 0.96;
+  }
+  80% {
+    transform: translate3d(-2%, -2%, 0) scale(1.12) rotate(1deg);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.88) rotate(2deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes ariseRibbonExplodeC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.78) rotate(0deg);
+    opacity: 0.55;
   }
   50% {
-    transform: translate3d(2%, 1.5%, 0) scale(1.03);
+    transform: translate3d(0, -1.5%, 0) scale(1.28) rotate(3deg);
+    opacity: 0.95;
   }
   100% {
-    transform: translate3d(-1%, 2.5%, 0) scale(1.01);
-  }
-}
-
-@keyframes ariseRibbonGlideB {
-  0% {
-    transform: translate3d(2%, 1%, 0) scale(1.02);
-  }
-  50% {
-    transform: translate3d(-2.5%, -1.5%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(1.5%, -2%, 0) scale(1.03);
-  }
-}
-
-@keyframes ariseRibbonGlideC {
-  0% {
-    transform: translate3d(-1.5%, 2%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(2%, -2%, 0) scale(1.04);
+    transform: translate3d(0, 0, 0) scale(0.78) rotate(0deg);
+    opacity: 0.55;
   }
 }
 
@@ -1455,14 +1512,18 @@ main {
   background-color: transparent !important;
 }
 
+/* Keep all content boxes & cards crisp and undamaged over darker ribbons */
 .landing-with-ribbon .glass-panel,
-.landing-with-ribbon .hero-finder-card {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+.landing-with-ribbon .hero-finder-card,
+.landing-with-ribbon .quick-action-bar {
+  background-color: var(--bg-glass-heavy) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-ribbon-svg {
+  .ambient-ribbon-svg,
+  .ambient-ribbon-explode-core {
     animation: none !important;
   }
 }
