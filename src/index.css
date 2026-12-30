@@ -1377,3 +1377,93 @@ main {
   animation: spin 1s linear infinite;
 }
 
+/* =========================================================================
+   Ambient Flowing Satin Ribbon Layer (Fills Empty Background Spaces Softly)
+   ========================================================================= */
+.ambient-ribbon-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.ambient-ribbon-svg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  will-change: transform;
+}
+
+.ambient-ribbon-svg--one {
+  animation: ariseRibbonGlideA 22s ease-in-out infinite alternate;
+}
+
+.ambient-ribbon-svg--two {
+  animation: ariseRibbonGlideB 27s ease-in-out infinite alternate;
+}
+
+.ambient-ribbon-svg--three {
+  animation: ariseRibbonGlideC 19s ease-in-out infinite alternate;
+}
+
+@keyframes ariseRibbonGlideA {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-1%, 2.5%, 0) scale(1.01);
+  }
+}
+
+@keyframes ariseRibbonGlideB {
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1.5%, -2%, 0) scale(1.03);
+  }
+}
+
+@keyframes ariseRibbonGlideC {
+  0% {
+    transform: translate3d(-1.5%, 2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, -2%, 0) scale(1.04);
+  }
+}
+
+.landing-with-ribbon {
+  background-color: var(--bg-app);
+}
+
+.landing-with-ribbon main > section:not(#final-cta),
+.landing-with-ribbon #mission-vision,
+.landing-with-ribbon #quick-connect {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.landing-with-ribbon .glass-panel,
+.landing-with-ribbon .hero-finder-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-ribbon-svg {
+    animation: none !important;
+  }
+}
+

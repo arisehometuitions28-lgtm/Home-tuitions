@@ -7,6 +7,7 @@ import { FloatingEdgeConnect } from '../common/FloatingEdgeConnect';
 import { BookDemoModal } from '../public/BookDemoModal';
 import { usePageSeo } from '../../utils/seo';
 import { HeroSection } from './HeroSection';
+import { AmbientSilkRibbonLayer } from '../common/AmbientSilkRibbonLayer';
 import { TrustIndicatorsSection } from './TrustIndicatorsSection';
 import { WhyJoinSection } from './WhyJoinSection';
 import { PopularSubjectsSection } from './PopularSubjectsSection';
@@ -54,7 +55,10 @@ export const LandingPage = ({
   };
 
   return (
-    <div className="landing-page-root" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+    <div className="landing-page-root landing-with-ribbon" style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      {/* Soft ambient flowing satin ribbons behind empty spaces */}
+      <AmbientSilkRibbonLayer />
+
       {/* Ambient full-website New Year 2027 celebration sparkles (auto-removed after Jan 1, 2027 24:00) */}
       <NewYear2027PageGarlands />
 
@@ -67,7 +71,7 @@ export const LandingPage = ({
         onBookDemo={() => openBookDemo()}
       />
 
-      <main style={{ flex: 1 }}>
+      <main style={{ flex: 1, position: 'relative', zIndex: 1 }}>
         {/* NEW YEAR 2027 FESTIVE CELEBRATION STRIP */}
         <NewYear2027Decor onBookDemo={() => openBookDemo()} />
 
@@ -140,10 +144,12 @@ export const LandingPage = ({
       </main>
 
       {/* 15. FOOTER */}
-      <Footer
-        onNavigate={handleNavAction}
-        onOpenRegister={onOpenRegister}
-      />
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <Footer
+          onNavigate={handleNavAction}
+          onOpenRegister={onOpenRegister}
+        />
+      </div>
 
       {/* 16. MOBILE BOTTOM NAVIGATION (Guests & Students on Mobile) */}
       <MobileBottomNav

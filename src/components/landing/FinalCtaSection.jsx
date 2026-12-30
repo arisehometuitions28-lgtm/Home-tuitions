@@ -3,7 +3,7 @@ import { ArrowRight, GraduationCap, BookOpen, Sparkles, CalendarCheck, PhoneCall
 
 export const FinalCtaSection = ({ onRegisterStudent, onRegisterTutor, onBookDemo }) => {
   return (
-    <section style={{
+    <section id="final-cta" style={{
       padding: '90px 24px',
       position: 'relative',
       overflow: 'hidden',

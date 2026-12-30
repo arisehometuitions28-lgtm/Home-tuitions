@@ -69,8 +69,8 @@ export const HeroSection = ({
         display: 'flex',
         alignItems: 'center',
         background: isDark
-          ? 'radial-gradient(ellipse at 50% 10%, rgba(196, 181, 253, 0.16) 0%, rgba(27, 18, 12, 0.98) 76%)'
-          : 'radial-gradient(ellipse at 50% 0%, #F3F0FF 0%, #ECEEF2 52%, #E2E5EC 100%)'
+          ? 'radial-gradient(ellipse at 50% 10%, rgba(196, 181, 253, 0.14) 0%, rgba(27, 18, 12, 0.48) 76%)'
+          : 'radial-gradient(ellipse at 50% 0%, rgba(243, 240, 255, 0.38) 0%, rgba(236, 238, 242, 0.35) 55%, rgba(226, 229, 236, 0.42) 100%)'
       }}
     >
       {/* Background ambient accents & New Year 2027 sparkles */}
